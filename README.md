@@ -1,0 +1,83 @@
+# Training a few experts of a quantized MoE model
+
+**A model with many experts uses some of them mostly for one kind of text. Can we find those experts, show that the model needs them, train only them on one 32 GB card, and put them back into the compressed model that is actually served?**
+
+Status on 2026-12-20: finding the experts, the need for them and the way back are measured. **Training works technically, but no gain on new text has been shown yet.** This page will say so either way.
+
+## What is ours and what is not
+
+The idea is a synthesis. Its parts were known:
+
+| Part | Where it comes from |
+|---|---|
+| Fine-tune only the experts a task uses most | [ESFT](https://arxiv.org/abs/2407.01906) (DeepSeek, July 2024), our starting point |
+| LoRA on the most used experts only, against random ones | [MoE-Sieve](https://arxiv.org/abs/2603.24044) (March 2026) |
+| Experts that prefer a domain and have a causal effect on the output | [Hu et al.](https://arxiv.org/abs/2601.10159) (January 2026); also [2505.24593](https://arxiv.org/abs/2505.24593), [2603.17102](https://arxiv.org/abs/2603.17102) |
+| A few experts with extreme activations that must be left alone | [Super Experts](https://arxiv.org/abs/2507.23279) (July 2025) |
+| LoRA on top of a frozen quantized model | [QLoRA](https://arxiv.org/abs/2305.14314), [ModuLoRA](https://arxiv.org/abs/2309.16119) for 2 and 3 bits, [Unsloth](https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/gguf-training) directly on GGUF files, Qwen4 and its experts included |
+| Swapping a layer's experts through a second file, re-encoding with column weights | the `trellis` tools of [Strata](https://github.com/Niko1221/Strata) |
+
+What we add is the combination and the measurements:
+
+1. **Experts are switched off while the router stays free to choose others**, on text the selection never saw, against control groups that carry the same weight.
+2. **The price of the way back:** what it costs to encode selected experts again at 2 to 3 bits, and how large a trained change must be to come through.
+3. **The whole chain on one 32 GB card**, with the trainer checked against the serving engine, and a control group for training: equally many general experts in the same layers.
+
+We have not found this combination elsewhere, but our search was short. If you know earlier work, please open an issue and it will be added.
+
+## Set-up
+
+- **Model:** Qwen4-35B-A3B, 40 layers of 256 experts, 8 used per token. Served as IQ3_XXS, quantized by ISTA-DASLab (GSQ-RCO) and repackaged by alesha-pro; sha256 of the file `187f5736fdbb6e5a9446ac3b84f3f161a5c031fb29ebd0d413d62b7ed3d5457d`.
+- **Engine:** Strata 0.1.83 with four small commits of ours, all hooks off by default: [tested branch](https://github.com/mikhashev/Strata/tree/feat/qwen4-expert-pilot), [the same with clean line endings](https://github.com/mikhashev/Strata/tree/feat/expert-mask-hooks).
+- **Text:** one domain, a distant contrast and an adjacent group, from a private library that cannot be published. Whole authors are kept apart: experts are chosen on one set of authors and measured on others. A third set stays unread until the end.
+- **Measure:** loss on the true next token, in nats, 509 windows of 1,024 tokens with 766 predictions each. The unit of every test is a group of texts, as a rule all by one author, not a window.
+- Every rule was written down before its run; two other AI agents reviewed them and recomputed the main results from the raw files.
+
+## Results
+
+### 1. The experts can be found
+
+229 of 10,240 experts were selected on 22 groups of domain texts. On 8 new domain groups and 7 new contrast groups each is chosen for 14.7 % of tokens against 2.8 % on average, and every domain group lies above every contrast group (exact permutation test, p = 1/6435). 68 of them also
+stand out against the adjacent texts. These 68, **0.66 % of all experts**, are the target for training.
+
+### 2. The model needs them
+
+Rise of the loss when a group of experts is off and the router chooses replacements:
+
+| Switched off | domain | contrast | adjacent |
+|---|---|---|---|
+| the 229 experts | **+0.112** | +0.008 | +0.027 |
+| random experts of equal weight, mean of 5 sets | +0.084 | +0.123 | +0.096 |
+| in each token, others of its own experts of about equal weight | +0.043 | +0.003 | +0.010 |
+| **the 68 experts** | **+0.074** | +0.001 | +0.006 |
+
+Per unit of routing weight removed, the 229 cost 1.33 times as much as random sets and 2.5 times as much as the per-token control, in 8 of 8 domain groups (p = 0.0039, the smallest this test can give).
+**The weak spot:** without dividing by weight the margin over random sets is thin, 0.027 nats, p = 0.043, 6 groups of 8. What is special sits in the 68: 1.6 times the random sets per unit of weight.
+
+### 3. The way back
+
+- Strata reads changed experts from a second file; with unchanged experts all 509 windows come out bit for bit the same.
+- **Encoding the 68 again from the original weights costs 0.008 nats on the domain** (8 of 8 groups worse) and nothing measurable on the contrast. Training has to win this back first.
+- A change added to the original weights arrives in full on average (1.06 of it for rank 8), with rounding noise on top. At 5 % of the weights and rank 8 the noise is 0.46 of the change; at 1 % it is larger than the change (1.2). Higher ranks fare worse: rank 16 and 32 need about 10 %.
+  These were made-up changes in the directions of the experts' real inputs, not trained ones.
+
+### 4. The trainer
+
+- The 68 experts as original BF16 weights plus LoRA of rank 8 on gate, up and down; all else frozen, decoded on the card from the served file's own bytes. 27.9 GB at the peak and 20 s a step with two windows of 1,024 tokens, on an RTX PRO 4500 Blackwell.
+- Trainer and engine agree on the effect of a changed set of experts within 0.002 nats on each of the three groups of text.
+- Overfitting 8 windows takes their loss from 2.33 to 0.67 in 60 steps. **That shows that the machinery trains, nothing more.**
+
+## What is next
+
+Choice of learning rate, steps and the weight that holds the model in place on other text, by rules already fixed; then the 68 against the control group, three seeds each; then encoding and measuring in the engine. It counts as a success only if, after encoding, the trained 68 beat the untrained ones
+by at least 0.02 nats, beat the served model and the trained control group, and leave other text within 0.01.
+
+Then the same chain on an open corpus, with the scripts, so that others can repeat it. The numbers above cannot be repeated from outside yet, because the texts are private.
+
+## What this does not show
+
+One model, one quantization, one domain, one machine. Reading text only: how the model writes has not been measured. Nothing here says that the 68 experts "hold the knowledge" of the domain, only that the model predicts such text worse without them.
+
+## Credits and licence
+
+By Mike Shevchenko, with AI agents that wrote code and reviewed each other's results. Built on Strata by Niko1221 and contributors, llama.cpp's encoder and Hugging Face transformers; the Windows stack fix in our branch comes from the alesha-pro line of Strata. MIT licence, see `LICENSE`.
