@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this idea, the numbers or the code, please cite this page."
+title: "Training a few experts of a quantized MoE model"
+type: software
+authors:
+  - name: "Mike Shevchenko"
+    alias: mikhashev
+license: MIT
+url: "https://github.com/mikhashev/moe-domain-experts"
+date-released: 2026-12-20
