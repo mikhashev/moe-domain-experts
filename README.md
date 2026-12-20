@@ -29,7 +29,7 @@ We have not found this combination elsewhere, but our search was short. If you k
 ## Set-up
 
 - **Model:** Qwen4-35B-A3B, 40 layers of 256 experts, 8 used per token. Served as IQ3_XXS, quantized by ISTA-DASLab (GSQ-RCO) ([source](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)) and repackaged by alesha-pro ([the files we used](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF)). That package also holds a control vector against refusals; **it was off in every run reported here**.
-  Downloaded file `…IQ3_XXS-00001-of-00002.gguf`, sha256 `187f5736fdbb6e5a9446ac3b84f3f161a5c031fb29ebd0d413d62b7ed3d5457d`; the file served is made from it with Strata's `qwen4_split_gguf.py`, sha256 `9d64929a3823271cf857eeae5e2e237c706dbbdb3fa5d976af8540be27d0a23b`.
+  Downloaded file `…IQ3_XXS-00001-of-00002.gguf`, sha256 `187f5736fdbb6e5a9446ac3b84f3f161a5c031fb29ebd0d413d62b7ed3d5457d`; the file served is made from it with `qwen4_split_gguf.py` of the alesha-pro line of Strata, sha256 `9d64929a3823271cf857eeae5e2e237c706dbbdb3fa5d976af8540be27d0a23b`.
 - **Engine:** Strata v0.2.33 (engine 0.1.83) with four small commits of ours, all hooks off by default: [tested branch](https://github.com/mikhashev/Strata/tree/feat/qwen4-expert-pilot), [the same with clean line endings](https://github.com/mikhashev/Strata/tree/feat/expert-mask-hooks).
 - **Text:** one domain, a distant contrast and an adjacent group, from a private library that cannot be published. Whole authors are kept apart: experts are chosen on one set of authors and measured on others. A third set of authors has not been measured and stays closed until the very end.
 - **Measure:** loss on the true next token, in nats, 509 windows of 1,024 tokens with 766 predictions each. The unit of every test is a group of texts, as a rule all by one author, not a window.
@@ -39,7 +39,7 @@ We have not found this combination elsewhere, but our search was short. If you k
 
 ### 1. The experts can be found
 
-229 of 10,240 experts were selected on 22 groups of domain texts. On 8 new domain groups and 7 new contrast groups each is on average among the 8 its layer chooses for 14.7 % of tokens, against 2.8 % on the contrast, and every domain group lies above every contrast group (exact permutation test, p = 1/6435). 68 of them also
+229 of 10,240 experts were selected on 22 groups of domain texts. On 8 new domain groups each of them is, on average, among the 8 its layer chooses for 14.7 % of tokens, on 7 new contrast groups for 2.8 %, and every domain group lies above every contrast group (exact permutation test, p = 1/6435). 68 of them also
 stand out against the adjacent texts. These 68, **0.66 % of all experts**, are the target for training.
 
 ### 2. The model needs them
