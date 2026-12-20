@@ -54,7 +54,7 @@ Rise of the loss when a group of experts is off and the router chooses replaceme
 | in each token, others of its own experts of about equal weight | +0.043 | +0.003 | +0.010 |
 | **the 68 experts** | **+0.074** | +0.001 | +0.006, **unseen groups +0.016** |
 
-**Note on the adjacent column, corrected in v0.1.1:** the 68 were picked partly because 7 of these 9 groups use them little, so their +0.006 flatters them. On the two groups not used for the choice it is +0.016 (0.004 and 0.028), about a fifth of the harm on the domain. Two groups are too few for a firm number.
+**Note on the adjacent column, corrected in v0.1.1:** the 68 were picked partly because 7 of these 9 groups use them little, so their +0.006 flatters them. On the two groups not used for the choice it is +0.016 (0.003 and 0.028), about a fifth of the harm on the domain. Two groups are too few for a firm number.
 
 "Weight" is the routing weight the experts held before others took their place. Every token that lost a target expert also found a match in the per-token control. The table by group is in [`data/ablation_groups.csv`](data/ablation_groups.csv); [`data/check.py`](data/check.py) recomputes this table and the tests below.
 
