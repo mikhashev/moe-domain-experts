@@ -19,7 +19,7 @@ Articles (namespace 0) that are direct members of the listed categories, or of t
 
 "Solar System" stands where the first draft had "Planetary science": planetary science shares its subject with geology and atmospheric science, which would bring in border articles at the root rather than at the edges. Decided before the query ran.
 
-Subcategories are not entered when their name is about people, publications or bodies rather than the subject: a name containing "people", "fellows", "journals", "organizations"/"organisations", "societies", "awards" or "stubs", or ending in "-ists", "-ians", "astronomers", "scientists" or "researchers". The subcategories skipped this way are listed in `pools.json`.
+Subcategories are not entered when their name is about people, publications or bodies rather than the subject: a name containing "people", "fellows", "biographies", "journals", "organizations"/"organisations", "societies", "awards", "stubs", "catalogues" or "catalogs", starting with "List of" or "Lists of", or ending in "-ists", "-ians", "astronomers", "scientists" or "researchers". The subcategories skipped this way are listed in `pools.json`. Names such as "History of …", "Observatories" or "Telescopes" are entered: PREREG leaves out instrument catalogues, not instruments, and the labelling decides those articles. Drug and pharmacology subcategories of "Medical treatments" are entered too: a drug is a treatment, which is the domain; whether an article is about its clinical use is again for the labelling.
 
 An article found under the categories of two domains is a candidate of neither (border by construction).
 

@@ -29,7 +29,7 @@ CATEGORIES = {
 }
 SKIP_PREFIXES = ("List of", "Lists of", "Index of", "Outline of", "Timeline of", "Glossary of")
 # subcategories not entered: about people, publications or bodies, not about the subject (published in candidates.md)
-SKIP_SUBCATEGORY = re.compile(r"(people|fellows|journals|organi[sz]ations|societies|awards|stubs|"
+SKIP_SUBCATEGORY = re.compile(r"(people|fellows|biographies|journals|organi[sz]ations|societies|awards|stubs|^lists? of|catalogues|catalogs|"
                               r"ists$|ians$|astronomers$|scientists$|researchers$)", re.I)
 PERSON_CATEGORY = re.compile(r"^Category:(Living people|\d{1,4}s? (BC )?births|\d{1,4}s? (BC )?deaths)$")
 CALIBRATION = {14105, 20958, 22278, 54253}    # map/calibration.md
