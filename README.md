@@ -2,7 +2,7 @@
 
 **A model with many experts uses some of them mostly for one kind of text. Can we find those experts, show that the model needs them, train only them on one 32 GB card, and put them back into the compressed model that is actually served?**
 
-Status on 2026-12-20: finding the experts, the need for them and the way back are measured. **Training works technically, but no gain on new text has been shown yet.** This page will say so either way.
+Status on 2026-12-22 (v0.2): **half yes.** The experts can be found and the model needs them. Training only 68 of them (0.66 % of all experts) on one 32 GB card works, and the gain survives the way back into the compressed model: about 0.14 nats less loss on new domain texts. **But training 68 busy but non-specialised experts in the same layers gives the same gain.** At this budget the map does not tell you where to train, and it seems to narrow what else the training changes (an observation, not a passed test). Details in [section 5](#5-training-the-68-against-a-control-group).
 
 ## What is ours and what is not
 
@@ -30,7 +30,7 @@ We have not found this combination elsewhere, but our search was short. If you k
 
 - **Model:** Qwen4-35B-A3B, 40 layers of 256 experts, 8 used per token. Served as IQ3_XXS, quantized by ISTA-DASLab (GSQ-RCO) ([source](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)) and repackaged by alesha-pro ([the files we used](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF)). That package also holds a control vector against refusals; **it was off in every run reported here**.
   Downloaded file `…IQ3_XXS-00001-of-00002.gguf`, sha256 `187f5736fdbb6e5a9446ac3b84f3f161a5c031fb29ebd0d413d62b7ed3d5457d`; the file served is made from it with `qwen4_split_gguf.py` of the alesha-pro line of Strata, sha256 `9d64929a3823271cf857eeae5e2e237c706dbbdb3fa5d976af8540be27d0a23b`; the engine's pack around it with `iq_pack.py` of the same line.
-- **Engine:** Strata v0.2.33 (engine 0.1.83) with four small commits of ours, all hooks off by default: [the code that was run](https://github.com/mikhashev/Strata/tree/79bdb36cefdc618a5b99c54de766883f1afa410d), [the same with clean line endings](https://github.com/mikhashev/Strata/tree/87f9b49332799160ce90c6fb4c6e0ca23323cc61). They sit on the official Strata of Niko1221, although GitHub shows the repository as a fork of alesha-pro's.
+- **Engine:** Strata v0.2.33 (engine 0.1.83) with four small commits of ours, all hooks off by default: [the code that was run](https://github.com/mikhashev/Strata/tree/79bdb36cefdc618a5b99c54de766883f1afa410d), [the same with clean line endings](https://github.com/mikhashev/Strata/tree/87f9b49332799160ce90c6fb4c6e0ca23323cc61). The training measurements of section 5 ran on [one more commit](https://github.com/mikhashev/Strata/commit/b2abc27e2a71fcfbf1088d33d18c808834ac00b2) that makes the research hooks stop on a file they cannot use; it gives the same bytes with good files. A port of that fix to the current Strata is offered upstream, [Niko1221/Strata#10753](https://github.com/Niko1221/Strata/pull/10753). Our commits sit on the official Strata of Niko1221, although GitHub shows the repository as a fork of alesha-pro's. Strata 0.2.37 (engine 0.1.89) reworked the engine for this model; nothing here was measured on it.
 - **Text:** one domain, a distant contrast and an adjacent group, from a private library that cannot be published. Whole authors are kept apart: on the domain and the contrast, experts are chosen on one set of authors and measured on others. **The adjacent group is different:** 7 of its 9 groups also served to pick the 68 (see the note under the table). A third set of authors has not been measured and stays closed until the very end.
 - **Measure:** loss on the true next token, in nats, 509 windows of 1,024 tokens, each read on its own. The first 256 tokens are context only, which leaves 766 predictions. The unit of every test is a group of texts, as a rule all by one author, not a window: 8 groups for the domain (256 windows), 7 for the contrast (109), 9 for the adjacent texts (144). Every group counts the same.
 - **Tests:** exact, one-sided. For finding the experts, every way of dividing the 15 groups into 8 and 7; for the need, a sign flip over the 8 domain groups.
@@ -75,12 +75,46 @@ Per unit of routing weight removed, the 229 cost 1.33 times as much as random se
 - Trainer and engine agree on the effect of a changed set of experts within 0.002 nats on each of the three groups of text.
 - Overfitting 8 windows takes their loss from 2.33 to 0.67 in 60 steps. **That shows that the machinery trains, nothing more.**
 
+### 5. Training the 68 against a control group
+
+**Set-up, fixed before any training result:**
+
+- Two arms: the 68, and a **control group of 68 other experts in the same layers**: for each of the 68, the expert of its layer, outside the 229, whose routing weight on the domain is nearest, among those whose share of domain tokens is at most twice their share of contrast tokens. Together they carry 62 % of the 68's routing weight on the domain.
+- Both arms: LoRA of rank 8 on gate, up and down, learning rate 0.001, 300 steps, no term that holds the model in place on other text. The rate and the steps were chosen on held-out training groups with the 68 only, by a rule written before the search; the control group takes the same.
+- Training text: the domain training groups only, all in one language, never a group that is measured. Contrast and adjacent texts were set to enter only through a term that holds the model in place on other text; its weight was zero in every run, so no training step saw text outside the domain. Three seeds per arm.
+- After training: LoRA merged into the original weights, encoded at 2 to 3 bits as in section 3, served by Strata, measured on the same 509 windows. Families of texts are the units, one-sided exact sign flip, each model at its own best temperature (raw numbers beside them read the same).
+
+**The rule** had four parts. 1: the trained 68 beat their own untrained encoding by at least 0.02 nats. 2: they beat the served model. 3: they gain more than the control group gains over its own untrained encoding. 4: contrast and adjacent text get worse by no more than 0.01.
+
+| | Three seeds, best temperature (raw) | Seeds | |
+|---|---|---|---|
+| 1. trained 68 minus untrained 68, domain | **−0.143** (−0.161), 8 of 8 groups, p = 0.0039 | −0.143, −0.144, −0.143 | passed |
+| 2. trained 68 minus the served model, domain | **−0.136** (−0.153), p = 0.0039 | | passed |
+| 3. change of the 68 minus change of the control (each trained minus its untrained) | **+0.002** (+0.000), p = 0.87 | +0.002, +0.002, +0.003 | **not passed** |
+| 4. trained 68 minus served, contrast / adjacent | −0.089 / −0.082: the loss falls | | passed |
+
+(Negative is better: less loss; row 3 is positive because the 68 lower the loss by 0.002 less than the control.) On the domain the served model's loss is 2.129 nats per token raw; the trained 68 bring it to 1.976, the trained control group to 1.970, 7.2 % and 7.4 % less. At each model's best temperature: 2.113 to 1.978 and 1.970, 6.4 % and 6.8 %. The three seeds agree to the third decimal.
+
+**What this says.** Training a few experts of the compressed model works, and the gain is not lost on the way back. But it is not specific to the selected experts: 68 busy but non-specialised experts of the same layers learn the domain as well. Both arms also lower the loss on contrast texts in the domain's language, by two thirds of their domain gain for the 68 (0.089 of 0.136) and by more than four fifths for the control group (0.122 of 0.143), so much of what 300 steps teach is not specific to the domain.
+
+**The way back, measured on trained weights** (seed 0, raw). On the same windows, the gain of the 68 on the domain is 0.154 in PyTorch before encoding, 0.159 in PyTorch with the encoded bytes, and 0.161 in Strata (control group: 0.160, 0.161, 0.161). The encoding costs about 0.002, 1.5 % of the gain, the same size as the difference between trainer and engine.
+
+**Where the two arms differ.** The control group lowers the loss everywhere, more than the 68 do (contrast −0.122 against −0.089). Part of this is to be expected from how the group was built: the control group carries 62 % of the 68's routing weight on the domain but 7 times their weight on contrast texts. The cleaner comparison is English text, which training never saw at all. Seed 0:
+
+| English, trained minus served (seed 0, raw) | domain, 9 groups | other texts, 4 groups |
+|---|---|---|
+| trained 68 | −0.032 (9 of 9 groups) | −0.003 |
+| trained control group | −0.081 | −0.046 |
+
+A domain part crosses the language for both arms, about 0.03 more than on other English text; the control group adds a broad change of all text on top. How far each model moves from the served one (KL per token): on other English text 0.012 for the 68, about what their encoding alone costs (0.010), against 0.046 for the control group. **That the selected experts make a narrower change is an observation, not a passed test:** the rule did not ask for it.
+
+**Free writing.** From 20 fixed prompts, greedy, 128 new tokens, two readers (both AI agents) chose blind between the trained and the untrained continuation of each arm. Both preferred the **untrained** one: the trained one in 12 and 10 of 40 pairs (p = 0.008 and 0.001). Counted without a reader, the trained models repeat themselves more: the share of 4-grams already seen in the same continuation rises from 17 % to 29 % for the 68 and from 26 % to 41 % for the control group. So the trained models predict real text better but, greedy, write more repetitively. Whether training without a holding term or the encoding of the sharper model causes this is not separated; one seed, greedy only.
+
 ## What is next
 
-Choice of learning rate, steps and the weight that holds the model in place on other text, by rules already fixed; then the 68 against the control group, three seeds each if time allows; then encoding and measuring in the engine. It counts as a success only if, after encoding, the trained 68 beat the untrained ones
-by at least 0.02 nats, beat the served model and the trained control group, and leave other text within 0.01.
-
-Then the same chain on an open corpus, with the scripts, so that others can repeat it. The numbers above cannot be repeated from outside yet, because the texts are private. **The list of the 68 experts is held back for the same reason:** by running other texts through the model, anyone could work out from it what the private texts are about. On the open corpus the list will be published.
+- Training with a term that holds the model in place on other text, or fewer steps, with a measure of repetition at every evaluation, and sampled generation.
+- Training only the 31 of the 68 that the same selection also finds on English text, to see whether the domain part comes without the broad change.
+- The same chain on an open corpus, with the scripts, so that others can repeat it. The numbers above cannot be repeated from outside yet, because the texts are private. **The list of the 68 experts is held back for the same reason:** by running other texts through the model, anyone could work out from it what the private texts are about. On the open corpus the list will be published.
 
 ## Taking it to another engine
 
@@ -94,8 +128,8 @@ Selection is arithmetic on those records, the trainer is PyTorch, the encoding i
 
 ## What this does not show
 
-One model, one quantization, one domain, one machine. Reading text only: how the model writes has not been measured. Nothing here says that the 68 experts "hold the knowledge" of the domain, only that the model predicts such text worse without them.
+One model, one quantization, one domain in one language, one training budget, one machine. Free writing was read only by AI agents, for one seed and greedy decoding. Nothing here says that the 68 experts "hold the knowledge" of the domain, only that the model predicts such text worse without them, and that training them is no better than training busy but non-specialised experts in the same layers.
 
 ## Credits and licence
 
-By Mike Shevchenko, with AI agents that wrote code and reviewed each other's results. Built on Strata by Niko1221 and contributors, llama.cpp's encoder and Hugging Face transformers; the Windows stack fix in our branch comes from the alesha-pro line of Strata. An outside review of v0.1 led to the corrections of v0.1.1. MIT licence, see `LICENSE`.
+By Mike Shevchenko, with AI agents that wrote code and reviewed each other's results. Built on Strata by Niko1221 and contributors, llama.cpp's encoder and Hugging Face transformers; the Windows stack fix in our branch comes from the alesha-pro line of Strata. An outside review of v0.1 led to the corrections of v0.1.1. v0.2 adds the training result. MIT licence, see `LICENSE`.
