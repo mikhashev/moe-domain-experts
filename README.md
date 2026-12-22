@@ -1,5 +1,7 @@
 # Training a few experts of a quantized MoE model
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25515388.svg)](https://doi.org/10.5281/zenodo.25515388) (all versions; v0.2 is [10.5281/zenodo.25515389](https://doi.org/10.5281/zenodo.25515389))
+
 **A model with many experts uses some of them mostly for one kind of text. Can we find those experts, show that the model needs them, train only them on one 32 GB card, and put them back into the compressed model that is actually served?**
 
 Status on 2026-12-22 (v0.2): **half yes.** The experts can be found and the model needs them. Training only 68 of them (0.66 % of all experts) on one 32 GB card works, and the gain survives the way back into the compressed model: about 0.14 nats less loss on new domain texts. **But training 68 busy but non-specialised experts in the same layers gives the same gain.** At this budget the map does not tell you where to train, and it seems to narrow what else the training changes (an observation, not a passed test). Details in [section 5](#5-training-the-68-against-a-control-group).

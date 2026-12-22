@@ -8,5 +8,6 @@ authors:
     alias: mikhashev
 license: MIT
 version: "0.2"
+doi: 10.5281/zenodo.25515388
 url: "https://github.com/mikhashev/moe-domain-experts"
 date-released: 2026-12-22
