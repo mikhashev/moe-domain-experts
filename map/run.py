@@ -25,7 +25,9 @@ import pathlib
 import subprocess
 import time
 
-import dump
+import sys as _sys
+_sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))   # works under python -I too
+import dump  # noqa: E402
 
 LAYERS = 40
 

@@ -17,7 +17,9 @@ import json
 
 import numpy as np
 
-import dump
+import sys as _sys
+_sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))   # works under python -I too
+import dump  # noqa: E402
 
 FIRST_COUNTED = 256
 MASKS = ("all", "no_digit", "letter", "common")
