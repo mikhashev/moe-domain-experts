@@ -39,7 +39,7 @@ def sha(path):
 
 
 def start(cfg, env, err):
-    args = [cfg["exe"], "--serve", *cfg["args"], "--prompt-cache", "0"]
+    args = [cfg["exe"], "--serve", *cfg["args"], "--prompt-cache", "0", "--suffix-draft", "0", "--spec", "0"]   # no speculative drafts
     p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True, cwd=cfg.get("cwd"), env=env, bufsize=1)
     t0 = time.time()
     for line in p.stdout:
@@ -87,7 +87,14 @@ def main():
         raise SystemExit(f"{out} is not empty: an earlier run could pass for this one")
     out.mkdir(parents=True, exist_ok=True)
     groups = [[k] for k in range(len(wins))] if a.per_window else [list(range(len(wins)))]
-    files = {x: sha(x) for x in [cfg["exe"], *cfg["args"]] if os.path.isfile(str(x))}
+    base = pathlib.Path(cfg.get("cwd") or ".")
+    named = [cfg["exe"]] + [cfg["args"][i + 1] for i, x in enumerate(cfg["args"][:-1]) if x in ("--model", "--native", "--ple-gguf")]
+    files = {}
+    for x in named:
+        f = pathlib.Path(x) if pathlib.Path(x).is_absolute() else base / x
+        if not f.is_file():
+            raise SystemExit(f"{x}: no such file (the engine, the model and the lookup table must exist and are hashed)")
+        files[str(x)] = sha(f)
     record = {"engine": cfg, "files_sha256": files, "windows": a.windows, "per_window": a.per_window, "dump": not a.no_dump,
               "first_logits": a.first_logits, "gen": a.gen, "runs": []}
     failed = False
@@ -115,6 +122,14 @@ def main():
                "shutdown_seconds": round(shutdown, 2), "exit": code, "requests": reqs}
         if code != 0:
             failed = True
+        if a.first_logits and not failed:      # the engine only warns on stderr if it cannot write them
+            fl = [out / f"first{tag}.{n}" for n in range(len(group))]
+            sizes = [f.stat().st_size if f.is_file() else 0 for f in fl]
+            if min(sizes) == 0 or len(set(sizes)) != 1 or sizes[0] % 4:
+                run["first_logits"] = {"ok": False, "sizes": sizes}
+                failed = True
+            else:
+                run["first_logits"] = {"ok": True, "bytes": sizes[0]}
         if not a.no_dump and not failed:
             routed = len(wins[group[0]]["ids"]) - 1
             try:

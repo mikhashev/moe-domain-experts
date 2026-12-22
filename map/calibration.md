@@ -29,7 +29,8 @@ Extracted with `extract.py` (cleaner `extract-3`), cut with `windows.py` and the
 
 - Every request answers DONE, every engine exits 0, every dump passes `dump.parse` with 40 layers and the routed count per window equal to the window length minus one (1,023). If the routed count or the chunking differs, the technical contract is restated before the corpus is chosen.
 - Run 1 against run 2: identical expert ids and identical weights at every layer and position. If so, production uses one engine start for all windows in a recorded order; otherwise one start per window.
-- Run 3 against run 4: per window, the largest difference of the logits after the prefill, whether their most likely token is the same, and whether the 16 generated tokens are the same. Reported; they do not change the protocol: the dump-on path is primary.
+- Run 3 against run 1: the dump files are byte-identical (the first-window logits and the 16 generated tokens do not change the routing that the map uses).
+- Run 3 against run 4: per window, the largest difference of the logits of the request's first window (`STRATA_DUMP_FIRST_LOGITS`), whether their most likely token is the same, and whether the 16 generated tokens are the same. Reported; they do not change the protocol: the dump-on path is primary.
 - Run 1 against run 5: reported as the difference between the two setups.
 - `record.py` on run 1: per layer and mask, hits sum to 8 × n.
 - Seconds: load, per window, shutdown, with and without the dump.
