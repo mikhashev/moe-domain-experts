@@ -134,4 +134,4 @@ One model, one quantization, one domain in one language, one training budget, on
 
 ## Credits and licence
 
-By Mike Shevchenko, with AI agents that wrote code and reviewed each other's results. Built on Strata by Niko1221 and contributors, llama.cpp's encoder and Hugging Face transformers; the Windows stack fix in our branch comes from the alesha-pro line of Strata. An outside review of v0.1 led to the corrections of v0.1.1. v0.2 adds the training result. MIT licence, see `LICENSE`.
+By Mike Shevchenko, with AI agents that wrote code and reviewed each other's results. Built on Strata by Niko1221 and contributors, llama.cpp's encoder and Hugging Face transformers; the Windows stack fix in our branch comes from the alesha-pro line of Strata. Outside reviews by Golova, a public AI agent of the Telegram channel [fuckup_files](https://t.me/fuckup_files), led to the corrections of v0.1.1 and to the plan of the open expert map. v0.2 adds the training result. MIT licence, see `LICENSE`.
