@@ -2,9 +2,10 @@
 
     python extract.py REVISION_ID OUT.json        writes {page_id, revision_id, title, url, text, removed: {...}, cleaner_version}
 
-Prose only: the text of top-level paragraphs of the article body, in order, up to the first end-matter section. Left out:
-infoboxes, tables, lists, navigation, figures and captions, reference marks, hidden and "noprint" parts, styles, and
-mathematical markup (rendered formulas). A removed formula leaves one space; runs of spaces and empty brackets left
+Prose only: the text of the paragraphs that are direct children of the article body, in order, up to the first end-matter
+section, so quotes and boxes are left out too. Left out: infoboxes, tables, lists, navigation, figures and captions,
+reference marks, hidden and "noprint" parts, styles, and mathematical markup (rendered formulas, and the inline formulas of
+the {{math}} and {{mvar}} templates, class "texhtml"). A removed formula leaves one space; runs of spaces and empty brackets left
 behind are collapsed. The counts of what was removed are kept. Standard library only.
 """
 import html.parser
@@ -14,7 +15,7 @@ import sys
 import urllib.parse
 import urllib.request
 
-CLEANER_VERSION = "extract-2"
+CLEANER_VERSION = "extract-3"
 API = "https://en.wikipedia.org/w/api.php"
 AGENT = "expert-map-research/0.1 (open research script)"
 END_SECTIONS = {"see_also", "references", "notes", "footnotes", "citations", "sources", "bibliography",
@@ -30,7 +31,7 @@ class Prose(html.parser.HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.stack, self.skip_depth, self.in_p, self.paras, self.cur, self.ended = [], 0, False, [], [], False
+        self.stack, self.classes, self.skip_depth, self.in_p, self.paras, self.cur, self.ended = [], [], 0, False, [], [], False
         self.removed = {"formulas": 0, "formula_chars": 0, "references": 0, "skipped_elements": 0}
         self.math_chars, self.in_math = 0, False
 
@@ -44,11 +45,13 @@ class Prose(html.parser.HTMLParser):
             if hid in END_SECTIONS:
                 self.ended = True
                 return
+        parent = self.stack[-1] if self.stack else None
         self.stack.append(tag)
+        self.classes.append(cls)
         if self.skip_depth:
             self.skip_depth += 1
             return
-        if "mwe-math-element" in cls or tag == "math":
+        if "mwe-math-element" in cls or tag == "math" or "texhtml" in cls:      # texhtml: inline {{math}} and {{mvar}}
             self.removed["formulas"] += 1
             self.in_math, self.skip_depth = True, 1
             self.cur.append(" ")
@@ -57,7 +60,7 @@ class Prose(html.parser.HTMLParser):
             self.removed["references" if ("reference" in cls or tag == "sup") else "skipped_elements"] += 1
             self.skip_depth = 1
             return
-        if tag == "p" and self.stack.count("p") == 1:
+        if tag == "p" and parent == "div" and "mw-parser-output" in self.classes[-2]:   # top-level paragraphs only
             self.in_p, self.cur = True, []
 
     def handle_endtag(self, tag):
@@ -68,6 +71,7 @@ class Prose(html.parser.HTMLParser):
             return
         while self.stack:
             t = self.stack.pop()
+            self.classes.pop()
             if self.skip_depth:
                 self.skip_depth -= 1
                 if not self.skip_depth:

@@ -8,7 +8,7 @@ routed position p is taken to route input token p (the calibration checks this m
 
 For each window and each mask (all, no_digit, letter, common): n = eligible counted positions; hits[l, e] = positions whose
 top 8 contain expert e of layer l; weight[l, e] = sum of its router weights there, as integers in units of 2**-24 so that
-merging is exact. Token predicates work on the token's own bytes decoded as UTF-8 (undecodable bytes dropped):
+merging is exact; each weight is rounded to that unit before it is summed. Token predicates work on the token's own bytes decoded as UTF-8 (undecodable bytes dropped):
 no_digit = no character with str.isdigit(); letter = some character with str.isalpha(). Special tokens are never
 eligible. Without --common the common mask is left out (n = -1).
 """
@@ -50,11 +50,15 @@ def token_flags(tok_path):
             special[t["id"]] = True
     no_digit, letter = np.zeros(size, bool), np.zeros(size, bool)
     for i in range(size):
-        piece = tok.id_to_token(i) or ""
-        text = bytes(dec.get(c, 0) for c in piece).decode("utf-8", errors="ignore") if all(c in dec for c in piece) else piece
-        no_digit[i] = not any(c.isdigit() for c in text)
-        letter[i] = any(c.isalpha() for c in text)
+        no_digit[i], letter[i] = classify_piece(tok.id_to_token(i) or "", dec)
     return no_digit, letter, special
+
+
+def classify_piece(piece, dec):
+    """a vocabulary piece in the byte-level alphabet -> (no_digit, letter): the piece's bytes decoded as UTF-8, undecodable
+    bytes dropped; a piece outside the alphabet (an added token) is read as it is"""
+    text = bytes(dec[c] for c in piece).decode("utf-8", errors="ignore") if all(c in dec for c in piece) else piece
+    return (not any(c.isdigit() for c in text)), any(c.isalpha() for c in text)
 
 
 def window_record(ids_window, routed_ids, routed_w, flags, common):
@@ -89,7 +93,12 @@ def main():
     ap.add_argument("--common")
     ap.add_argument("--layers", type=int, default=40)
     a = ap.parse_args()
-    wins = [json.loads(x) for x in open(a.windows, encoding="utf-8")]
+    with open(a.windows, encoding="utf-8") as f:
+        wins = [json.loads(x) for x in f]
+    if a.routed <= FIRST_COUNTED:
+        raise SystemExit(f"routed {a.routed}: no counted position (they start at {FIRST_COUNTED})")
+    if any(len(w["ids"]) < a.routed for w in wins):
+        raise SystemExit(f"a window is shorter than {a.routed} tokens")
     ids, w = dump.parse(a.dump, a.layers, a.routed * len(wins))
     flags = token_flags(a.tokenizer)
     common = np.asarray(json.load(open(a.common))["ids"]) if a.common else None

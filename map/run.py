@@ -1,18 +1,21 @@
 """Read windows through the engine with the routing dump on, and check the dump (map/PREREG.md). GPU.
 
-    python run.py ENGINE.json WINDOWS.jsonl OUT_DIR [--per-window] [--logpos] [--no-dump]
+    python run.py ENGINE.json WINDOWS.jsonl OUT_DIR [--per-window] [--no-dump] [--first-logits] [--gen N]
 
 ENGINE.json (local, not committed): {"exe": path, "args": [...], "cwd": path or null}, the engine's own arguments for the
 reference configuration (model file, lookup table, context). This script adds `--serve` and `--prompt-cache 0`.
 
 One engine start for all windows in the order of WINDOWS.jsonl (default), or one start per window (--per-window). Each
-window is sent as `GEN 1 <ids>`; the run fails unless every request answers DONE. With the dump on (default):
-STRATA_DBG_FEAT=OUT_DIR/dump.bin (or dump.<k>.bin per window) and STRATA_DBG_FEAT_LAYERS=-1; after the engine has exited,
-dump.parse checks the whole file. --logpos also writes STRATA_LOGPOS (log-probabilities of every position, via the
-engine's window-reading path, `--short-read`), for the comparison with and without the dump.
+window is sent as `GEN <N> <ids>` (N = 1 unless --gen); the run fails unless every request answers DONE. With the dump on
+(default): STRATA_DBG_FEAT=OUT_DIR/dump.bin (or dump.<k>.bin per window) and STRATA_DBG_FEAT_LAYERS=-1; after the engine
+has exited, dump.parse checks the whole file. Every other STRATA_ variable of the calling environment is removed.
+--first-logits writes, per request, the logits after the prefill (STRATA_DUMP_FIRST_LOGITS=OUT_DIR/first[.k], one file
+per request); with --gen N the generated tokens are kept too. Both serve the comparison with and without the dump: the
+dump makes the engine read the prompt by chunks, and these outputs show whether that changes the result.
 
-Writes OUT_DIR/run.json: the command line, the STRATA_ environment, per request the window's ids checksum, seconds and the
-engine's answer, the engine's exit code, the parse result and the routed positions per window.
+Writes OUT_DIR/run.json: the command line, the STRATA_ environment, sha256 of the engine and of every existing file named in
+its arguments (model, lookup table), per request the window's ids checksum, seconds, generated tokens and the engine's
+answer, the engine's exit code, the parse result and the routed positions per window.
 """
 import argparse
 import hashlib
@@ -45,14 +48,16 @@ def start(cfg, env, err):
     raise SystemExit(f"the engine ended before READY (exit {p.wait()})")
 
 
-def ask(p, ids):
-    t0 = time.time()
-    p.stdin.write("GEN 1 " + ",".join(map(str, ids)) + "\n")
+def ask(p, ids, gen):
+    t0, got = time.time(), []
+    p.stdin.write(f"GEN {gen} " + ",".join(map(str, ids)) + "\n")
     p.stdin.flush()
     for line in p.stdout:
-        if line.startswith(("DONE", "ERR")):
-            return line.strip(), time.time() - t0
-    return "no answer", time.time() - t0
+        if line.startswith("T "):
+            got.append(int(line.split()[1]))
+        elif line.startswith(("DONE", "ERR")):
+            return line.strip(), got, time.time() - t0
+    return "no answer", got, time.time() - t0
 
 
 def stop(p):
@@ -68,33 +73,38 @@ def stop(p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("engine"), ap.add_argument("windows"), ap.add_argument("out")
-    ap.add_argument("--per-window", action="store_true"), ap.add_argument("--logpos", action="store_true"), ap.add_argument("--no-dump", action="store_true")
+    ap.add_argument("--per-window", action="store_true"), ap.add_argument("--no-dump", action="store_true")
+    ap.add_argument("--first-logits", action="store_true"), ap.add_argument("--gen", type=int, default=1)
     a = ap.parse_args()
-    cfg = json.load(open(a.engine, encoding="utf-8"))
-    wins = [json.loads(x) for x in open(a.windows, encoding="utf-8")]
+    with open(a.engine, encoding="utf-8") as f:
+        cfg = json.load(f)
+    with open(a.windows, encoding="utf-8") as f:
+        wins = [json.loads(x) for x in f]
+    if len({len(w["ids"]) for w in wins}) != 1:
+        raise SystemExit("the windows of one run must all have the same length")
     out = pathlib.Path(a.out)
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"{out} is not empty: an earlier run could pass for this one")
     out.mkdir(parents=True, exist_ok=True)
     groups = [[k] for k in range(len(wins))] if a.per_window else [list(range(len(wins)))]
-    record = {"engine": cfg, "exe_sha256": sha(cfg["exe"]), "windows": a.windows, "per_window": a.per_window, "dump": not a.no_dump,
-              "logpos": a.logpos, "runs": []}
+    files = {x: sha(x) for x in [cfg["exe"], *cfg["args"]] if os.path.isfile(str(x))}
+    record = {"engine": cfg, "files_sha256": files, "windows": a.windows, "per_window": a.per_window, "dump": not a.no_dump,
+              "first_logits": a.first_logits, "gen": a.gen, "runs": []}
     failed = False
     for gi, group in enumerate(groups):
-        env = {k: v for k, v in os.environ.items() if not k.startswith(("STRATA_DBG", "STRATA_LOGPOS", "STRATA_DUMP"))}
+        env = {k: v for k, v in os.environ.items() if not k.startswith("STRATA_")}
         tag = f".{gi}" if a.per_window else ""
         dump_path = out / f"dump{tag}.bin"
         if not a.no_dump:
             env.update(STRATA_DBG_FEAT=str(dump_path), STRATA_DBG_FEAT_LAYERS="-1")
-        if a.logpos:
-            env["STRATA_LOGPOS"] = str(out / f"logpos{tag}.tsv")
-        cfg_run = dict(cfg, args=[*cfg["args"], *(["--short-read", str(len(wins[group[0]]["ids"]) - 1)] if a.logpos else [])])
-        with open(out / f"stderr{tag}.txt", "w") as err:
-            p, args, load = start(cfg_run, env, err)
+        if a.first_logits:
+            env["STRATA_DUMP_FIRST_LOGITS"] = str(out / f"first{tag}")
+        with open(out / f"stderr{tag}.txt", "w", encoding="utf-8", errors="replace") as err:
+            p, args, load = start(cfg, env, err)
             reqs = []
             for k in group:
-                ans, sec = ask(p, wins[k]["ids"])
-                reqs.append({"window": k, "ids_sha256": wins[k]["ids_sha256"], "answer": ans, "seconds": round(sec, 4)})
+                ans, got, sec = ask(p, wins[k]["ids"], a.gen)
+                reqs.append({"window": k, "ids_sha256": wins[k]["ids_sha256"], "answer": ans, "tokens": got, "seconds": round(sec, 4)})
                 if not ans.startswith("DONE"):
                     failed = True
                     break

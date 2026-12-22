@@ -4,32 +4,32 @@ Eight windows from four English Wikipedia articles on history, far from the four
 
 ## Texts and windows
 
-Extracted with `extract.py` (cleaner `extract-2`), cut with `windows.py` and the pack's `tokenizer/tokenizer.json` (sha256 `acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e`). Retrieved 2026-12-22.
+Extracted with `extract.py` (cleaner `extract-3`), cut with `windows.py` and the pack's `tokenizer/tokenizer.json` (sha256 `acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e`). Retrieved 2026-12-22.
 
 | Article | page_id | revision | N tokens | window | offset | ids sha256 |
 |---|---|---|---|---|---|---|
 | Hanseatic League | 14105 | 1392647215 | 10948 | 0 | 2737 | `74829b3dd16668a2` |
 | Hanseatic League | 14105 | 1392647215 | 10948 | 1 | 6568 | `03f3a762c237df1d` |
-| Magna Carta | 20958 | 1391695984 | 14610 | 0 | 3652 | `219d8ef446a3fed6` |
-| Magna Carta | 20958 | 1391695984 | 14610 | 1 | 8766 | `c15955f3893ca904` |
+| Magna Carta | 20958 | 1391695984 | 14203 | 0 | 3550 | `0d14615592b738d4` |
+| Magna Carta | 20958 | 1391695984 | 14203 | 1 | 8521 | `c33fb89566f7ec2d` |
 | Ottoman Empire | 22278 | 1392794486 | 20808 | 0 | 5202 | `07de0b667dc121c3` |
 | Ottoman Empire | 22278 | 1392794486 | 20808 | 1 | 12484 | `5fba78bbeeab4a85` |
-| Silk Road | 54253 | 1392650112 | 11333 | 0 | 2833 | `c82ddba0e53babfd` |
-| Silk Road | 54253 | 1392650112 | 11333 | 1 | 6799 | `0e77a51121a14a4b` |
+| Silk Road | 54253 | 1392650112 | 11057 | 0 | 2764 | `7df6617f43d1e226` |
+| Silk Road | 54253 | 1392650112 | 11057 | 1 | 6634 | `e2f3a958a0bd7b36` |
 
-## Runs (all on the reference configuration, `run.py`)
+## Runs (all on the reference configuration, `run.py`: the release binary and the Balanced v3 pack, see PREREG "Changes after the stage 1 freeze")
 
 1. All 8 windows, one engine start, dump on.
 2. The same 8 windows, one engine start per window, dump on.
-3. All 8 windows, one start, dump on, with `--logpos`.
-4. All 8 windows, one start, dump off, with `--logpos`.
-5. Run 1 again on our build from source of the same release, for the comparison of setups.
+3. All 8 windows, one start, dump on, `--first-logits --gen 16`.
+4. All 8 windows, one start, dump off, `--first-logits --gen 16`.
+5. Run 1 again on our build from source of the release tag `7c98495a3` (without any change of ours), for the comparison of setups.
 
 ## Acceptance, fixed before the run
 
 - Every request answers DONE, every engine exits 0, every dump passes `dump.parse` with 40 layers and the routed count per window equal to the window length minus one (1,023). If the routed count or the chunking differs, the technical contract is restated before the corpus is chosen.
 - Run 1 against run 2: identical expert ids and identical weights at every layer and position. If so, production uses one engine start for all windows in a recorded order; otherwise one start per window.
-- Run 3 against run 4: the largest log-probability difference and the number of positions whose most likely token changes are reported. They do not change the protocol: the dump-on path is primary.
+- Run 3 against run 4: per window, the largest difference of the logits after the prefill, whether their most likely token is the same, and whether the 16 generated tokens are the same. Reported; they do not change the protocol: the dump-on path is primary.
 - Run 1 against run 5: reported as the difference between the two setups.
 - `record.py` on run 1: per layer and mask, hits sum to 8 × n.
 - Seconds: load, per window, shutdown, with and without the dump.

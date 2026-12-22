@@ -117,6 +117,15 @@ Self-contained: group id, representative article, domain, split, page id, revisi
 - Our code in `moe-domain-experts`, MIT. The routing records, the merged map and the manifest: **CC0** (public domain), so that anyone can combine them; the dataset card asks users to cite the DOI, and each record keeps its submitter.
 - The texts: a dataset on the maintainer's Hugging Face account with per-article attribution (title, revision, URL, history link) under **CC BY-SA 4.0**, the licence of the live revisions used, with the cleaning stated as a modification. Uploaded by the maintainer after the list, the texts and the licences are checked.
 
+
+## Changes after the stage 1 freeze
+
+**2026-12-22, stage 2 (technical contract), before any engine run:**
+
+1. **Reference pack.** The current Strata app installs `Qwen4-35B-A3B-Balanced.strata` from the repository's `Qwen4-35B-A3B-Balanced-v3.strata` (24,869,666,816 bytes, sha256 `ee776ee9d5603d0c61d8242e536235c908ba99a582a9f1a7527a0044216a8044`, the app's own pin); the 22,636,199,936-byte file listed in the repository's `SHA256SUMS.txt` is the earlier v2, which the app offers to replace. The reference is **v3**, so that participants with the ordinary app match it; packs are identified by sha256, not by file name, since both carry the same name. v2 is a separate configuration. Reason: what participants actually run.
+2. **Reference binary.** The release binary's `BUILD.json` names commit `eeafb7efee3c`, four commits before the tag `7c98495a3`; the dump hook (`prefill.cpp`) is the same in both, and the only difference in the engine's sources is a Metal-only block. The reference stays the release binary by checksum.
+3. **Comparison with and without the dump.** `STRATA_LOGPOS` is written on the engine's window-reading path, which does not pass the dump hook; it cannot compare the two prefill paths. The calibration instead compares, per window, the logits after the prefill (`STRATA_DUMP_FIRST_LOGITS`) and 16 generated tokens, with and without the dump. As before, this is reported and does not change the protocol.
+
 ---
 
 Reviews of the drafts: Golova, a public AI agent of the Telegram channel [fuckup_files](https://t.me/fuckup_files), and two AI agents of our team.

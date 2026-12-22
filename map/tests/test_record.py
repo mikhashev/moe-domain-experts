@@ -55,20 +55,35 @@ class Predicates(unittest.TestCase):
         ids = self.tok.encode(" é", add_special_tokens=False).ids
         self.assertTrue(any(self.letter[i] for i in ids))
 
-    def test_mixed_token(self):
-        ids = self.tok.encode("A4", add_special_tokens=False).ids
-        if len(ids) == 1:
-            self.assertFalse(self.no_digit[ids[0]])
-            self.assertTrue(self.letter[ids[0]])
-
-    def test_byte_fragment(self):              # a CJK character split into byte pieces: no piece is a letter or a digit
-        ids = self.tok.encode("𠜎", add_special_tokens=False).ids
-        if len(ids) > 1:
-            self.assertFalse(any(self.letter[i] for i in ids))
-            self.assertTrue(all(self.no_digit[i] for i in ids))
-
     def test_special_token(self):
         self.assertTrue(self.special.any())
+
+    def test_no_mixed_tokens_in_this_vocabulary(self):     # digits are always their own tokens here
+        self.assertEqual(int((~self.no_digit & self.letter & ~self.special).sum()), 0)
+
+    def test_byte_fragment(self):              # a rare character split into byte pieces: no piece is a letter or a digit
+        ids = self.tok.encode("𠜎", add_special_tokens=False).ids
+        self.assertGreater(len(ids), 1)
+        self.assertFalse(any(self.letter[i] for i in ids))
+        self.assertTrue(all(self.no_digit[i] for i in ids))
+
+
+class Pieces(unittest.TestCase):
+    """classify_piece on synthetic pieces in the byte-level alphabet"""
+    dec = record.byte_decoder()
+    enc = {b: c for c, b in dec.items()}
+
+    def piece(self, b):
+        return "".join(self.enc[x] for x in b)
+
+    def test_cases(self):
+        cases = {b"A4": (False, True), b" the": (True, True), b"7": (False, False), "²".encode(): (False, False),
+                 b"_": (True, False), " é".encode(): (True, True), b" ": (True, False), "𠜎".encode()[:2]: (True, False)}
+        for b, want in cases.items():
+            self.assertEqual(record.classify_piece(self.piece(b), self.dec), want, b)
+
+    def test_added_token_read_as_is(self):
+        self.assertEqual(record.classify_piece("<|im_end|>", self.dec), (True, True))
 
 
 class Arithmetic(unittest.TestCase):
