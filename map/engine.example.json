@@ -1,6 +1,9 @@
 {
- "_comment": "Copy to map/engine.local.json (not committed) and fill in the paths. The exact flags are confirmed by the calibration.",
+ "_comment": "Copy to engine.local.json (not committed) and fill in the paths. args = the app_engine_args that prepare.py prints, plus --deterministic and --max-context. extra_files: the .strata (read through the prepared GGUF).",
  "exe": "PATH/TO/strata-q4-lite-0.1.89-windows-x86_64-cuda-cuda13/strata.exe",
  "cwd": null,
- "args": ["--model", "PATH/TO/Qwen4-35B-A3B-Balanced.strata", "--ple-gguf", "PATH/TO/Qwen4-35B-A3B-PLE-Q4.gguf", "--max-ctx", "4096"]
+ "args": ["--pack", "PREP/pack", "--native", "PREP/Balanced.gguf", "--native-dense-gguf", "PREP/Balanced.gguf", "--ple-gguf", "PATH/TO/Qwen4-35B-A3B-PLE-Q4.gguf",
+          "--expert-profile", "PREP/profile.bin", "--ple-io", "direct", "--expert-cache", "auto", "--kv-grow", "--prefill", "4096", "--kv", "int8", "--spec", "2",
+          "--deterministic", "--max-context", "4096"],
+ "extra_files": ["PATH/TO/Qwen4-35B-A3B-Balanced.strata"]
 }

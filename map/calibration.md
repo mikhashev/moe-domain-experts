@@ -1,4 +1,4 @@
-# Calibration of the English core v1 (stage 2 of map/PREREG.md; DRAFT, not yet run)
+# Calibration of the English core v1 (stage 2 of map/PREREG.md; run 2026-12-22)
 
 Eight windows from four English Wikipedia articles on history, far from the four domains. They never enter discovery, validation or test; a later candidate that overlaps one of them is excluded.
 
@@ -38,3 +38,36 @@ Extracted with `extract.py` (cleaner `extract-3`), cut with `windows.py` and the
 ## Not done by calibration
 
 No threshold, mask or selection rule is tuned on these windows. No candidate text is read by the engine.
+
+## Result, 2026-12-22
+
+Reference configuration: the release binary (sha256 in `run.json`), the Balanced v3 pack prepared for the main engine by the app's own `qwen4_main_prepare` (`prepare.py`), the app's engine arguments plus `--deterministic --max-context 4096`, no draft source. Raw output of `calibrate.py`:
+
+```
+run 1: ok True, starts 1, load 14.3 s, per window 0.271 s, exit [0]
+run 2: ok True, starts 8, load 94.8 s, per window 0.257 s, exit [0, 0, 0, 0, 0, 0, 0, 0]
+run 3: ok True, starts 1, load 14.8 s, per window 0.338 s, exit [0]
+run 4: ok True, starts 1, load 13.3 s, per window 0.324 s, exit [0]
+run 5: ok True, starts 1, load 12.9 s, per window 0.235 s, exit [0]
+run 1: dump parses, 40 layers x 1023 positions x 8 windows, weight sums 0.997437..1.002686
+run 1 against run 2 (one start for all against one per window): identical ids and weights -> production uses one start for all windows
+run 3 against run 1 (dump with --gen 16 and first logits): byte-identical
+window 0: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
+window 1: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
+window 2: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
+window 3: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
+window 4: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
+window 5: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
+window 6: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
+window 7: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
+run 1 against run 5 (release binary against our build of the tag): ids differ, weights differ; share of positions whose set of 8 differs, by layer: max 0.4649, mean 0.2697
+record.py on run 1: hits sum to 8 x n in every layer and mask, all 8 windows; n of window 0 per mask (all, no_digit, letter): [767, 693, 600]
+```
+
+Acceptance:
+- All runs answered DONE, exit 0, dumps complete: **routed count 1,023 per window, one record set per window as expected.**
+- **One engine start for all windows gives the same routing as one start per window** (bit for bit): production uses one start for all windows in a recorded order.
+- **The dump changes nothing** in this configuration: the logits of the first window and the 16 generated tokens are bit-identical with and without it, and the dump is byte-identical with and without `--gen 16`.
+- `record.py`: hits sum to 8 × n in every layer and mask.
+- **Release binary against our build of the same tag:** layer 0 routes identically; deeper layers swap mostly one of the eight experts at 4 % to 46 % of positions (on average 7.5 to 8 of 8 shared). At the level of the map the two agree: per-layer correlation of expert frequencies at least 0.9999, largest frequency difference 0.0062, 19.9 of the top 20 experts per layer shared. Records of different builds are kept apart, as the protocol already says.
+- Seconds: engine start about 14 s; about 0.25 to 0.34 s per window; 352 windows in one start about 2 minutes.

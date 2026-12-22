@@ -2,8 +2,11 @@
 
     python run.py ENGINE.json WINDOWS.jsonl OUT_DIR [--per-window] [--no-dump] [--first-logits] [--gen N]
 
-ENGINE.json (local, not committed): {"exe": path, "args": [...], "cwd": path or null}, the engine's own arguments for the
-reference configuration (model file, lookup table, context). This script adds `--serve` and `--prompt-cache 0`.
+ENGINE.json (local, not committed): {"exe": path, "args": [...], "cwd": path or null, "extra_files": [paths]}, the engine's
+own arguments for the reference configuration (as the app passes them, see prepare.py) and files the engine reads without
+naming them on the command line (the .strata, whose path is inside the prepared GGUF); all are hashed. This script adds
+`--serve`, `--prompt-cache 0` and leaves no draft source: `--suffix-draft 0`, the app's `--mtp` dropped (the native pack
+requires `--spec 2` or more, which stays).
 
 One engine start for all windows in the order of WINDOWS.jsonl (default), or one start per window (--per-window). Each
 window is sent as `GEN <N> <ids>` (N = 1 unless --gen); the run fails unless every request answers DONE. With the dump on
@@ -41,7 +44,15 @@ def sha(path):
 
 
 def start(cfg, env, err):
-    args = [cfg["exe"], "--serve", *cfg["args"], "--prompt-cache", "0", "--suffix-draft", "0", "--spec", "0"]   # no speculative drafts
+    own, skip = [], 0
+    for i, x in enumerate(cfg["args"]):          # the app's speculative flags give way to ours
+        if skip:
+            skip -= 1
+        elif x in ("--suffix-draft", "--mtp", "--spec-min-p"):
+            skip = 1
+        else:
+            own.append(x)
+    args = [cfg["exe"], "--serve", *own, "--prompt-cache", "0", "--suffix-draft", "0"]   # no draft source (no --mtp, no prompt lookup); the native pack requires --spec >= 2
     p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True, cwd=cfg.get("cwd"), env=env, bufsize=1)
     t0 = time.time()
     for line in p.stdout:
@@ -90,13 +101,17 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     groups = [[k] for k in range(len(wins))] if a.per_window else [list(range(len(wins)))]
     base = pathlib.Path(cfg.get("cwd") or ".")
-    named = [cfg["exe"]] + [cfg["args"][i + 1] for i, x in enumerate(cfg["args"][:-1]) if x in ("--model", "--native", "--ple-gguf")]
+    flags = ("--model", "--native", "--native-dense-gguf", "--ple-gguf", "--expert-profile", "--pack")
+    named = [cfg["exe"], *cfg.get("extra_files", [])] + [cfg["args"][i + 1] for i, x in enumerate(cfg["args"][:-1]) if x in flags]
     files = {}
     for x in named:
         f = pathlib.Path(x) if pathlib.Path(x).is_absolute() else base / x
-        if not f.is_file():
-            raise SystemExit(f"{x}: no such file (the engine, the model and the lookup table must exist and are hashed)")
-        files[str(x)] = sha(f)
+        if f.is_dir():                            # the pack folder: every file in it
+            files.update({str(g): sha(g) for g in sorted(f.rglob("*")) if g.is_file()})
+        elif f.is_file():
+            files[str(x)] = sha(f)
+        else:
+            raise SystemExit(f"{x}: no such file or folder (every model file the engine reads must exist and is hashed)")
     record = {"engine": cfg, "files_sha256": files, "windows": a.windows, "per_window": a.per_window, "dump": not a.no_dump,
               "first_logits": a.first_logits, "gen": a.gen, "runs": []}
     failed = False
