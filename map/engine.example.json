@@ -1,0 +1,6 @@
+{
+ "_comment": "Copy to map/engine.local.json (not committed) and fill in the paths. The exact flags are confirmed by the calibration.",
+ "exe": "PATH/TO/strata-q4-lite-0.1.89-windows-x86_64-cuda-cuda13/strata.exe",
+ "cwd": null,
+ "args": ["--model", "PATH/TO/Qwen4-35B-A3B-Balanced.strata", "--ple-gguf", "PATH/TO/Qwen4-35B-A3B-PLE-Q4.gguf", "--max-ctx", "4096"]
+}
