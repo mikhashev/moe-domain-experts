@@ -60,7 +60,9 @@ window 4: with against without the dump: logits max |diff| 0, same argmax True, 
 window 5: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
 window 6: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
 window 7: with against without the dump: logits max |diff| 0, same argmax True, 16 tokens same True
-run 1 against run 5 (release binary against our build of the tag): ids differ, weights differ; share of positions whose set of 8 differs, by layer: max 0.4649, mean 0.2697
+run 1 against run 5 (release binary against our build of the tag): ids differ, weights differ; share of positions whose set of 8 differs, by layer: max 0.4649, mean 0.2697, min past layer 0 0.0389
+run 1 against run 5: layer 0, positions whose set differs 13 of 8184; same set in another order 0.3475 of all positions; experts shared per position, by layer: min mean 7.467
+run 1 against run 5, expert frequency (share of positions that route to it) per layer: correlation min 0.99988, largest difference 0.0067, top 20 shared mean 19.88 min 19
 record.py on run 1: hits sum to 8 x n in every layer and mask, all 8 windows; n of window 0 per mask (all, no_digit, letter): [767, 693, 600]
 ```
 
@@ -69,5 +71,7 @@ Acceptance:
 - **One engine start for all windows gives the same routing as one start per window** (bit for bit): production uses one start for all windows in a recorded order.
 - **The dump changes nothing** in this configuration: the logits of the first window and the 16 generated tokens are bit-identical with and without it, and the dump is byte-identical with and without `--gen 16`.
 - `record.py`: hits sum to 8 × n in every layer and mask.
-- **Release binary against our build of the same tag:** layer 0 routes identically; deeper layers swap mostly one of the eight experts at 4 % to 46 % of positions (on average 7.5 to 8 of 8 shared). At the level of the map the two agree: per-layer correlation of expert frequencies at least 0.9999, largest frequency difference 0.0062, 19.9 of the top 20 experts per layer shared. Records of different builds are kept apart, as the protocol already says.
+- **Release binary against our build of the same tag:** at layer 0 the set of eight differs at 13 of 8,184 positions (0.2 %); deeper layers swap mostly one of the eight experts at 4 % to 46 % of positions (on average 7.5 to 8 of 8 shared); at 35 % of all positions the set is the same and only the order differs. At the level of the map the two agree: per-layer correlation of expert frequencies at least 0.99988, largest frequency difference 0.0067, on average 19.9 of the top 20 experts per layer shared (at least 19). Records of different builds are kept apart, as the protocol already says, and records of different setups are compared by expert id, never by the order of the eight.
 - Seconds: engine start about 14 s; about 0.25 to 0.34 s per window; 352 windows in one start about 2 minutes.
+
+Correction, 2026-12-22, after the stage 2 freeze, found by a reviewer: the first wording said "layer 0 routes identically" and gave the frequency figures from a one-off computation (0.9999, 0.0062). `calibrate.py` now computes the layer-0 count, the reordered share and the frequency comparison itself; the output block above and the bullet are its numbers. No run was repeated and no rule changed.

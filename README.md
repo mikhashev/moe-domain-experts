@@ -118,6 +118,8 @@ A domain part crosses the language for both arms, about 0.03 more than on other 
 - Training only the 31 of the 68 that the same selection also finds on English text, to see whether the domain part comes without the broad change.
 - The same chain on an open corpus, with the scripts, so that others can repeat it. The numbers above cannot be repeated from outside yet, because the texts are private. **The list of the 68 experts is held back for the same reason:** by running other texts through the model, anyone could work out from it what the private texts are about. On the open corpus the list will be published.
 
+**The open map, in progress** (folder [`map/`](map/)): which experts of the official Strata Qwen4-35B-A3B pack serve four domains of English Wikipedia, measured on fixed article revisions with a protocol written before any routing was read ([`map/PREREG.md`](map/PREREG.md)). Done so far: the protocol in two frozen stages and the engine calibration on Strata release 0.2.37 ([`map/calibration.md`](map/calibration.md): the routing dump changes nothing, one engine start for all windows equals one per window). Next: the candidate articles ([`map/candidates.md`](map/candidates.md)), then the runs. The scripts there repeat every step: `prepare.py` prepares the pack with the app's own function, `run.py` runs the engine with the dump, `record.py` writes the per-window records.
+
 ## Taking it to another engine
 
 Only the measurements are tied to Strata. An engine needs three things:

@@ -12,6 +12,8 @@ import html.parser
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -102,11 +104,18 @@ def clean(s):
     return s.strip()
 
 
-def get(params):
+def get(params, api=API):
+    """one API request, retried after 2, 5 and 15 seconds on a network or server error"""
     q = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2"})
-    req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    req = urllib.request.Request(f"{api}?{q}", headers={"User-Agent": AGENT})
+    for wait in (2, 5, 15, None):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if wait is None or (isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429):
+                raise
+            time.sleep(wait)
 
 
 def fetch(revision_id):

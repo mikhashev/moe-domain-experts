@@ -53,7 +53,18 @@ def main(calib, tok):
     s1, s5 = np.sort(ids1.astype(int), 2), np.sort(ids5.astype(int), 2)
     differ = (s1 != s5).any(2).mean(1)
     say(f"run 1 against run 5 (release binary against our build of the tag): ids {'identical' if np.array_equal(ids1, ids5) else 'differ'}, weights {'identical' if np.array_equal(w1, w5) else 'differ'}; "
-        f"share of positions whose set of 8 differs, by layer: max {differ.max():.4f}, mean {differ.mean():.4f}")
+        f"share of positions whose set of 8 differs, by layer: max {differ.max():.4f}, mean {differ.mean():.4f}, min past layer 0 {differ[1:].min():.4f}")
+    npos = ids1.shape[1]
+    reordered = ((ids1 != ids5).any(2) & ~(s1 != s5).any(2)).mean()
+    shared = np.array([[len(set(a) & set(b)) for a, b in zip(s1[l], s5[l])] for l in range(LAYERS)])
+    say(f"run 1 against run 5: layer 0, positions whose set differs {int((s1[0] != s5[0]).any(1).sum())} of {npos}; "
+        f"same set in another order {reordered:.4f} of all positions; experts shared per position, by layer: min mean {shared.mean(1).min():.3f}")
+    freq = lambda ids: np.stack([np.bincount(ids[l].ravel().astype(int), minlength=256) / ids.shape[1] for l in range(LAYERS)])
+    f1, f5 = freq(ids1), freq(ids5)
+    corr = [np.corrcoef(f1[l], f5[l])[0, 1] for l in range(LAYERS)]
+    top = [len(set(np.argsort(-f1[l])[:20]) & set(np.argsort(-f5[l])[:20])) for l in range(LAYERS)]
+    say(f"run 1 against run 5, expert frequency (share of positions that route to it) per layer: correlation min {min(corr):.5f}, "
+        f"largest difference {np.abs(f1 - f5).max():.4f}, top 20 shared mean {np.mean(top):.2f} min {min(top)}")
     flags = record.token_flags(tok)
     for k in range(n):
         sl = slice(k * routed, (k + 1) * routed)
