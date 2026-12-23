@@ -22,6 +22,11 @@ class Welch(unittest.TestCase):
         self.assertTrue(math.isnan(float(analysis.welch_t(np.array([1.0, 1.0]), np.array([2.0, 2.0])))))
         self.assertTrue(math.isnan(float(analysis.welch_t(np.array([1.0, 1.0]), np.array([1.0, 1.0])))))
 
+    def test_constant_with_a_rounding_remainder_is_constant(self):
+        x = np.full(12, 37 / 767)                    # 12 equal values whose float variance need not be exactly zero
+        y = np.full(36, 5 / 767)
+        self.assertEqual(float(analysis.welch_t(x, y)), math.inf)
+
     def test_na_fails(self):
         self.assertTrue(math.isnan(float(analysis.welch_t(np.array([3.0, np.nan, 5.0]), np.array([1.0, 2.0, 3.0])))))
 
@@ -107,6 +112,18 @@ class Test(unittest.TestCase):
         _, p = analysis.permutation_p(Y, tgt, np.random.default_rng(3), b=999)
         self.assertGreater(p, 0.0125)
 
+    def test_nan_contrast_gives_p_one(self):
+        Y = np.array([np.nan] + [0.0] * 63)
+        tgt = np.array([True] * 16 + [False] * 48)
+        a, p = analysis.permutation_p(Y, tgt, np.random.default_rng(0), b=10)
+        self.assertTrue(math.isnan(a))
+        self.assertEqual(p, 1.0)
+
+    def test_strict_json_numbers(self):
+        self.assertEqual(analysis.num(math.inf), "+inf")
+        self.assertIsNone(analysis.num(math.nan))
+        self.assertEqual(analysis.num(0.5), 0.5)
+
     def test_seeds_fixed_and_distinct(self):
         s = analysis.seed("physics", "primary", "validation")
         self.assertEqual(s, analysis.seed("physics", "primary", "validation"))
@@ -130,6 +147,16 @@ class EndToEnd(unittest.TestCase):
     one word, so it passes every metric and the guard has to remove it"""
 
     def test_discover_and_validation(self):
+        for before in (True, False):
+            with self.subTest(guard_before_quota=before):
+                saved = analysis.GUARD_BEFORE_QUOTA
+                analysis.GUARD_BEFORE_QUOTA = before
+                try:
+                    self.run_corpus()
+                finally:
+                    analysis.GUARD_BEFORE_QUOTA = saved
+
+    def run_corpus(self):
         import hashlib
         import json
         import struct
@@ -187,14 +214,24 @@ class EndToEnd(unittest.TestCase):
             analysis.discover(types.SimpleNamespace(records=f"{d}/records.npz", manifest=f"{d}/manifest.json",
                                                     windows=f"{d}/windows.jsonl", dump=f"{d}/dump.bin", tokenizer=tok_path,
                                                     out=f"{d}/selection.json"))
-            sel = json.load(open(f"{d}/selection.json"))["sets"]
+            with open(f"{d}/selection.json") as f:
+                sel = json.load(f)["sets"]
             self.assertEqual([(r["layer"], r["expert"]) for r in sel["physics"]["selected"]], [(0, 200)])
             self.assertEqual([(r["layer"], r["expert"]) for r in sel["astronomy"]["removed_by_guard"]], [(1, 201)])
             self.assertEqual(sel["astronomy"]["selected"], [])
             analysis.test(types.SimpleNamespace(records=f"{d}/records.npz", manifest=f"{d}/manifest.json",
                                                 selection=f"{d}/selection.json", split="validation", validation=None,
                                                 out=f"{d}/result.json"))
-            res = json.load(open(f"{d}/result.json"))["domains"]
+            with open(f"{d}/result.json") as f:
+                res = json.load(f)["domains"]
+            self.assertNotIn("top_tokens", json.dumps(sel))
+            analysis.test(types.SimpleNamespace(records=f"{d}/records.npz", manifest=f"{d}/manifest.json",
+                                                selection=f"{d}/selection.json", split="test", validation=f"{d}/result.json",
+                                                out=f"{d}/result_test.json"))
+            with open(f"{d}/result_test.json") as f:
+                t = json.load(f)["domains"]
+            self.assertTrue(t["physics"]["replicated"])
+            self.assertFalse(t["astronomy"]["replicated"])
             self.assertTrue(res["physics"]["passes_stage"])
             self.assertAlmostEqual(res["physics"]["A"], 1.0)
             self.assertEqual(res["astronomy"]["p"], 1.0)
