@@ -6,7 +6,7 @@ e.g. anti=labels_anti.csv zcode=labels_zcode_3domains.csv,labels_zcode_clinical_
 
 A reviewer may have several files (one per part of the work) and may leave a candidate out (no row, or an empty label).
 Writes QUERY_DIR/reconcile.md: the sha256 of every file read; per domain, every candidate on which the reviewers who
-labelled it do not all agree, or that fewer than two reviewers labelled, with each label and reason; the count of the
+labelled it do not all agree, or that not every reviewer labelled, with each label and reason; the count of the
 unanimous ones; and the leakage joins proposed in `retells` by any reviewer, closed transitively, each with who proposed
 which edge. Writes QUERY_DIR/decisions_template.csv: one row per candidate to decide, for the maintainer.
 Decides nothing itself.
@@ -25,6 +25,7 @@ def main(qdir, specs):
     cands = [json.loads(x) for x in (q / "candidates.jsonl").read_text(encoding="utf-8").splitlines()]
     byid = {c["page_id"]: c for c in cands}
     labels, hashes, edges = defaultdict(dict), [], defaultdict(set)
+    reviewers = [s.split("=", 1)[0] for s in specs]
     for spec in specs:
         who, files = spec.split("=", 1)
         for name in files.split(","):
@@ -39,14 +40,15 @@ def main(qdir, specs):
                         raise SystemExit(f"{who} labels {pid} twice")
                     labels[pid][who] = (r["label"].strip(), r["reason"].strip())
                 for t in r["retells"].split():
+                    if int(t) not in byid or int(t) == pid:
+                        raise SystemExit(f"{name}: page_id {pid} retells {t}, not another candidate")
                     a, b = sorted((pid, int(t)))
                     edges[(a, b)].add(who)
-    reviewers = [s.split("=", 1)[0] for s in specs]
     out = ["# Labels side by side", "", "Files read:", ""] + [f"- {w}: `{n}` sha256 `{h}`" for w, n, h in hashes] + [""]
     todo = []
     for d in dict.fromkeys(c["domain"] for c in cands):
         rows = [c for c in cands if c["domain"] == d]
-        split = [c for c in rows if len({v[0] for v in labels[c["page_id"]].values()}) != 1 or len(labels[c["page_id"]]) < 2]
+        split = [c for c in rows if len({v[0] for v in labels[c["page_id"]].values()}) != 1 or len(labels[c["page_id"]]) < len(reviewers)]
         agreed = defaultdict(int)
         for c in rows:
             if c not in split:
