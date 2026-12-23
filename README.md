@@ -1,6 +1,6 @@
 # Training a few experts of a quantized MoE model
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25515388.svg)](https://doi.org/10.5281/zenodo.25515388) (all versions; v0.2 is [10.5281/zenodo.25515389](https://doi.org/10.5281/zenodo.25515389))
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25515388.svg)](https://doi.org/10.5281/zenodo.25515388) (all versions; v0.2 is [10.5281/zenodo.25515389](https://doi.org/10.5281/zenodo.25515389), v0.3 with the open expert map is [10.5281/zenodo.25571106](https://doi.org/10.5281/zenodo.25571106))
 
 **A model with many experts uses some of them mostly for one kind of text. Can we find those experts, show that the model needs them, train only them on one 32 GB card, and put them back into the compressed model that is actually served?**
 

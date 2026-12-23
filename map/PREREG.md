@@ -155,6 +155,7 @@ Self-contained: group id, representative article, domain, split, page id, revisi
 **2026-12-23, after test:**
 
 20. **Publication** (maintainer's word, team chat 646, after Anti and Zcode checked the folder against the frozen files, team chat 644 and 645): the dataset [`mikhashev/moe-expert-map-en-core-v1`](https://huggingface.co/datasets/mikhashev/moe-expert-map-en-core-v1), commit `8dd3ebbd75315c425d5ea6eb187c2687ccc28cc2`: the 176 article texts as cleaned (CC BY-SA 4.0, marked as modified), the manifest, `common.json`, `records.npz`, the sets, both results, the run with machine paths reduced to file names, and the selection process with all labels (CC0). Not published: the raw dump and the windows' token ids. The dataset card asks to cite the dataset and the code commit until a DOI is minted with the next release of this repository; the DOI is then added to the card.
+21. **DOI** (maintainer's word, team chat 665): release v0.3 of this repository, [10.5281/zenodo.25571106](https://doi.org/10.5281/zenodo.25571106); the dataset card cites it since its commit `2a7e2faf`.
 
 ---
 
