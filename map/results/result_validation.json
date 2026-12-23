@@ -1,0 +1,1270 @@
+{
+ "version": "analysis-1",
+ "split": "validation",
+ "numpy": "2.2.6",
+ "B": 10000,
+ "alpha": 0.0125,
+ "files": {
+  "records": "dc36f3333abb93a23ec2d04f14116ce8ff2f3eb8a72c17a070cab5f933312111",
+  "manifest": "85cad4ff2217f9cc2879075fd518159948f3e5d6bc577a56891943e32c7550a2",
+  "selection": "e595c5d13be2e32fe3f052d6abb8b371e75666ecb820793041d743c51d2e8914"
+ },
+ "domains": {
+  "physics": {
+   "size_S": 153,
+   "A": 0.16828334441121082,
+   "p": 9.999000099990002e-05,
+   "neighbour": {
+    "A": 0.08872554345510478,
+    "p": 0.0006999300069993001
+   },
+   "common": {
+    "groups": 64,
+    "excluded": [],
+    "A_all_c": 0.16828334441121082,
+    "A_common": 0.16748610740592823,
+    "verdict": "the association holds on this mask"
+   },
+   "passes_stage": true
+  },
+  "astronomy": {
+   "size_S": 190,
+   "A": 0.1683409244264507,
+   "p": 9.999000099990002e-05,
+   "neighbour": {
+    "A": 0.12252281616688396,
+    "p": 9.999000099990002e-05
+   },
+   "common": {
+    "groups": 64,
+    "excluded": [],
+    "A_all_c": 0.1683409244264507,
+    "A_common": 0.16628621120073672,
+    "verdict": "the association holds on this mask"
+   },
+   "passes_stage": true
+  },
+  "molecular_biology": {
+   "size_S": 172,
+   "A": 0.3032681221764046,
+   "p": 9.999000099990002e-05,
+   "neighbour": {
+    "A": 0.2569481292259179,
+    "p": 9.999000099990002e-05
+   },
+   "common": {
+    "groups": 64,
+    "excluded": [],
+    "A_all_c": 0.3032681221764046,
+    "A_common": 0.2993413741499632,
+    "verdict": "the association holds on this mask"
+   },
+   "passes_stage": true
+  },
+  "clinical_medicine": {
+   "size_S": 154,
+   "A": 0.28263068146542725,
+   "p": 9.999000099990002e-05,
+   "neighbour": {
+    "A": 0.22736347339101579,
+    "p": 9.999000099990002e-05
+   },
+   "common": {
+    "groups": 64,
+    "excluded": [],
+    "A_all_c": 0.28263068146542725,
+    "A_common": 0.2736369117328543,
+    "verdict": "the association holds on this mask"
+   },
+   "passes_stage": true
+  }
+ },
+ "coverage": {
+  "masks": [
+   "all",
+   "no_digit",
+   "letter",
+   "common"
+  ],
+  "groups": {
+   "physics-52": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      698,
+      482,
+      492
+     ],
+     [
+      767,
+      755,
+      652,
+      557
+     ]
+    ]
+   },
+   "physics-51": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      763,
+      679,
+      543
+     ],
+     [
+      767,
+      748,
+      663,
+      529
+     ]
+    ]
+   },
+   "physics-05": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      694,
+      571,
+      607
+     ],
+     [
+      767,
+      734,
+      647,
+      543
+     ]
+    ]
+   },
+   "physics-50": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      761,
+      674,
+      496
+     ],
+     [
+      767,
+      764,
+      689,
+      552
+     ]
+    ]
+   },
+   "physics-35": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      751,
+      680,
+      483
+     ],
+     [
+      767,
+      765,
+      696,
+      503
+     ]
+    ]
+   },
+   "physics-46": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      739,
+      645,
+      495
+     ],
+     [
+      767,
+      758,
+      676,
+      526
+     ]
+    ]
+   },
+   "physics-11": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      762,
+      670,
+      570
+     ],
+     [
+      767,
+      753,
+      662,
+      572
+     ]
+    ]
+   },
+   "physics-01": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      747,
+      638,
+      567
+     ],
+     [
+      767,
+      746,
+      633,
+      569
+     ]
+    ]
+   },
+   "physics-18": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      763,
+      682,
+      542
+     ],
+     [
+      767,
+      713,
+      604,
+      559
+     ]
+    ]
+   },
+   "physics-31": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      715,
+      630,
+      466
+     ],
+     [
+      767,
+      739,
+      648,
+      480
+     ]
+    ]
+   },
+   "physics-45": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      707,
+      620,
+      459
+     ],
+     [
+      767,
+      756,
+      628,
+      430
+     ]
+    ]
+   },
+   "physics-16": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      751,
+      667,
+      567
+     ],
+     [
+      767,
+      765,
+      684,
+      491
+     ]
+    ]
+   },
+   "physics-33": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      764,
+      671,
+      508
+     ],
+     [
+      767,
+      764,
+      678,
+      505
+     ]
+    ]
+   },
+   "physics-29": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      765,
+      673,
+      521
+     ],
+     [
+      767,
+      762,
+      682,
+      520
+     ]
+    ]
+   },
+   "physics-28": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      759,
+      679,
+      507
+     ],
+     [
+      767,
+      767,
+      698,
+      512
+     ]
+    ]
+   },
+   "physics-42": {
+    "domain": "physics",
+    "n": [
+     [
+      767,
+      736,
+      655,
+      466
+     ],
+     [
+      767,
+      717,
+      618,
+      472
+     ]
+    ]
+   },
+   "astronomy-42": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      753,
+      665,
+      569
+     ],
+     [
+      767,
+      752,
+      641,
+      607
+     ]
+    ]
+   },
+   "astronomy-03": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      659,
+      561,
+      581
+     ],
+     [
+      767,
+      693,
+      603,
+      541
+     ]
+    ]
+   },
+   "astronomy-23": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      767,
+      675,
+      571
+     ],
+     [
+      767,
+      761,
+      686,
+      557
+     ]
+    ]
+   },
+   "astronomy-19": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      722,
+      611,
+      544
+     ],
+     [
+      767,
+      718,
+      637,
+      576
+     ]
+    ]
+   },
+   "astronomy-26": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      656,
+      556,
+      559
+     ],
+     [
+      767,
+      669,
+      559,
+      550
+     ]
+    ]
+   },
+   "astronomy-02": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      699,
+      603,
+      537
+     ],
+     [
+      767,
+      718,
+      618,
+      532
+     ]
+    ]
+   },
+   "astronomy-29": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      739,
+      643,
+      544
+     ],
+     [
+      767,
+      750,
+      642,
+      551
+     ]
+    ]
+   },
+   "astronomy-07": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      711,
+      615,
+      507
+     ],
+     [
+      767,
+      718,
+      622,
+      535
+     ]
+    ]
+   },
+   "astronomy-01": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      761,
+      679,
+      453
+     ],
+     [
+      767,
+      765,
+      675,
+      464
+     ]
+    ]
+   },
+   "astronomy-04": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      730,
+      637,
+      531
+     ],
+     [
+      767,
+      721,
+      621,
+      581
+     ]
+    ]
+   },
+   "astronomy-38": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      752,
+      680,
+      561
+     ],
+     [
+      767,
+      758,
+      678,
+      506
+     ]
+    ]
+   },
+   "astronomy-27": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      683,
+      591,
+      524
+     ],
+     [
+      767,
+      751,
+      672,
+      509
+     ]
+    ]
+   },
+   "astronomy-45": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      731,
+      634,
+      538
+     ],
+     [
+      767,
+      691,
+      585,
+      544
+     ]
+    ]
+   },
+   "astronomy-15": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      756,
+      683,
+      502
+     ],
+     [
+      767,
+      766,
+      685,
+      512
+     ]
+    ]
+   },
+   "astronomy-20": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      739,
+      617,
+      553
+     ],
+     [
+      767,
+      765,
+      676,
+      584
+     ]
+    ]
+   },
+   "astronomy-28": {
+    "domain": "astronomy",
+    "n": [
+     [
+      767,
+      659,
+      551,
+      546
+     ],
+     [
+      767,
+      664,
+      542,
+      525
+     ]
+    ]
+   },
+   "molecular_biology-25": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      744,
+      633,
+      492
+     ],
+     [
+      767,
+      752,
+      682,
+      498
+     ]
+    ]
+   },
+   "molecular_biology-29": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      765,
+      660,
+      417
+     ],
+     [
+      767,
+      763,
+      669,
+      435
+     ]
+    ]
+   },
+   "molecular_biology-26": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      745,
+      670,
+      502
+     ],
+     [
+      767,
+      732,
+      642,
+      531
+     ]
+    ]
+   },
+   "molecular_biology-38": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      767,
+      694,
+      510
+     ],
+     [
+      767,
+      745,
+      664,
+      483
+     ]
+    ]
+   },
+   "molecular_biology-01": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      742,
+      666,
+      469
+     ],
+     [
+      767,
+      732,
+      641,
+      534
+     ]
+    ]
+   },
+   "molecular_biology-40": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      755,
+      681,
+      505
+     ],
+     [
+      767,
+      763,
+      680,
+      458
+     ]
+    ]
+   },
+   "molecular_biology-61": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      756,
+      675,
+      544
+     ],
+     [
+      767,
+      748,
+      649,
+      542
+     ]
+    ]
+   },
+   "molecular_biology-07": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      762,
+      668,
+      512
+     ],
+     [
+      767,
+      725,
+      633,
+      503
+     ]
+    ]
+   },
+   "molecular_biology-24": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      752,
+      680,
+      466
+     ],
+     [
+      767,
+      747,
+      659,
+      481
+     ]
+    ]
+   },
+   "molecular_biology-28": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      732,
+      637,
+      535
+     ],
+     [
+      767,
+      763,
+      699,
+      536
+     ]
+    ]
+   },
+   "molecular_biology-08": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      751,
+      675,
+      526
+     ],
+     [
+      767,
+      756,
+      669,
+      481
+     ]
+    ]
+   },
+   "molecular_biology-48": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      759,
+      669,
+      462
+     ],
+     [
+      767,
+      767,
+      691,
+      509
+     ]
+    ]
+   },
+   "molecular_biology-51": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      743,
+      664,
+      507
+     ],
+     [
+      767,
+      742,
+      649,
+      498
+     ]
+    ]
+   },
+   "molecular_biology-41": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      759,
+      672,
+      495
+     ],
+     [
+      767,
+      765,
+      679,
+      469
+     ]
+    ]
+   },
+   "molecular_biology-09": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      759,
+      682,
+      483
+     ],
+     [
+      767,
+      767,
+      688,
+      536
+     ]
+    ]
+   },
+   "molecular_biology-32": {
+    "domain": "molecular_biology",
+    "n": [
+     [
+      767,
+      743,
+      680,
+      507
+     ],
+     [
+      767,
+      749,
+      670,
+      497
+     ]
+    ]
+   },
+   "clinical_medicine-15": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      753,
+      662,
+      420
+     ],
+     [
+      767,
+      767,
+      654,
+      433
+     ]
+    ]
+   },
+   "clinical_medicine-20": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      745,
+      668,
+      433
+     ],
+     [
+      767,
+      734,
+      659,
+      425
+     ]
+    ]
+   },
+   "clinical_medicine-26": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      767,
+      679,
+      424
+     ],
+     [
+      767,
+      760,
+      684,
+      481
+     ]
+    ]
+   },
+   "clinical_medicine-66": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      753,
+      660,
+      514
+     ],
+     [
+      767,
+      744,
+      636,
+      499
+     ]
+    ]
+   },
+   "clinical_medicine-46": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      751,
+      640,
+      472
+     ],
+     [
+      767,
+      745,
+      656,
+      451
+     ]
+    ]
+   },
+   "clinical_medicine-22": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      756,
+      664,
+      424
+     ],
+     [
+      767,
+      729,
+      604,
+      448
+     ]
+    ]
+   },
+   "clinical_medicine-44": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      757,
+      669,
+      467
+     ],
+     [
+      767,
+      753,
+      666,
+      504
+     ]
+    ]
+   },
+   "clinical_medicine-57": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      761,
+      672,
+      466
+     ],
+     [
+      767,
+      725,
+      612,
+      495
+     ]
+    ]
+   },
+   "clinical_medicine-04": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      764,
+      659,
+      453
+     ],
+     [
+      767,
+      763,
+      669,
+      474
+     ]
+    ]
+   },
+   "clinical_medicine-42": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      763,
+      681,
+      472
+     ],
+     [
+      767,
+      764,
+      678,
+      449
+     ]
+    ]
+   },
+   "clinical_medicine-65": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      723,
+      619,
+      557
+     ],
+     [
+      767,
+      732,
+      639,
+      512
+     ]
+    ]
+   },
+   "clinical_medicine-53": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      745,
+      634,
+      526
+     ],
+     [
+      767,
+      731,
+      621,
+      510
+     ]
+    ]
+   },
+   "clinical_medicine-49": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      752,
+      668,
+      420
+     ],
+     [
+      767,
+      694,
+      600,
+      419
+     ]
+    ]
+   },
+   "clinical_medicine-67": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      740,
+      650,
+      419
+     ],
+     [
+      767,
+      767,
+      680,
+      451
+     ]
+    ]
+   },
+   "clinical_medicine-07": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      763,
+      654,
+      456
+     ],
+     [
+      767,
+      763,
+      672,
+      478
+     ]
+    ]
+   },
+   "clinical_medicine-45": {
+    "domain": "clinical_medicine",
+    "n": [
+     [
+      767,
+      697,
+      602,
+      515
+     ],
+     [
+      767,
+      745,
+      643,
+      460
+     ]
+    ]
+   }
+  },
+  "by_domain": {
+   "physics": {
+    "all": {
+     "min": 767.0,
+     "median": 767.0,
+     "max": 767.0
+    },
+    "no_digit": {
+     "min": 714.0,
+     "median": 752.0,
+     "max": 764.0
+    },
+    "letter": {
+     "min": 567.0,
+     "median": 663.25,
+     "max": 688.5
+    },
+    "common": {
+     "min": 444.5,
+     "median": 522.25,
+     "max": 575.0
+    }
+   },
+   "astronomy": {
+    "all": {
+     "min": 767.0,
+     "median": 767.0,
+     "max": 767.0
+    },
+    "no_digit": {
+     "min": 661.5,
+     "median": 722.75,
+     "max": 764.0
+    },
+    "letter": {
+     "min": 546.5,
+     "median": 630.25,
+     "max": 684.0
+    },
+    "common": {
+     "min": 458.5,
+     "median": 544.25,
+     "max": 588.0
+    }
+   },
+   "molecular_biology": {
+    "all": {
+     "min": 767.0,
+     "median": 767.0,
+     "max": 767.0
+    },
+    "no_digit": {
+     "min": 737.0,
+     "median": 750.75,
+     "max": 764.0
+    },
+    "letter": {
+     "min": 650.5,
+     "median": 668.75,
+     "max": 685.0
+    },
+    "common": {
+     "min": 426.0,
+     "median": 501.75,
+     "max": 543.0
+    }
+   },
+   "clinical_medicine": {
+    "all": {
+     "min": 767.0,
+     "median": 767.0,
+     "max": 767.0
+    },
+    "no_digit": {
+     "min": 721.0,
+     "median": 748.25,
+     "max": 763.5
+    },
+    "letter": {
+     "min": 622.5,
+     "median": 653.0,
+     "max": 681.5
+    },
+    "common": {
+     "min": 419.5,
+     "median": 462.5,
+     "max": 534.5
+    }
+   }
+  }
+ }
+}
