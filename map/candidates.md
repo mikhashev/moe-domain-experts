@@ -1,4 +1,4 @@
-# Candidate query of the English core v1 (map/PREREG.md, "Choosing the articles"; DRAFT, not yet run)
+# Candidate query of the English core v1 (map/PREREG.md, "Choosing the articles"; run 2026-12-23)
 
 Written before the query is run. Run by `candidates.py`; it reads no routing and runs no model.
 
@@ -49,3 +49,16 @@ The clean texts stay in the working folder until the dataset upload. This file t
 ## What the reviewers then get
 
 Per domain, the 80 titles with links to the fixed revisions and the inclusion table of PREREG.md. Each reviewer labels every candidate in, out or border with one line of reason, without seeing the other's labels or any routing. The maintainer decides disagreements.
+
+## Run, 2026-12-23
+
+Query `q1`, from commit `3c43975`, 01:33:48 to 01:53:27 UTC, exit 0, no retries. Cleaner `extract-3`. `candidates.jsonl` sha256 `4243cbe21425139e2f7c715aa8bd7d8b1a8b19a19eef06daf23e2fd6015a43a6`. Border by construction (found under two domains): 536 articles of the pools.
+
+| Domain | Pool | Looked at | Border | Person | List-like | Short (< 2,048 tokens) | Candidates | Subcategories skipped |
+|---|---|---|---|---|---|---|---|---|
+| `physics` | 4,678 | 116 | 9 | 3 | 0 | 24 | 80 | 15 |
+| `astronomy` | 2,235 | 105 | 12 | 0 | 0 | 13 | 80 | 5 |
+| `molecular_biology` | 4,770 | 116 | 4 | 1 | 0 | 31 | 80 | 22 |
+| `clinical_medicine` | 3,405 | 115 | 7 | 1 | 2 | 25 | 80 | 6 |
+
+Every Wikidata check found an item: no candidate lacks a QID. The `title` field of this run keeps HTML entities as the API gave them in the display title (`Maxwell&#039;s equations`); the sheet shows them decoded, and `extract.py` decodes them from 2026-12-23 on. The text, its checksum and the revision are not affected.

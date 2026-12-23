@@ -9,6 +9,7 @@ the {{math}} and {{mvar}} templates, class "texhtml"). A removed formula leaves 
 behind are collapsed. The counts of what was removed are kept. Standard library only.
 """
 import gzip
+import html
 import html.parser
 import http.client
 import json
@@ -155,7 +156,7 @@ def fetch(revision_id):
     p = d["parse"]
     parser = Prose()
     parser.feed(p["text"])
-    title = re.sub(r"<[^>]+>", "", p["displaytitle"])
+    title = html.unescape(re.sub(r"<[^>]+>", "", p["displaytitle"]))   # since 2026-12-23: query q1 kept entities such as &#039;
     return {"page_id": p["pageid"], "revision_id": p["revid"], "title": title,
             "url": f"https://en.wikipedia.org/w/index.php?oldid={p['revid']}",
             "history": f"https://en.wikipedia.org/w/index.php?curid={p['pageid']}&action=history",
