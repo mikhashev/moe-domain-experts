@@ -133,13 +133,13 @@ def get(params, api=API):
                 if r.status < 500 and r.status != 429:
                     raise SystemExit(f"{api}: HTTP {r.status}")
                 raise ConnectionError(f"HTTP {r.status}")
-            if r.getheader("Content-Encoding") == "gzip":
+            if (r.getheader("Content-Encoding") or "").lower() == "gzip":
                 body = gzip.decompress(body)
             d = json.loads(body)
             if d.get("error", {}).get("code") in RETRY_ERRORS:
                 raise ConnectionError(f"API error {d['error']['code']}")
             return d
-        except (OSError, http.client.HTTPException) as e:
+        except (OSError, http.client.HTTPException, ValueError) as e:   # ValueError: a cut gzip or JSON answer
             _conns.pop(u.netloc, None)
             c.close()
             if wait is None:
