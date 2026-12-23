@@ -46,7 +46,7 @@ MASK = {name: k for k, name in enumerate(record.MASKS)}
 T_MIN, F_MIN, PER_LAYER = 4.0, 0.02, 8
 GUARD_CHARS, GUARD_TOP = set("|_*#={"), 10
 B, ALPHA = 10_000, 0.0125
-GUARD_BEFORE_QUOTA = None   # the maintainer's reading of PREREG (team chat 617): True = the guard is one of the screens and
+GUARD_BEFORE_QUOTA = False  # the maintainer's reading of PREREG (team chat 619, after 617): True = the guard is one of the screens and
                             # the quota takes the first 8 that pass it; False = the quota first, then the guard, no refill
 ROUTED = 1023
 
