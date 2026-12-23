@@ -29,8 +29,10 @@ CATEGORIES = {
 }
 SKIP_PREFIXES = ("List of", "Lists of", "Index of", "Outline of", "Timeline of", "Glossary of")
 # subcategories not entered: about people, publications or bodies, not about the subject (published in candidates.md)
-SKIP_SUBCATEGORY = re.compile(r"(people|fellows|biographies|journals|organi[sz]ations|societies|awards|stubs|^lists? of|catalogues|catalogs|"
-                              r"ists$|ians$|astronomers$|scientists$|researchers$)", re.I)
+SKIP_SUBCATEGORY = re.compile(r"(people|fellows|biographies|journals|organi[sz]ations|societies|\bsociety\b|awards|stubs|^lists? of|"
+                              r"catalogues|catalogs|institutions|companies|professorships|databases|\bliterature\b|\bworks\b|"
+                              r"\beducation\b|\bimages\b|\bby (country|continent)\b|\bin (popular )?culture\b|^wikipedia|"
+                              r"ists\b|ians\b|astronomers\b|scientists\b|researchers\b)", re.I)
 PERSON_CATEGORY = re.compile(r"^Category:(Living people|\d{1,4}s? (BC )?births|\d{1,4}s? (BC )?deaths)$")
 CALIBRATION = {14105, 20958, 22278, 54253}    # map/calibration.md
 
@@ -78,7 +80,7 @@ def meta(page_ids):
         cont = d["continue"]
         time.sleep(1)
     qids = [p.get("pageprops", {}).get("wikibase_item") for p in pages.values()]
-    qids = [q for q in qids if q]
+    qids = sorted({q for q in qids if q})
     humans = set()
     if qids:
         w = extract.get({"action": "wbgetentities", "ids": "|".join(qids), "props": "claims"}, api=WIKIDATA)
