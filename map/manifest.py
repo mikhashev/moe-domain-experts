@@ -2,7 +2,7 @@
 "Freeze", step 2). The run part (per window time, exit status, record count and coverage, device, driver) is run.py's
 run.json, written when the windows are run.
 
-    python manifest.py QUERY_DIR TEXTS_DIR TOKENIZER_DIR ENGINE.json PREPARED.json [--out manifest.json]
+    python manifest.py QUERY_DIR TEXTS_DIR TOKENIZER_DIR ENGINE.json PREPARED.json --common common.json [--out manifest.json]
 
 QUERY_DIR holds candidates.jsonl, query.json, groups.json, draw.json and windows.jsonl; TEXTS_DIR the clean texts the
 windows were cut from. Machine paths are written as file names only. Checks that every window belongs to a drawn
@@ -43,6 +43,7 @@ def main():
     ap = argparse.ArgumentParser()
     for a in ("query", "texts", "tokenizer_dir", "engine", "prepared"):
         ap.add_argument(a)
+    ap.add_argument("--common", required=True, help="common.py's list for the common mask")
     ap.add_argument("--out", default="manifest.json")
     a = ap.parse_args()
     q, texts = pathlib.Path(a.query), pathlib.Path(a.texts)
@@ -91,9 +92,13 @@ def main():
         "files": {n: sha(q / n) for n in ("candidates.jsonl", "groups.json", "draw.json", "windows.jsonl")},
         "cleaner": {"version": extract.CLEANER_VERSION, "file_sha256": sha(extract.__file__), "commit": git("rev-parse", "HEAD")},
         "tokenizer": {f.name: sha(f) for f in sorted(tokdir.iterdir()) if f.is_file()},
-        "record": {"schema": 4, "file_sha256": sha(record.__file__)},
+        "record": {"schema": 4, "file_sha256": sha(record.__file__), "masks": list(record.MASKS),
+                   "common": {"file": "common.json", "sha256": sha(a.common),
+                              "ids": json.loads(pathlib.Path(a.common).read_text(encoding="utf-8"))["ids"]}},
+        "analysis": "version and permutation RNG fixed before validation, as PREREG says; not yet",
+        "run_part": "run.json of run.py, written when the windows are run: device, driver, command line, environment, "
+                    "and per window the time, exit status, record count and coverage",
         "draw": {"seed": drawn["seed"], "rule": drawn["rule"], "groups_sha256": drawn["groups_sha256"]},
-        "permutation_rng": "fixed before validation, as PREREG says; not yet",
         "engine": {"exe": pathlib.Path(engine["exe"]).name, "exe_sha256": sha(engine["exe"]), "args": args,
                    "strata_sha256": prepared["strata_sha256"], "ple_sha256": prepared["ple_sha256"],
                    "prepared_files": prepared["files"]},
