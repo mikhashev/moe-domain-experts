@@ -6,6 +6,8 @@
 
 Status on 2026-12-22 (v0.2): **half yes.** The experts can be found and the model needs them. Training only 68 of them (0.66 % of all experts) on one 32 GB card works, and the gain survives the way back into the compressed model: about 0.14 nats less loss on new domain texts. **But training 68 busy but non-specialised experts in the same layers gives the same gain.** At this budget the map does not tell you where to train, and it seems to narrow what else the training changes (an observation, not a passed test). Details in [section 5](#5-training-the-68-against-a-control-group).
 
+Status on 2026-12-23, the open expert map: **yes.** On public Wikipedia texts, under a protocol frozen in advance, the official Strata pack has sets of experts that go with the topic: all four domains tested replicate on two held-out sets. Details in [section 6](#6-the-open-expert-map-on-wikipedia-2026-12-23).
+
 ## What is ours and what is not
 
 The idea is a synthesis. Its parts were known:
@@ -112,13 +114,34 @@ A domain part crosses the language for both arms, about 0.03 more than on other 
 
 **Free writing.** From 20 fixed prompts, greedy, 128 new tokens, two readers (both AI agents) chose blind between the trained and the untrained continuation of each arm. Both preferred the **untrained** one: the trained one in 12 and 10 of 40 pairs (p = 0.008 and 0.001). Counted without a reader, the trained models repeat themselves more: the share of 4-grams already seen in the same continuation rises from 17 % to 29 % for the 68 and from 26 % to 41 % for the control group. So the trained models predict real text better but, greedy, write more repetitively. Whether training without a holding term or the encoding of the sharper model causes this is not separated; one seed, greedy only.
 
+### 6. The open expert map on Wikipedia (2026-12-23)
+
+**Do experts of the official Strata pack go with the topic of a text, on public texts anyone can check? Yes, in all four domains tested.** The question of section 1, asked again on open data, under a protocol written and frozen before any routing was read ([`map/PREREG.md`](map/PREREG.md), with every later decision dated in it), on the official release, not on our build.
+
+- **Set-up.** Strata release 0.2.37 (the released Windows binary), the official Balanced v3 pack of Qwen4-35B-A3B prepared by the app's own function, deterministic mode, prefill only. A different pack from sections 1 to 5, so the expert ids are not comparable with them.
+- **Texts.** Four domains of English Wikipedia in two neighbouring pairs: physics and astronomy, molecular biology and clinical medicine. Articles from fixed revisions, chosen by a category query written before it ran, labelled by three reviewers, joined into groups wherever one article retells another, and drawn with seed 42: per domain 12 groups to select experts on (discovery), 16 to test them (validation) and 16 more opened once at the end (test); one article per group, two windows of 1,024 tokens each, 352 windows.
+- **Selection, on discovery only.** An expert enters a domain's set if it is chosen more often on that domain than on the other three by Welch t ≥ 4 on four measures, is chosen at no less than 2 % of the domain's positions, and does not mostly fire on markup; at most 8 per layer. Sets of 153 (physics), 190 (astronomy), 172 (molecular biology) and 154 (clinical medicine) experts of 10,240.
+- **Test.** The share of positions at which a set's experts are among the 8 chosen, on the domain's groups minus on the other domains' groups (A_d), against 10,000 permutations of the groups' labels; a domain is replicated only if A_d > 0 and p ≤ 0.0125 on validation **and** on test, with the set unchanged.
+
+| Domain | Experts in the set | A_d validation | A_d test | p (each stage) | Replicated |
+|---|---|---|---|---|---|
+| physics | 153 | 0.168 | 0.203 | 1/10,001 | yes |
+| astronomy | 190 | 0.168 | 0.173 | 1/10,001 | yes |
+| molecular biology | 172 | 0.303 | 0.259 | 1/10,001 | yes |
+| clinical medicine | 154 | 0.283 | 0.281 | 1/10,001 | yes |
+
+In plain numbers, the experts of each set are among the chosen 8 from 3.2 to 6.5 times as often on their own domain as on the others (on test, physics 0.270 against 0.067). No permutation reached the observed value. Secondary, with no route to success: the sets also separate each domain from its neighbour alone, and the association holds when only the 1,000 most common tokens are counted, so it is not carried by terms alone. Two other AI agents recomputed every stage with their own code, and an outside reviewer (Golova) checked the labelling, which led to a better text cleaner before the draw.
+
+**Not claimed:** that any selected expert matters on its own (each set is validated as a whole); that the model needs these experts (that would be an ablation, which this map did not do); that they are safe to switch off, edit or train; anything about other languages, packs or kinds of text; that the articles were unseen in pretraining. Single articles overlap: on test the weakest physics group scores 0.095 and the most physics-like group of another domain 0.251. The map describes routing on the engine's path with the routing dump on.
+
+**Data and code.** The sets, the per-window records (token-free), the manifest, the article texts and every step of the selection: [huggingface.co/datasets/mikhashev/moe-expert-map-en-core-v1](https://huggingface.co/datasets/mikhashev/moe-expert-map-en-core-v1) (texts CC BY-SA 4.0, the rest CC0). The scripts in [`map/`](map/) repeat every step: `candidates.py` (the query), `extract.py` (the cleaner), `groups.py` and `draw.py` (groups and draw), `windows.py` (the windows), `common.py` (the common-token list), `manifest.py` (the frozen manifest), `prepare.py` (the pack, with the app's own function), `run.py` and `dump.py` (the engine with the routing dump, and its check), `record.py` (the records), `analysis.py` (selection and test).
+
 ## What is next
 
 - Training with a term that holds the model in place on other text, or fewer steps, with a measure of repetition at every evaluation, and sampled generation.
 - Training only the 31 of the 68 that the same selection also finds on English text, to see whether the domain part comes without the broad change.
-- The same chain on an open corpus, with the scripts, so that others can repeat it. The numbers above cannot be repeated from outside yet, because the texts are private. **The list of the 68 experts is held back for the same reason:** by running other texts through the model, anyone could work out from it what the private texts are about. On the open corpus the list will be published.
-
-**The open map, in progress** (folder [`map/`](map/)): which experts of the official Strata Qwen4-35B-A3B pack serve four domains of English Wikipedia, measured on fixed article revisions with a protocol written before any routing was read ([`map/PREREG.md`](map/PREREG.md)). Done so far: the protocol in two frozen stages and the engine calibration on Strata release 0.2.37 ([`map/calibration.md`](map/calibration.md): the routing dump changes nothing, one engine start for all windows equals one per window). Next: the candidate articles ([`map/candidates.md`](map/candidates.md)), then the runs. The scripts there repeat every step: `prepare.py` prepares the pack with the app's own function, `run.py` runs the engine with the dump, `record.py` writes the per-window records.
+- The training chain of sections 2 to 5 on the open corpus of section 6, so that others can repeat it too. The numbers of sections 1 to 5 cannot be repeated from outside, because the texts are private. **The list of the 68 experts is held back for the same reason:** by running other texts through the model, anyone could work out from it what the private texts are about. The sets of the open map are published.
+- A command in Strata itself, so that anyone can add their own domains to the open map and share token-free records.
 
 ## Taking it to another engine
 
