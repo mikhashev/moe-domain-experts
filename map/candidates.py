@@ -93,10 +93,10 @@ def meta(page_ids):
 
 def main(tok_path, out):
     from tokenizers import Tokenizer
-    run(Tokenizer.from_file(tok_path), out)
+    run(Tokenizer.from_file(tok_path), out, hashlib.sha256(pathlib.Path(tok_path).read_bytes()).hexdigest())
 
 
-def run(tok, out):
+def run(tok, out, tokenizer_sha256=None):
     out = pathlib.Path(out)
     if (out / "candidates.jsonl").exists():
         raise SystemExit(f"{out} holds an earlier query")
@@ -163,7 +163,8 @@ def run(tok, out):
     digest = hashlib.sha256((out / "candidates.jsonl").read_bytes()).hexdigest()
     (out / "query.json").write_text(json.dumps({"started": started, "finished": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                                 "categories": CATEGORIES, "border_by_construction": len(shared), "counts": counts,
-                                                "candidates_sha256": digest, "cleaner_version": extract.CLEANER_VERSION}, indent=1), encoding="utf-8")
+                                                "candidates_sha256": digest, "cleaner_version": extract.CLEANER_VERSION,
+                                                "tokenizer_sha256": tokenizer_sha256}, indent=1), encoding="utf-8")
     print("candidates.jsonl sha256", digest)
 
 

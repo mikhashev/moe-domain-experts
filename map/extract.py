@@ -5,8 +5,12 @@
 Prose only: the text of the paragraphs that are direct children of the article body, in order, up to the first end-matter
 section, so quotes and boxes are left out too. Left out: infoboxes, tables, lists, navigation, figures and captions,
 reference marks, hidden and "noprint" parts, styles, and mathematical markup (rendered formulas, and the inline formulas of
-the {{math}} and {{mvar}} templates, class "texhtml"). A removed formula leaves one space; runs of spaces and empty brackets left
-behind are collapsed. The counts of what was removed are kept. Standard library only.
+the {{math}} and {{mvar}} templates, class "texhtml"). A removed formula leaves one space; runs of spaces, empty brackets and
+runs of commas left behind are collapsed. A line break counts as a space. The counts of what was removed are kept.
+
+Superscripts that are not reference marks (extract-4): a power after a digit, letter or closing bracket is written with a
+caret ("10^8", "m^2", "kg^-1"); a charge ("Na+", "Ca2+"), an ordinal ("2nd") and a superscript at the start of a word (the
+mass number in "14C") are joined to the text as they are; anything else is kept as text. Standard library only.
 """
 import gzip
 import html
@@ -19,14 +23,41 @@ import sys
 import time
 import urllib.parse
 
-CLEANER_VERSION = "extract-3"
+CLEANER_VERSION = "extract-4"
 API = "https://en.wikipedia.org/w/api.php"
 AGENT = "expert-map-research/0.1 (https://github.com/mikhashev/moe-domain-experts)"
 END_SECTIONS = {"see_also", "references", "notes", "footnotes", "citations", "sources", "bibliography",
                 "further_reading", "external_links", "notes_and_references", "works_cited", "general_and_cited_sources"}
-SKIP_TAGS = {"table", "style", "script", "figure", "figcaption", "ul", "ol", "dl", "math", "sup", "noscript"}
+SKIP_TAGS = {"table", "style", "script", "figure", "figcaption", "ul", "ol", "dl", "math", "noscript"}
 SKIP_CLASSES = {"infobox", "navbox", "reference", "reflist", "mwe-math-element", "noprint", "hatnote", "thumb",
                 "mw-editsection", "metadata", "sidebar", "shortdescription", "mw-empty-elt", "gallery"}
+SKIP_SUP_CLASSES = {"noexcerpt", "ext-phonos-attribution"}   # a superscript of audio or pronunciation attribution
+CHARGE = re.compile(r"\d*[+\-\u2212]")
+ORDINAL = {"st", "nd", "rd", "th"}
+
+
+def section_id(raw):
+    """a heading id as END_SECTIONS spells it: lower case, without the "_2" MediaWiki adds to a repeated heading"""
+    return re.sub(r"_\d+$", "", (raw or "").lower())
+
+
+def hidden(style):
+    s = re.sub(r"\s+", "", (style or "").lower())
+    return "display:none" in s or "visibility:hidden" in s
+
+
+def superscript(t, before):
+    """how a superscript that is not a reference mark is written, given the text before it"""
+    t = re.sub(r"\s+", " ", t).strip()
+    prev = before.rstrip()[-1:]
+    if not t or t.startswith(":") or CHARGE.fullmatch(t):
+        return t
+    if prev.isdigit() and t.lower() in ORDINAL:
+        return t
+    if prev and (prev.isalnum() or prev in ")]|") and not before[-1:].isspace() and (
+            any(ch.isdigit() for ch in t) or len(t.lstrip("+-−")) == 1 or t[0] in "+-−(" ):
+        return "^" + t
+    return t
 VOID = {"br", "img", "hr", "meta", "link", "input", "wbr", "source", "track", "area", "base", "col", "embed", "param"}
 
 
@@ -37,16 +68,21 @@ class Prose(html.parser.HTMLParser):
         super().__init__(convert_charrefs=True)
         self.stack, self.classes, self.skip_depth, self.in_p, self.paras, self.cur, self.ended = [], [], 0, False, [], [], False
         self.removed = {"formulas": 0, "formula_chars": 0, "references": 0, "skipped_elements": 0}
+        self.kept = {"superscript_powers": 0, "superscripts_joined": 0}
         self.math_chars, self.in_math = 0, False
+        self.sup, self.h2_depth = None, 0         # the text of the superscript being read; depth inside a level-2 heading
 
     def handle_starttag(self, tag, attrs):
-        if self.ended or tag in VOID:
+        if self.ended:
+            return
+        if tag in VOID:
+            if tag == "br" and self.in_p and not self.skip_depth:
+                (self.sup if self.sup is not None else self.cur).append(" ")
             return
         a = dict(attrs)
         cls = set((a.get("class") or "").split())
-        if tag in ("h2", "div") and (tag == "h2" or "mw-heading2" in cls):
-            hid = (a.get("id") or "").lower()
-            if hid in END_SECTIONS:
+        if (tag in ("h2", "div") and (tag == "h2" or "mw-heading2" in cls)) or (self.h2_depth and tag == "span"):
+            if section_id(a.get("id")) in END_SECTIONS:
                 self.ended = True
                 return
         parent = self.stack[-1] if self.stack else None
@@ -58,12 +94,16 @@ class Prose(html.parser.HTMLParser):
         if "mwe-math-element" in cls or tag == "math" or "texhtml" in cls:      # texhtml: inline {{math}} and {{mvar}}
             self.removed["formulas"] += 1
             self.in_math, self.skip_depth = True, 1
-            self.cur.append(" ")
+            (self.sup if self.sup is not None else self.cur).append(" ")
             return
-        if tag in SKIP_TAGS or cls & SKIP_CLASSES or "display:none" in (a.get("style") or "").replace(" ", ""):
-            self.removed["references" if ("reference" in cls or tag == "sup") else "skipped_elements"] += 1
+        if tag in SKIP_TAGS or cls & SKIP_CLASSES or (tag == "sup" and cls & SKIP_SUP_CLASSES) or hidden(a.get("style")):
+            self.removed["references" if "reference" in cls else "skipped_elements"] += 1
             self.skip_depth = 1
             return
+        if tag == "h2" or "mw-heading2" in cls:
+            self.h2_depth = len(self.stack)
+        if tag == "sup" and self.in_p and self.sup is None:
+            self.sup, self.sup_depth = [], len(self.stack)
         if tag == "p" and parent == "div" and "mw-parser-output" in self.classes[-2]:   # top-level paragraphs only
             self.in_p, self.cur = True, []
 
@@ -74,8 +114,20 @@ class Prose(html.parser.HTMLParser):
         if tag not in self.stack:
             return
         while self.stack:
+            depth = len(self.stack)
             t = self.stack.pop()
             self.classes.pop()
+            if self.h2_depth and depth == self.h2_depth:
+                self.h2_depth = 0
+            if self.sup is not None and not self.skip_depth and depth == self.sup_depth:
+                text = "".join(self.sup)
+                self.sup = None
+                w = superscript(text, "".join(self.cur))
+                if w.startswith(":"):                      # a page number after a reference mark, {{rp}}: ":58"
+                    self.removed["references"] += 1
+                elif w:
+                    self.kept["superscript_powers" if w.startswith("^") else "superscripts_joined"] += 1
+                    self.cur.append(w)
             if self.skip_depth:
                 self.skip_depth -= 1
                 if not self.skip_depth:
@@ -96,12 +148,13 @@ class Prose(html.parser.HTMLParser):
                 self.removed["formula_chars"] += len(data)
             return
         if self.in_p:
-            self.cur.append(data)
+            (self.sup if self.sup is not None else self.cur).append(data)
 
 
 def clean(s):
-    s = re.sub(r"\(\s*[,;]?\s*\)", " ", s)          # brackets left empty by a removed formula or reference
+    s = re.sub(r"\(\s*[,;]?\s*\)|\[\s*[,;]?\s*\]|\{\s*[,;]?\s*\}", " ", s)   # brackets left empty by a removed formula
     s = re.sub(r"\s+", " ", s)                    # every run of Unicode white space, newlines inside a paragraph too
+    s = re.sub(r",(\s*,)+", ",", s)               # commas left in a row where formulas were removed
     s = re.sub(r" ([,.;:])", r"\1", s)
     return s.strip()
 
@@ -149,11 +202,20 @@ def get(params, api=API):
             time.sleep(wait)
 
 
-def fetch(revision_id):
+def fetch_parse(revision_id):
+    """the API's parse of one revision: {pageid, revid, title, displaytitle, text (HTML)}; kept as fetched"""
     d = get({"action": "parse", "oldid": revision_id, "prop": "text|revid|displaytitle", "disablelimitreport": 1, "disableeditsection": 1})
     if "error" in d:
         raise SystemExit(f"revision {revision_id}: {d['error'].get('info')}")
-    p = d["parse"]
+    return d["parse"]
+
+
+def fetch(revision_id):
+    return extract(fetch_parse(revision_id))
+
+
+def extract(p):
+    """the clean prose of a parse as fetch_parse returns it"""
     parser = Prose()
     parser.feed(p["text"])
     title = html.unescape(re.sub(r"<[^>]+>", "", p["displaytitle"]))   # since 2026-12-23: query q1 kept entities such as &#039;
@@ -161,7 +223,7 @@ def fetch(revision_id):
             "url": f"https://en.wikipedia.org/w/index.php?oldid={p['revid']}",
             "history": f"https://en.wikipedia.org/w/index.php?curid={p['pageid']}&action=history",
             "licence": "CC BY-SA 4.0", "cleaner_version": CLEANER_VERSION,
-            "removed": parser.removed, "text": "\n\n".join(parser.paras)}
+            "removed": parser.removed, "kept": parser.kept, "text": "\n\n".join(parser.paras)}
 
 
 if __name__ == "__main__":
