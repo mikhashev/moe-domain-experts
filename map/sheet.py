@@ -13,7 +13,8 @@ import json
 import pathlib
 import sys
 
-REVIEWERS = ("anti", "zcode")
+REVIEWERS = ("anti", "zcode")   # the two planned reviewers; the third (CC, map/PREREG.md item 9) was added later and
+                                 # filled labels_cc_*.csv with the same columns by hand from this sheet
 OPENING = 600
 TABLE = """| Domain | Take | Neighbour | Leave out |
 |---|---|---|---|

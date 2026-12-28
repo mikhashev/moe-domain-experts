@@ -107,6 +107,13 @@ No coverage on validation or test is computed before step 2 is committed: the co
 
 (none yet)
 
+## Record of the runs (added after them, nothing above changed)
+
+1. **Freeze**, commit `234d55e`, this file sha256 `1471e5b963fc7b670cce3516b56c68098a4610ddbc9ead26ac3d9882d3473254` (maintainer's word, team chat 39, after Anti and Zcode signed DRAFT 3, team chat 36 and 37).
+2. **Code**, commit `faab5b7`: `cache/coverage.py` sha256 `904ff442b43851cf1cc03bfea4d40818c0c5ac18ce2f26d855f13025c3bf0157`, its tests `edf128e095a3ce5bfbe789e9c0df0e82b2b536ee6600f29f68cb410c3905dddf`, reviewed by Anti and Zcode (team chat 44, 45, 67, 68). **Embedded**, extracted by Tundra `c7da096` `terminal/tools/extract_qwen4_strp.py` from the Balanced v3 `.strata` (sha256 `ee776ee9d5603d0c61d8242e536235c908ba99a582a9f1a7527a0044216a8044`): `--sort p_hit` `581e9067751003e219c08a5ea68a071870425a7e7d8e223f91e9fcb69f68bddd`, `--sort per_byte` `6dd1152e7542d65ac03982d09401d6c16eb50a91b48ab0992878051116f9d618`; both differ from native, so both are profiles (76 in all).
+3. **Validation** (maintainer's word, team chat 75), commit `abfe524`, `cache/results/result_validation.json` sha256 `ff4791f30181bde5b1eefae1325f1bfd764e71a4c8dc53dd63b6362fd88f453f`, NumPy 2.2.6: **α = 0.1**, mean Δ over domains +2.89 points at B\*. Recomputed bit for bit by Anti and Zcode with their own code (team chat 78, 80).
+4. **Test, opened once** (maintainer's word, team chat 82), commit `49fa983`, `cache/results/result_test.json` sha256 `79246e80c43147cd36f46c7888b740a2cc254a017e43d5da5d3c46d3f5af2ae5`. D at 5.5 GiB: physics +3.45, astronomy +3.77, molecular_biology +2.18, clinical_medicine +5.08 points; D′ from +36.5 to +51.6; every contrast passes at 5.5 and at 4 GiB (p < 10⁻⁴). **All four domains pass; Gate 1 is positive; each domain reads "holds at both".** Secondary, exploratory: on the other three domains' test groups a domain profile covers 7.0 to 11.1 points less than gen48; 0.2 to 0.5 points of D come from pairs in S_d. The profiles `dom_<d>`, `gen48` and `gen12` are in `cache/results/profiles/`, their checksums in the result.
+
 ---
 
 Reviews of DRAFT 1: Anti (team chat 22), Zcode (team chat 23).

@@ -136,9 +136,6 @@ class Test(unittest.TestCase):
             analysis.test(a)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 @unittest.skipUnless(os.environ.get("MAP_TOKENIZER"), "set MAP_TOKENIZER to the pack's tokenizer.json")
 class EndToEnd(unittest.TestCase):
@@ -236,3 +233,7 @@ class EndToEnd(unittest.TestCase):
             self.assertAlmostEqual(res["physics"]["A"], 1.0)
             self.assertEqual(res["astronomy"]["p"], 1.0)
             self.assertIn(res["physics"]["common"]["verdict"], ("the association holds on this mask",))
+
+
+if __name__ == "__main__":
+    unittest.main()

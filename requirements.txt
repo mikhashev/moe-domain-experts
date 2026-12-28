@@ -1,0 +1,4 @@
+# The versions the published runs used: NumPy 2.2.6, tokenizers 0.23 (Python 3.10).
+# tokenizers 1.x moved encode / token_to_id / get_vocab_size off Tokenizer; the frozen scripts use the 0.x API.
+numpy>=2.2,<3
+tokenizers>=0.20,<1
