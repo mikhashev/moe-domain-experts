@@ -1,0 +1,1022 @@
+{
+ "dom_astronomy|astronomy|2048": {
+  "pp_med": 1592.0,
+  "dec_med": 83.8,
+  "slots": [
+   6831
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_astronomy|astronomy|32768": {
+  "pp_med": 2228.0,
+  "dec_med": 82.7,
+  "slots": [
+   6831
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_astronomy|astronomy|130000": {
+  "pp_med": 2063.8,
+  "dec_med": 76.6,
+  "slots": [
+   6831
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_astronomy|mixed|2048": {
+  "pp_med": 1540.3,
+  "dec_med": 82.7,
+  "slots": [
+   6831
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_clinical_medicine|clinical_medicine|2048": {
+  "pp_med": 1536.9,
+  "dec_med": 84.9,
+  "slots": [
+   6848
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_clinical_medicine|clinical_medicine|32768": {
+  "pp_med": 2225.1,
+  "dec_med": 84.1,
+  "slots": [
+   6848
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_clinical_medicine|clinical_medicine|130000": {
+  "pp_med": 2062.2,
+  "dec_med": 76.7,
+  "slots": [
+   6848
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_clinical_medicine|mixed|2048": {
+  "pp_med": 1570.2,
+  "dec_med": 83.7,
+  "slots": [
+   6848
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_molecular_biology|mixed|2048": {
+  "pp_med": 1565.7,
+  "dec_med": 83.4,
+  "slots": [
+   6845
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_molecular_biology|molecular_biology|2048": {
+  "pp_med": 1573.3,
+  "dec_med": 86.5,
+  "slots": [
+   6845
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_molecular_biology|molecular_biology|32768": {
+  "pp_med": 2218.6,
+  "dec_med": 82.1,
+  "slots": [
+   6845
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_molecular_biology|molecular_biology|130000": {
+  "pp_med": 2064.4,
+  "dec_med": 76.3,
+  "slots": [
+   6845
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_physics|mixed|2048": {
+  "pp_med": 1537.9,
+  "dec_med": 82.5,
+  "slots": [
+   6839
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_physics|physics|2048": {
+  "pp_med": 1610.9,
+  "dec_med": 83.9,
+  "slots": [
+   6839
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_physics|physics|32768": {
+  "pp_med": 2227.2,
+  "dec_med": 82.9,
+  "slots": [
+   6839
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "dom_physics|physics|130000": {
+  "pp_med": 2066.9,
+  "dec_med": 75.0,
+  "slots": [
+   6839
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|astronomy|2048": {
+  "pp_med": 1589.9,
+  "dec_med": 83.9,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|astronomy|32768": {
+  "pp_med": 2237.8,
+  "dec_med": 81.9,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|astronomy|130000": {
+  "pp_med": 2068.3,
+  "dec_med": 76.2,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|clinical_medicine|2048": {
+  "pp_med": 1556.7,
+  "dec_med": 84.5,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|clinical_medicine|32768": {
+  "pp_med": 2208.8,
+  "dec_med": 83.7,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|clinical_medicine|130000": {
+  "pp_med": 2062.0,
+  "dec_med": 76.4,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|mixed|2048": {
+  "pp_med": 1537.2,
+  "dec_med": 83.4,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|molecular_biology|2048": {
+  "pp_med": 1568.1,
+  "dec_med": 86.2,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|molecular_biology|32768": {
+  "pp_med": 2217.8,
+  "dec_med": 81.7,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|molecular_biology|130000": {
+  "pp_med": 2067.4,
+  "dec_med": 75.4,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|physics|2048": {
+  "pp_med": 1573.7,
+  "dec_med": 83.1,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|physics|32768": {
+  "pp_med": 2236.9,
+  "dec_med": 82.3,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen12|physics|130000": {
+  "pp_med": 2062.7,
+  "dec_med": 74.9,
+  "slots": [
+   6837
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|astronomy|2048": {
+  "pp_med": 1586.0,
+  "dec_med": 83.2,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|astronomy|32768": {
+  "pp_med": 2218.8,
+  "dec_med": 81.8,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|astronomy|130000": {
+  "pp_med": 2065.8,
+  "dec_med": 76.0,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|clinical_medicine|2048": {
+  "pp_med": 1558.4,
+  "dec_med": 84.6,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|clinical_medicine|32768": {
+  "pp_med": 2225.0,
+  "dec_med": 83.2,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|clinical_medicine|130000": {
+  "pp_med": 2062.3,
+  "dec_med": 75.9,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|mixed|2048": {
+  "pp_med": 1541.1,
+  "dec_med": 82.9,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|molecular_biology|2048": {
+  "pp_med": 1574.3,
+  "dec_med": 85.7,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|molecular_biology|32768": {
+  "pp_med": 2220.6,
+  "dec_med": 81.4,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|molecular_biology|130000": {
+  "pp_med": 2065.9,
+  "dec_med": 75.6,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|physics|2048": {
+  "pp_med": 1613.4,
+  "dec_med": 82.8,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|physics|32768": {
+  "pp_med": 2248.3,
+  "dec_med": 82.0,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "gen48|physics|130000": {
+  "pp_med": 2067.6,
+  "dec_med": 74.7,
+  "slots": [
+   6830
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|astronomy|2048": {
+  "pp_med": 1205.1,
+  "dec_med": 32.7,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|astronomy|32768": {
+  "pp_med": 2196.5,
+  "dec_med": 32.4,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|astronomy|130000": {
+  "pp_med": 2038.1,
+  "dec_med": 31.4,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|clinical_medicine|2048": {
+  "pp_med": 1167.6,
+  "dec_med": 32.7,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|clinical_medicine|32768": {
+  "pp_med": 2193.7,
+  "dec_med": 32.4,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|clinical_medicine|130000": {
+  "pp_med": 2028.8,
+  "dec_med": 31.2,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|mixed|2048": {
+  "pp_med": 1178.1,
+  "dec_med": 32.8,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|molecular_biology|2048": {
+  "pp_med": 1215.3,
+  "dec_med": 32.7,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|molecular_biology|32768": {
+  "pp_med": 2205.2,
+  "dec_med": 32.3,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|molecular_biology|130000": {
+  "pp_med": 2029.1,
+  "dec_med": 31.2,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|physics|2048": {
+  "pp_med": 1223.8,
+  "dec_med": 32.8,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|physics|32768": {
+  "pp_med": 2204.5,
+  "dec_med": 32.3,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "hf-uniform|physics|130000": {
+  "pp_med": 2034.1,
+  "dec_med": 31.1,
+  "slots": [
+   7040
+  ],
+  "cmib": [
+   7651
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|astronomy|2048": {
+  "pp_med": 1597.2,
+  "dec_med": 79.6,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|astronomy|32768": {
+  "pp_med": 2227.0,
+  "dec_med": 78.4,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|astronomy|130000": {
+  "pp_med": 2065.8,
+  "dec_med": 72.7,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|clinical_medicine|2048": {
+  "pp_med": 1527.1,
+  "dec_med": 80.9,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|clinical_medicine|32768": {
+  "pp_med": 2221.5,
+  "dec_med": 80.8,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|clinical_medicine|130000": {
+  "pp_med": 2064.3,
+  "dec_med": 73.9,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|mixed|2048": {
+  "pp_med": 1568.4,
+  "dec_med": 79.8,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|molecular_biology|2048": {
+  "pp_med": 1619.9,
+  "dec_med": 83.2,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|molecular_biology|32768": {
+  "pp_med": 2231.7,
+  "dec_med": 78.2,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|molecular_biology|130000": {
+  "pp_med": 2061.9,
+  "dec_med": 72.9,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|physics|2048": {
+  "pp_med": 1623.8,
+  "dec_med": 78.8,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|physics|32768": {
+  "pp_med": 2239.1,
+  "dec_med": 77.5,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ },
+ "native|physics|130000": {
+  "pp_med": 2064.5,
+  "dec_med": 71.5,
+  "slots": [
+   6803
+  ],
+  "cmib": [
+   7650
+  ],
+  "kvr": [
+   16384
+  ],
+  "hit": 100.0,
+  "n": 3
+ }
+}

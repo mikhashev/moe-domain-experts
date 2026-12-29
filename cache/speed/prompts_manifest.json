@@ -1,0 +1,159 @@
+{
+ "physics": {
+  "total_tokens_available": 173258,
+  "lengths": {
+   "2048": {
+    "actual_tokens": 2048,
+    "file_sha256": "d2fcf561bec6096495e507193b5ad08d771e5734f8a5186d4d1d267ecd464929",
+    "truncated": false
+   },
+   "32768": {
+    "actual_tokens": 32764,
+    "file_sha256": "09cc162de892e5b2484cb01b4b8ba558b49d8e5addd7d9784e27fd96b41f51a6",
+    "truncated": false
+   },
+   "130000": {
+    "actual_tokens": 129987,
+    "file_sha256": "1451fcceef5886a7793a7cfbd848cefadd7e26ca41f79a698202d24c8ce1538f",
+    "truncated": false
+   }
+  }
+ },
+ "astronomy": {
+  "total_tokens_available": 206440,
+  "lengths": {
+   "2048": {
+    "actual_tokens": 2048,
+    "file_sha256": "4092577d32ae64f29f4c773452169f84f94170943223cc105a0454a6a06634ab",
+    "truncated": false
+   },
+   "32768": {
+    "actual_tokens": 32764,
+    "file_sha256": "72bf13d94b40b199c35d13f366d54a9f912fb42d2c548d32a40af8445a77eb3f",
+    "truncated": false
+   },
+   "130000": {
+    "actual_tokens": 129984,
+    "file_sha256": "5218633e5306a964e130b21d97808fcd8f0cb0871d2ac5b4b13a93e7677c9767",
+    "truncated": false
+   }
+  }
+ },
+ "molecular_biology": {
+  "total_tokens_available": 138333,
+  "lengths": {
+   "2048": {
+    "actual_tokens": 2048,
+    "file_sha256": "7023f67be55e0a0b4c775ab4d4d0643fa08682c1fae991e636118b3c7727b9f0",
+    "truncated": false
+   },
+   "32768": {
+    "actual_tokens": 32764,
+    "file_sha256": "94ae86cbe01dbb74b6329477f48265953d26eb6499ca5fbf47e76cc20e811942",
+    "truncated": false
+   },
+   "130000": {
+    "actual_tokens": 129978,
+    "file_sha256": "c7f6f33680ccb37095cb75387acb6e12aa9959e9d409b4f5ff783ec851cccf15",
+    "truncated": false
+   }
+  }
+ },
+ "clinical_medicine": {
+  "total_tokens_available": 199931,
+  "lengths": {
+   "2048": {
+    "actual_tokens": 2048,
+    "file_sha256": "667afd7d15fe6c8370c44c1af708d653de92c313e3550ea68d538e0386455939",
+    "truncated": false
+   },
+   "32768": {
+    "actual_tokens": 32765,
+    "file_sha256": "0bb07f6fdf959b45384713946aa9dd55c6225264aa01398be12a38ab0624c6e6",
+    "truncated": false
+   },
+   "130000": {
+    "actual_tokens": 129987,
+    "file_sha256": "4a7ded0acd0f9d9a5c9d5afa102ca7abd41e99837b52bd6ef2ba2569bd546e27",
+    "truncated": false
+   }
+  }
+ },
+ "mixed": {
+  "actual_tokens": 2048,
+  "file_sha256": "74b3e60e5002f536d8208584406bfb44d1bee783835af5164f2674a5833f3b2e",
+  "quarters_of": [
+   "physics",
+   "astronomy",
+   "molecular_biology",
+   "clinical_medicine"
+  ]
+ },
+ "ids": {
+  "physics@2048": {
+   "count": 2048,
+   "file": "ids_physics_2048.npy",
+   "sha256": "7fd5f9528ab9c005a29003969db50d39507bdf0429be8b0e351859998c48f54a"
+  },
+  "physics@32768": {
+   "count": 32768,
+   "file": "ids_physics_32768.npy",
+   "sha256": "9f25d09d91e1674cdfbca9493cf732995612f27bbb9097efb813ace0309582bc"
+  },
+  "physics@130000": {
+   "count": 130000,
+   "file": "ids_physics_130000.npy",
+   "sha256": "ad3cf0696e11f8f8923cf4c0d2a6cb97e3e2446eaf824d0a40d3d48972afec04"
+  },
+  "astronomy@2048": {
+   "count": 2048,
+   "file": "ids_astronomy_2048.npy",
+   "sha256": "9fa09dd8a3f9b05cbaa0640975a892ec73b2278f4deded867ed9d0b38d22ec0a"
+  },
+  "astronomy@32768": {
+   "count": 32768,
+   "file": "ids_astronomy_32768.npy",
+   "sha256": "91fcc66067f9b145401287fc9ed6d246b0a8569b42840ffd31102695c8f0d2d5"
+  },
+  "astronomy@130000": {
+   "count": 130000,
+   "file": "ids_astronomy_130000.npy",
+   "sha256": "4120842cdc6c1f534f15791e5a6b94d1d2a73f6450a9cb84fedf3adcfcf9d782"
+  },
+  "molecular_biology@2048": {
+   "count": 2048,
+   "file": "ids_molecular_biology_2048.npy",
+   "sha256": "18e83fb49e353c1c3eb7c493e8ba1991e7e1f51712aafb5a11db17067f4bc24e"
+  },
+  "molecular_biology@32768": {
+   "count": 32768,
+   "file": "ids_molecular_biology_32768.npy",
+   "sha256": "dbf07de12650e187f66fa539968a44ce7b34529368a1066c68087f8a08bcd9c7"
+  },
+  "molecular_biology@130000": {
+   "count": 130000,
+   "file": "ids_molecular_biology_130000.npy",
+   "sha256": "ea6f15da5a7e142723386b8585a61098427a369ed0b8345c77dc44636185f0d2"
+  },
+  "clinical_medicine@2048": {
+   "count": 2048,
+   "file": "ids_clinical_medicine_2048.npy",
+   "sha256": "3642f28a647a5d1e3a381084711b17ebe8a93990466173db326ead9497d20832"
+  },
+  "clinical_medicine@32768": {
+   "count": 32768,
+   "file": "ids_clinical_medicine_32768.npy",
+   "sha256": "647ea73c722ee183965b059f2b502a153abadccaba95db4dc2a31fd8f072bee8"
+  },
+  "clinical_medicine@130000": {
+   "count": 130000,
+   "file": "ids_clinical_medicine_130000.npy",
+   "sha256": "650d66c5e633a20cd1764533ec3e1f5bc4f8ab115e618ff6ad04265fa2891b4d"
+  },
+  "mixed@2048": {
+   "count": 2048,
+   "file": "ids_mixed_2048.npy",
+   "sha256": "7178e405ad2fac21309d5054a811098c52b6e33c99e3c41a706f2d22288dbc7c"
+  }
+ }
+}

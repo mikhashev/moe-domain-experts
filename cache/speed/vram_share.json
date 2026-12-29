@@ -1,0 +1,478 @@
+{
+ "dom_astronomy|astronomy|2048": {
+  "hits_med": 80813,
+  "lookups_med": 80813,
+  "offload_med": 1107,
+  "vram_share_med": 98.65,
+  "n": 3
+ },
+ "dom_astronomy|astronomy|32768": {
+  "hits_med": 81093,
+  "lookups_med": 81093,
+  "offload_med": 827,
+  "vram_share_med": 98.99,
+  "n": 3
+ },
+ "dom_astronomy|astronomy|130000": {
+  "hits_med": 81174,
+  "lookups_med": 81174,
+  "offload_med": 746,
+  "vram_share_med": 99.09,
+  "n": 3
+ },
+ "dom_astronomy|mixed|2048": {
+  "hits_med": 80653,
+  "lookups_med": 80653,
+  "offload_med": 1267,
+  "vram_share_med": 98.45,
+  "n": 3
+ },
+ "dom_clinical_medicine|clinical_medicine|2048": {
+  "hits_med": 81104,
+  "lookups_med": 81104,
+  "offload_med": 816,
+  "vram_share_med": 99.0,
+  "n": 3
+ },
+ "dom_clinical_medicine|clinical_medicine|32768": {
+  "hits_med": 81401,
+  "lookups_med": 81401,
+  "offload_med": 519,
+  "vram_share_med": 99.37,
+  "n": 3
+ },
+ "dom_clinical_medicine|clinical_medicine|130000": {
+  "hits_med": 81300,
+  "lookups_med": 81300,
+  "offload_med": 620,
+  "vram_share_med": 99.24,
+  "n": 3
+ },
+ "dom_clinical_medicine|mixed|2048": {
+  "hits_med": 80816,
+  "lookups_med": 80816,
+  "offload_med": 1104,
+  "vram_share_med": 98.65,
+  "n": 3
+ },
+ "dom_molecular_biology|mixed|2048": {
+  "hits_med": 80778,
+  "lookups_med": 80778,
+  "offload_med": 1142,
+  "vram_share_med": 98.61,
+  "n": 3
+ },
+ "dom_molecular_biology|molecular_biology|2048": {
+  "hits_med": 81397,
+  "lookups_med": 81397,
+  "offload_med": 523,
+  "vram_share_med": 99.36,
+  "n": 3
+ },
+ "dom_molecular_biology|molecular_biology|32768": {
+  "hits_med": 81089,
+  "lookups_med": 81089,
+  "offload_med": 831,
+  "vram_share_med": 98.99,
+  "n": 3
+ },
+ "dom_molecular_biology|molecular_biology|130000": {
+  "hits_med": 81306,
+  "lookups_med": 81306,
+  "offload_med": 614,
+  "vram_share_med": 99.25,
+  "n": 3
+ },
+ "dom_physics|mixed|2048": {
+  "hits_med": 80605,
+  "lookups_med": 80605,
+  "offload_med": 1315,
+  "vram_share_med": 98.39,
+  "n": 3
+ },
+ "dom_physics|physics|2048": {
+  "hits_med": 80848,
+  "lookups_med": 80848,
+  "offload_med": 1072,
+  "vram_share_med": 98.69,
+  "n": 3
+ },
+ "dom_physics|physics|32768": {
+  "hits_med": 81269,
+  "lookups_med": 81269,
+  "offload_med": 651,
+  "vram_share_med": 99.21,
+  "n": 3
+ },
+ "dom_physics|physics|130000": {
+  "hits_med": 81098,
+  "lookups_med": 81098,
+  "offload_med": 822,
+  "vram_share_med": 99.0,
+  "n": 3
+ },
+ "gen12|astronomy|2048": {
+  "hits_med": 80837,
+  "lookups_med": 80837,
+  "offload_med": 1083,
+  "vram_share_med": 98.68,
+  "n": 3
+ },
+ "gen12|astronomy|32768": {
+  "hits_med": 80930,
+  "lookups_med": 80930,
+  "offload_med": 990,
+  "vram_share_med": 98.79,
+  "n": 3
+ },
+ "gen12|astronomy|130000": {
+  "hits_med": 81101,
+  "lookups_med": 81101,
+  "offload_med": 819,
+  "vram_share_med": 99.0,
+  "n": 3
+ },
+ "gen12|clinical_medicine|2048": {
+  "hits_med": 81063,
+  "lookups_med": 81063,
+  "offload_med": 857,
+  "vram_share_med": 98.95,
+  "n": 3
+ },
+ "gen12|clinical_medicine|32768": {
+  "hits_med": 81314,
+  "lookups_med": 81314,
+  "offload_med": 606,
+  "vram_share_med": 99.26,
+  "n": 3
+ },
+ "gen12|clinical_medicine|130000": {
+  "hits_med": 81228,
+  "lookups_med": 81228,
+  "offload_med": 692,
+  "vram_share_med": 99.16,
+  "n": 3
+ },
+ "gen12|mixed|2048": {
+  "hits_med": 80742,
+  "lookups_med": 80742,
+  "offload_med": 1178,
+  "vram_share_med": 98.56,
+  "n": 3
+ },
+ "gen12|molecular_biology|2048": {
+  "hits_med": 81326,
+  "lookups_med": 81326,
+  "offload_med": 594,
+  "vram_share_med": 99.27,
+  "n": 3
+ },
+ "gen12|molecular_biology|32768": {
+  "hits_med": 80986,
+  "lookups_med": 80986,
+  "offload_med": 934,
+  "vram_share_med": 98.86,
+  "n": 3
+ },
+ "gen12|molecular_biology|130000": {
+  "hits_med": 81120,
+  "lookups_med": 81120,
+  "offload_med": 800,
+  "vram_share_med": 99.02,
+  "n": 3
+ },
+ "gen12|physics|2048": {
+  "hits_med": 80771,
+  "lookups_med": 80771,
+  "offload_med": 1149,
+  "vram_share_med": 98.6,
+  "n": 3
+ },
+ "gen12|physics|32768": {
+  "hits_med": 81171,
+  "lookups_med": 81171,
+  "offload_med": 749,
+  "vram_share_med": 99.09,
+  "n": 3
+ },
+ "gen12|physics|130000": {
+  "hits_med": 81092,
+  "lookups_med": 81092,
+  "offload_med": 828,
+  "vram_share_med": 98.99,
+  "n": 3
+ },
+ "gen48|astronomy|2048": {
+  "hits_med": 80748,
+  "lookups_med": 80748,
+  "offload_med": 1172,
+  "vram_share_med": 98.57,
+  "n": 3
+ },
+ "gen48|astronomy|32768": {
+  "hits_med": 80915,
+  "lookups_med": 80915,
+  "offload_med": 1005,
+  "vram_share_med": 98.77,
+  "n": 3
+ },
+ "gen48|astronomy|130000": {
+  "hits_med": 81036,
+  "lookups_med": 81036,
+  "offload_med": 884,
+  "vram_share_med": 98.92,
+  "n": 3
+ },
+ "gen48|clinical_medicine|2048": {
+  "hits_med": 81042,
+  "lookups_med": 81042,
+  "offload_med": 878,
+  "vram_share_med": 98.93,
+  "n": 3
+ },
+ "gen48|clinical_medicine|32768": {
+  "hits_med": 81227,
+  "lookups_med": 81227,
+  "offload_med": 693,
+  "vram_share_med": 99.15,
+  "n": 3
+ },
+ "gen48|clinical_medicine|130000": {
+  "hits_med": 81130,
+  "lookups_med": 81130,
+  "offload_med": 790,
+  "vram_share_med": 99.04,
+  "n": 3
+ },
+ "gen48|mixed|2048": {
+  "hits_med": 80670,
+  "lookups_med": 80670,
+  "offload_med": 1250,
+  "vram_share_med": 98.47,
+  "n": 3
+ },
+ "gen48|molecular_biology|2048": {
+  "hits_med": 81273,
+  "lookups_med": 81273,
+  "offload_med": 647,
+  "vram_share_med": 99.21,
+  "n": 3
+ },
+ "gen48|molecular_biology|32768": {
+  "hits_med": 80915,
+  "lookups_med": 80915,
+  "offload_med": 1005,
+  "vram_share_med": 98.77,
+  "n": 3
+ },
+ "gen48|molecular_biology|130000": {
+  "hits_med": 81130,
+  "lookups_med": 81130,
+  "offload_med": 790,
+  "vram_share_med": 99.04,
+  "n": 3
+ },
+ "gen48|physics|2048": {
+  "hits_med": 80700,
+  "lookups_med": 80700,
+  "offload_med": 1220,
+  "vram_share_med": 98.51,
+  "n": 3
+ },
+ "gen48|physics|32768": {
+  "hits_med": 81096,
+  "lookups_med": 81096,
+  "offload_med": 824,
+  "vram_share_med": 98.99,
+  "n": 3
+ },
+ "gen48|physics|130000": {
+  "hits_med": 81027,
+  "lookups_med": 81027,
+  "offload_med": 893,
+  "vram_share_med": 98.91,
+  "n": 3
+ },
+ "hf-uniform|astronomy|2048": {
+  "hits_med": 57266,
+  "lookups_med": 57266,
+  "offload_med": 24654,
+  "vram_share_med": 69.9,
+  "n": 3
+ },
+ "hf-uniform|astronomy|32768": {
+  "hits_med": 57290,
+  "lookups_med": 57290,
+  "offload_med": 24630,
+  "vram_share_med": 69.93,
+  "n": 3
+ },
+ "hf-uniform|astronomy|130000": {
+  "hits_med": 57285,
+  "lookups_med": 57285,
+  "offload_med": 24635,
+  "vram_share_med": 69.93,
+  "n": 3
+ },
+ "hf-uniform|clinical_medicine|2048": {
+  "hits_med": 57275,
+  "lookups_med": 57275,
+  "offload_med": 24645,
+  "vram_share_med": 69.92,
+  "n": 3
+ },
+ "hf-uniform|clinical_medicine|32768": {
+  "hits_med": 57277,
+  "lookups_med": 57277,
+  "offload_med": 24643,
+  "vram_share_med": 69.92,
+  "n": 3
+ },
+ "hf-uniform|clinical_medicine|130000": {
+  "hits_med": 57281,
+  "lookups_med": 57281,
+  "offload_med": 24639,
+  "vram_share_med": 69.92,
+  "n": 3
+ },
+ "hf-uniform|mixed|2048": {
+  "hits_med": 57258,
+  "lookups_med": 57258,
+  "offload_med": 24662,
+  "vram_share_med": 69.9,
+  "n": 3
+ },
+ "hf-uniform|molecular_biology|2048": {
+  "hits_med": 57286,
+  "lookups_med": 57286,
+  "offload_med": 24634,
+  "vram_share_med": 69.93,
+  "n": 3
+ },
+ "hf-uniform|molecular_biology|32768": {
+  "hits_med": 57281,
+  "lookups_med": 57281,
+  "offload_med": 24639,
+  "vram_share_med": 69.92,
+  "n": 3
+ },
+ "hf-uniform|molecular_biology|130000": {
+  "hits_med": 57277,
+  "lookups_med": 57277,
+  "offload_med": 24643,
+  "vram_share_med": 69.92,
+  "n": 3
+ },
+ "hf-uniform|physics|2048": {
+  "hits_med": 57266,
+  "lookups_med": 57266,
+  "offload_med": 24654,
+  "vram_share_med": 69.9,
+  "n": 3
+ },
+ "hf-uniform|physics|32768": {
+  "hits_med": 57278,
+  "lookups_med": 57278,
+  "offload_med": 24642,
+  "vram_share_med": 69.92,
+  "n": 3
+ },
+ "hf-uniform|physics|130000": {
+  "hits_med": 57268,
+  "lookups_med": 57268,
+  "offload_med": 24652,
+  "vram_share_med": 69.91,
+  "n": 3
+ },
+ "native|astronomy|2048": {
+  "hits_med": 80022,
+  "lookups_med": 80022,
+  "offload_med": 1898,
+  "vram_share_med": 97.68,
+  "n": 3
+ },
+ "native|astronomy|32768": {
+  "hits_med": 80232,
+  "lookups_med": 80232,
+  "offload_med": 1688,
+  "vram_share_med": 97.94,
+  "n": 3
+ },
+ "native|astronomy|130000": {
+  "hits_med": 80237,
+  "lookups_med": 80237,
+  "offload_med": 1683,
+  "vram_share_med": 97.95,
+  "n": 3
+ },
+ "native|clinical_medicine|2048": {
+  "hits_med": 80281,
+  "lookups_med": 80281,
+  "offload_med": 1639,
+  "vram_share_med": 98.0,
+  "n": 3
+ },
+ "native|clinical_medicine|32768": {
+  "hits_med": 80720,
+  "lookups_med": 80720,
+  "offload_med": 1200,
+  "vram_share_med": 98.54,
+  "n": 3
+ },
+ "native|clinical_medicine|130000": {
+  "hits_med": 80640,
+  "lookups_med": 80640,
+  "offload_med": 1280,
+  "vram_share_med": 98.44,
+  "n": 3
+ },
+ "native|mixed|2048": {
+  "hits_med": 79999,
+  "lookups_med": 79999,
+  "offload_med": 1921,
+  "vram_share_med": 97.66,
+  "n": 3
+ },
+ "native|molecular_biology|2048": {
+  "hits_med": 80767,
+  "lookups_med": 80767,
+  "offload_med": 1153,
+  "vram_share_med": 98.59,
+  "n": 3
+ },
+ "native|molecular_biology|32768": {
+  "hits_med": 80212,
+  "lookups_med": 80212,
+  "offload_med": 1708,
+  "vram_share_med": 97.92,
+  "n": 3
+ },
+ "native|molecular_biology|130000": {
+  "hits_med": 80471,
+  "lookups_med": 80471,
+  "offload_med": 1449,
+  "vram_share_med": 98.23,
+  "n": 3
+ },
+ "native|physics|2048": {
+  "hits_med": 79823,
+  "lookups_med": 79823,
+  "offload_med": 2097,
+  "vram_share_med": 97.44,
+  "n": 3
+ },
+ "native|physics|32768": {
+  "hits_med": 80162,
+  "lookups_med": 80162,
+  "offload_med": 1758,
+  "vram_share_med": 97.85,
+  "n": 3
+ },
+ "native|physics|130000": {
+  "hits_med": 80233,
+  "lookups_med": 80233,
+  "offload_med": 1687,
+  "vram_share_med": 97.94,
+  "n": 3
+ }
+}
