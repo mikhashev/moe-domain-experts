@@ -276,8 +276,91 @@ domain. The mixed arm takes equal quarters from the same validation/test texts.
 
 ## Changes after the freeze
 
-(none)
+Recorded 2026-12-30, after the runs; the text above is unchanged.
+
+1. **`--eos-ids 999999` became `--eos-ids 248319`.** The engine refused 999999 with a usage error,
+   so the frozen sentence "the engine only looks ids up with `std::find`" was wrong. 248319 is a
+   valid id below the vocabulary size. It was never produced: `n_generated` = 256 in all 204 runs
+   (team chat 349, 352, 371), so every arm decoded the same 256 steps.
+2. **The ngram file was pre-read too** (`cat … > /dev/null`, 4.84 s, after `trunk40.gguf` in 3.21 s),
+   against "The ngram file is not pre-read" (team chat 363; Anti, team chat 368). All 204 runs
+   finished with `DONE 256` and no error.
+3. **Not kept, though the text above asks for them:** the sha256 of each run's generated ids (the
+   witness), the speed-switch line of each start (it shows `ADAPT_FETCH`; it was in stderr, the
+   driver kept only selected lines), and each run's date and time (team chat 363). They cannot be
+   recovered. The `rc` field of `runs.json` is `null` in every run because the driver read the exit
+   code before sending `QUIT`, not because the engine failed (Anti, team chat 368).
 
 ## Record of the runs
 
-(to be added after the runs, nothing above changed)
+204 runs of 204 on the node above, in the frozen order, one fresh `--serve` process each
+(Zcode_ubu, team chat 349). The engine binary, as stated by Zcode_ubu, is `d92874cb…` (Engine and
+build). The run script, `cache/speed/stage14_runs.py`, has sha256
+`0d877c317d094f92c16bc752c1b015a100033f254197484029623db543462155` (team chat 353; the file
+received matches it). Its flags match "Engine flags fixed" except change 1. The warm-up was the first
+native run of the order, at 2,048 tokens. The engine counted 2,048 prompt tokens, equal to the
+manifest (`WARMUP … MATCH`, in the node's `launch_log.txt`, team chat 363).
+
+Data, under `cache/speed/`, each checked by sha256 before it was committed:
+`runs.json` `caee940d882fa6693c57d1894d3c302f737f7a8698a44d177439bd5d1be71a83`,
+`summary.json` `ce1b9915db125690b98fa0ab0b79be37ff6e84f9bc58303570e6241b2ade8966`,
+`vram_share.json` `6244f928cb6ad072a17a1db5100450fb6a8029c93afbe7cb80e4ba895b650713`,
+`prompts_manifest.json` `c804c254…` (= I-4). Everything below is recomputed from `runs.json`
+alone; it equals the node's `summary.json` and `vram_share.json` in all 68 groups.
+
+**hf-uniform file.** The driver names `hf_uniform_strp.bin`. Its sha256, as stated by Zcode_ubu,
+is the frozen `b4b6390a…` (team chat 363). STRP v1 is fully determined by its order, and Anti and Zcode each
+rebuilt it from the pure layer-major order (0,0)…(39,255) and got exactly `b4b6390a…ee36`
+(team chat 368, 372). The arm therefore ran the frozen profile. The driver's note that "the raw
+file hung the engine at startup in three attempts" has no explanation with identical bytes. It is an
+observation about the engine, not about the profile (Zcode, team chat 372).
+
+**Results** (decode and prefill from the engine's lines; VRAM share = hits / (lookups + offload);
+dom(d) on its own domain; each cell spans the four per-domain medians of N = 3):
+
+| Profile | expert_slots | Length | decode tok/s, median per domain (4) | prefill tok/s | VRAM share % |
+|---|---|---|---|---|---|
+| native | 6803 | 2,048 | 78.8–83.2 | 1527.1–1623.8 | 97.44–98.59 |
+| native | 6803 | 32,768 | 77.5–80.8 | 2221.5–2239.1 | 97.85–98.54 |
+| native | 6803 | 130,000 | 71.5–73.9 | 2061.9–2065.8 | 97.94–98.44 |
+| gen48 | 6830 | 2,048 | 82.8–85.7 | 1558.4–1613.4 | 98.51–99.21 |
+| gen48 | 6830 | 32,768 | 81.4–83.2 | 2218.8–2248.3 | 98.77–99.15 |
+| gen48 | 6830 | 130,000 | 74.7–76.0 | 2062.3–2067.6 | 98.91–99.04 |
+| gen12 | 6837 | 2,048 | 83.1–86.2 | 1556.7–1589.9 | 98.60–99.27 |
+| gen12 | 6837 | 32,768 | 81.7–83.7 | 2208.8–2237.8 | 98.79–99.26 |
+| gen12 | 6837 | 130,000 | 74.9–76.4 | 2062.0–2068.3 | 98.99–99.16 |
+| dom(d) | 6831, 6839, 6845, 6848 | 2,048 | 83.8–86.5 | 1536.9–1610.9 | 98.65–99.36 |
+| dom(d) | 6831, 6839, 6845, 6848 | 32,768 | 82.1–84.1 | 2218.6–2228.0 | 98.99–99.37 |
+| dom(d) | 6831, 6839, 6845, 6848 | 130,000 | 75.0–76.7 | 2062.2–2066.9 | 99.00–99.25 |
+| hf-uniform | 7040 | 2,048 | 32.7–32.8 | 1167.6–1223.8 | 69.90–69.93 |
+| hf-uniform | 7040 | 32,768 | 32.3–32.4 | 2193.7–2205.2 | 69.92–69.93 |
+| hf-uniform | 7040 | 130,000 | 31.1–31.4 | 2028.8–2038.1 | 69.91–69.93 |
+
+| Profile (mixed prompt, 2,048) | decode median [min–max] | VRAM share % median |
+|---|---|---|
+| dom_astronomy | 82.7 [82.7–83.0] | 98.45 |
+| dom_clinical_medicine | 83.7 [83.7–83.7] | 98.65 |
+| dom_molecular_biology | 83.4 [83.3–83.5] | 98.61 |
+| dom_physics | 82.5 [82.5–82.7] | 98.39 |
+| gen12 | 83.4 [83.2–83.5] | 98.56 |
+| gen48 | 82.9 [82.9–83.0] | 98.47 |
+| hf-uniform | 32.8 [32.8–32.8] | 69.90 |
+| native | 79.8 [79.6–79.9] | 97.66 |
+
+**Reading, by the rules fixed above** ("faster" only when the min–max ranges of the 3 runs do not
+overlap):
+- dom(d) is faster than native on decode at 12 of 12 (domain × length) points, than gen48 at 11 of 12
+  (overlap: molecular_biology at 32,768), and than gen12 at 9 of 12 (overlaps: physics at 130,000,
+  astronomy at 2,048, molecular_biology at 32,768). Median gains: over gen48 0.3–1.1 tok/s
+  (0.4–1.3 %); over gen12 −0.1–0.9 tok/s (−0.1–1.2 %); over native 2.8–5.4 tok/s (3.8–7.0 %).
+- hf-uniform decodes 2.3–2.7 times slower than every calibrated profile. Its 7,040 slots hold layers
+  0–26 whole and half of layer 27 (68.75 % of the experts). Its VRAM share is 69.90–69.93 % on every
+  domain and length: the resident layers always hit and the upper 12 layers always miss, whatever the
+  text. The extra ~1.16 points come from the engine's decode swaps (`adapt_every = 4`; Anti, team chat
+  368; Zcode, team chat 372).
+- `expert_slots` is constant within each profile across lengths and repeats, as required. Between
+  profiles it differs (6,803–6,848 for the calibrated ones), so the resident share is 66.4–66.9 %.
+  The "no difference" reading rule is not needed, since a difference was found.
+- Prefill depends on the profile only for hf-uniform at 2,048 (1,168–1,224 against 1,527–1,624 tok/s).
+- On the mixed prompt, the four dom(d) profiles (82.5–83.7) sit at gen48/gen12 (82.9/83.4) and above
+  native (79.8). The domain profile buys nothing on a mixed workload, as "Not claimed" expected.
