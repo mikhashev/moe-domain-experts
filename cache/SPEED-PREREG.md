@@ -276,7 +276,7 @@ domain. The mixed arm takes equal quarters from the same validation/test texts.
 
 ## Changes after the freeze
 
-Recorded 2026-12-30, after the runs; the text above is unchanged.
+Recorded 2026-12-29, after the runs (they ended at 20:11 local time); the text above is unchanged.
 
 1. **`--eos-ids 999999` became `--eos-ids 248319`.** The engine refused 999999 with a usage error,
    so the frozen sentence "the engine only looks ids up with `std::find`" was wrong. 248319 is a
@@ -347,6 +347,13 @@ dom(d) on its own domain; each cell spans the four per-domain medians of N = 3):
 | hf-uniform | 32.8 [32.8–32.8] | 69.90 |
 | native | 79.8 [79.6–79.9] | 97.66 |
 
+**The other fields the text above promises**, the same in every run unless named: `kv_resident` =
+16,384; `arena_mib` = 11,548; the engine's printed `hits / lookups` = 100.0 % (hits + offload = 81,920
+routed per run; the triples per run in `runs.json`, their medians in `vram_share.json`);
+`expert_cache_mib` = 7,650 for native and dom_clinical_medicine, 7,651 for the other six profiles; KV read
+from RAM 23.2 MiB at 2,048, 159.3–298.7 MiB at 32,768, 258.5–648.2 MiB at 130,000 (Anti, team chat 381;
+recomputed). `experts_streamed` is on every run's `DONE` line in `runs.json`.
+
 **Reading, by the rules fixed above** ("faster" only when the min–max ranges of the 3 runs do not
 overlap):
 - dom(d) is faster than native on decode at 12 of 12 (domain × length) points, than gen48 at 11 of 12
@@ -356,8 +363,9 @@ overlap):
 - hf-uniform decodes 2.3–2.7 times slower than every calibrated profile. Its 7,040 slots hold layers
   0–26 whole and half of layer 27 (68.75 % of the experts). Its VRAM share is 69.90–69.93 % on every
   domain and length: the resident layers always hit and the upper 12 layers always miss, whatever the
-  text. The extra ~1.16 points come from the engine's decode swaps (`adapt_every = 4`; Anti, team chat
-  368; Zcode, team chat 372).
+  text. The extra +1.15 to +1.18 points over the resident share were measured by Zcode (team chat 372); that
+  they come from the engine's decode swaps (`adapt_every = 4`) is Anti's reading (team chat 368), not
+  checked.
 - `expert_slots` is constant within each profile across lengths and repeats, as required. Between
   profiles it differs (6,803–6,848 for the calibrated ones), so the resident share is 66.4–66.9 %.
   The "no difference" reading rule is not needed, since a difference was found.
