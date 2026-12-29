@@ -1,0 +1,1229 @@
+{
+ "seed": 20261230,
+ "runs": [
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "dom_molecular_biology",
+   "rep": 2
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_molecular_biology",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "dom_astronomy",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "dom_physics",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "dom_clinical_medicine",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "dom_astronomy",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_physics",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "dom_physics",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "dom_astronomy",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "dom_physics",
+   "rep": 3
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_molecular_biology",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "dom_astronomy",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "dom_clinical_medicine",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_physics",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "dom_molecular_biology",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "dom_physics",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "dom_molecular_biology",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "dom_molecular_biology",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "dom_physics",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_astronomy",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "dom_physics",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "dom_clinical_medicine",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_astronomy",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "dom_molecular_biology",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "dom_astronomy",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_clinical_medicine",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "dom_physics",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "dom_clinical_medicine",
+   "rep": 2
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_clinical_medicine",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "dom_physics",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "dom_molecular_biology",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "dom_astronomy",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_astronomy",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "dom_clinical_medicine",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "dom_astronomy",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_molecular_biology",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "dom_molecular_biology",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "dom_molecular_biology",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "dom_astronomy",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "dom_molecular_biology",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "dom_clinical_medicine",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "gen12",
+   "rep": 3
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 2048,
+   "arm": "dom_physics",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "dom_clinical_medicine",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "native",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "dom_astronomy",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 2048,
+   "arm": "native",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_physics",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "dom_clinical_medicine",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "physics",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "dom_clinical_medicine",
+   "rep": 2
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 3
+  },
+  {
+   "domain": "molecular_biology",
+   "length": 32768,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "native",
+   "rep": 2
+  },
+  {
+   "domain": "physics",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "gen12",
+   "rep": 1
+  },
+  {
+   "domain": "astronomy",
+   "length": 32768,
+   "arm": "gen48",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 130000,
+   "arm": "hf-uniform",
+   "rep": 1
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "dom_clinical_medicine",
+   "rep": 3
+  },
+  {
+   "domain": "clinical_medicine",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 2
+  },
+  {
+   "domain": "astronomy",
+   "length": 2048,
+   "arm": "gen48",
+   "rep": 2
+  },
+  {
+   "domain": "mixed",
+   "length": 2048,
+   "arm": "gen12",
+   "rep": 2
+  }
+ ]
+}
