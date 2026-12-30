@@ -12,6 +12,8 @@ Status on 2026-12-28, domain cache profiles from the map (v0.4): **yes, for cove
 
 Status on 2026-12-29, the speed of those profiles on a real 12 GB card: **small, but measured.** On an RTX 3060 under a protocol frozen in advance, 204 runs: a domain profile decodes its own domain's text 3.8 to 7.0 % faster than the profile the engine was given (12 of 12 points), and 0.4 to 1.3 % faster than the general Wikipedia profile (11 of 12). On a mixed prompt it buys nothing. A profile without calibration decodes 2.3 to 2.7 times slower than any calibrated one. Details in [section 8](#8-speed-of-the-cache-profiles-on-a-12-gb-card-2026-12-29).
 
+**Where the project is going** is kept outside this page, in four short files; read them in this order: [VISION.md](VISION.md) (why the project exists and what it will not be), [ROADMAP.md](ROADMAP.md) (what is done and what is next), [docs/decisions/](docs/decisions/) (what was decided and why), [BACKLOG.md](BACKLOG.md) (what is open and its first step). Then this page and the code.
+
 ## What is ours and what is not
 
 The idea is a synthesis. Its parts were known:
