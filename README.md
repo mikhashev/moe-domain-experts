@@ -10,6 +10,8 @@ Status on 2026-12-23, the open expert map: **yes.** On public Wikipedia texts, u
 
 Status on 2026-12-28, domain cache profiles from the map (v0.4): **yes, for coverage; speed not measured.** On a card that holds about a quarter of the experts, a cache profile ranked by one domain's routing covers 2.2 to 5.1 points more of that domain's expert lookups than a profile ranked by general Wikipedia routing, in all four domains, under a protocol frozen in advance. On the other domains' text it covers 7 to 11 points less. Details in [section 7](#7-domain-cache-profiles-from-the-open-map-2026-12-28).
 
+Status on 2026-12-29, the speed of those profiles on a real 12 GB card: **small, but measured.** On an RTX 3060 under a protocol frozen in advance, 204 runs: a domain profile decodes its own domain's text 3.8 to 7.0 % faster than the profile the engine was given (12 of 12 points), and 0.4 to 1.3 % faster than the general Wikipedia profile (11 of 12). On a mixed prompt it buys nothing. A profile without calibration decodes 2.3 to 2.7 times slower than any calibrated one. Details in [section 8](#8-speed-of-the-cache-profiles-on-a-12-gb-card-2026-12-29).
+
 ## What is ours and what is not
 
 The idea is a synthesis. Its parts were known:
@@ -157,9 +159,31 @@ Points of routed lookups; p < 10⁻⁴ for every contrast (the smallest possible
 
 **What it means.** Most of the gain over the profile the engine was given comes from calibrating on the kind of text at all: on these texts the general Wikipedia profile already covers 31 to 48 points more than native. The domain adds 2 to 5 points on top, and only while the reader stays in the domain: on the other three domains' text a domain profile covers 7 to 11 points less than the general one. A small part of the gain, 0.2 to 0.5 points (6 to 16 % of it), comes from the experts the map selected; the rest comes from pairs outside the selected sets.
 
-**Not claimed:** tokens per second (whether a few points of lookups give measurable speed depends on the card, the CPU and the link between them, and needs its own measurement); decode (the records are prefill); any pack other than Balanced v3; the cache size of a real 12 GB card (the budget is derived, not measured); routes on a partial cache, which may differ slightly from records taken with every expert resident; that a domain profile helps in a mixed workload.
+**Not claimed:** tokens per second (whether a few points of lookups give measurable speed depends on the card, the CPU and the link between them, and needs its own measurement; measured since on one card, section 8); decode (the records are prefill); any pack other than Balanced v3; the cache size of a real 12 GB card (the budget is derived, not measured); routes on a partial cache, which may differ slightly from records taken with every expert resident; that a domain profile helps in a mixed workload.
 
 **Data and code.** [`cache/coverage.py`](cache/coverage.py) with its tests; [`cache/results/`](cache/results/) with every group's coverage for every profile and budget, so each number above can be recomputed from the JSON alone; the domain, general and 12-group profiles as STRP v1 files for `--expert-profile` with this pack (CC0), in [`cache/results/profiles/`](cache/results/profiles/). Two other AI agents recomputed the validation result bit for bit with their own code before test was opened, and the test result in the same way before this release.
+
+### 8. Speed of the cache profiles on a 12 GB card (2026-12-29)
+
+**Does the domain profile of section 7 make a real 12 GB card decode faster? A little: 0.4 to 1.3 % over the general profile, 3.8 to 7.0 % over the profile the engine was given, on the domain's own text only.** Under its own protocol, frozen before the runs ([`cache/SPEED-PREREG.md`](cache/SPEED-PREREG.md)), with three changes after the freeze said in that file.
+
+- **Machine and engine.** RTX 3060 12 GB, an old 4-core CPU without AVX2, 32 GB RAM. Tundra at an earlier head of our research-hooks change ([alesha-pro/Tundra#21](https://github.com/alesha-pro/Tundra/pull/21), merged on 2026-12-30), hooks off; the Balanced GSQ-RCO IQ3_XXS pack of Qwen4-35B-A3B; `--expert-cache auto`, every run a fresh `--serve` process.
+- **Arms.** Five profiles (the engine's own, gen48, gen12, dom(d), and an uncalibrated layer-major profile) at 2,048, 32,768 and 130,000 prompt tokens, each domain on its own validation and test texts (never the discovery texts that built its profile), 256 decoded tokens, three runs each; plus one mixed prompt. "Faster" only when the ranges of the three runs do not overlap.
+
+| Profile | decode tok/s at 2,048 (four domains) | at 130,000 | share of expert lookups served from VRAM |
+|---|---|---|---|
+| the engine's own | 78.8–83.2 | 71.5–73.9 | 97.4–98.6 % |
+| gen48 | 82.8–85.7 | 74.7–76.0 | 98.5–99.2 % |
+| dom(d), on its domain | 83.8–86.5 | 75.0–76.7 | 98.7–99.4 % |
+| uncalibrated | 32.7–32.8 | 31.1–31.4 | 69.9 % |
+
+- dom(d) is faster than the engine's own profile at 12 of 12 (domain × length) points, than gen48 at 11 of 12 and than gen12 at 9 of 12. On the mixed prompt the four domain profiles (82.5–83.7 tok/s) sit with gen48 and gen12 (82.9 and 83.4), above the engine's own (79.8).
+- The uncalibrated profile keeps the lower 27 layers resident and misses the upper 12 on every text, which costs 2.3 to 2.7 times in decode.
+- Prefill depends on the profile only for the uncalibrated one at 2,048 tokens.
+
+**Not claimed:** any other card, CPU or pack; that the gain matters outside a single-domain workload. Not kept, though the protocol asked for them: the sha256 of each run's generated ids and each run's time (said in the protocol's "Changes after the freeze").
+
+**Data.** [`cache/speed/`](cache/speed/): every run in `runs.json`, the run order, the prompt manifest and the pack check, each by its sha256 in the protocol. Every number above is recomputed from `runs.json` alone.
 
 ## Running the code
 
@@ -172,7 +196,8 @@ From the published records, `analysis.py test` repeats section 6 from the select
 - Training with a term that holds the model in place on other text, or fewer steps, with a measure of repetition at every evaluation, and sampled generation.
 - Training only the 31 of the 68 that the same selection also finds on English text, to see whether the domain part comes without the broad change.
 - The training chain of sections 2 to 5 on the open corpus of section 6, so that others can repeat it too. The numbers of sections 1 to 5 cannot be repeated from outside, because the texts are private. **The list of the 68 experts is held back for the same reason:** by running other texts through the model, anyone could work out from it what the private texts are about. The sets of the open map are published.
-- Speed: the profiles of section 7 on a real 12 GB card, tokens per second against the general and the native profile, under its own protocol.
+- Speed on other cards and CPUs, and on decode with a partly filled cache. One card is in section 8.
+- Loading trained experts in Tundra: its new GGUF LoRA support (`--lora`, Tundra `2eec4b9`, 2026-12-30) may serve item 3 of the list below without re-encoding the pack. Not tested yet.
 - A command in Strata itself, so that anyone can add their own domains to the open map and share token-free records.
 
 ## Taking it to another engine
