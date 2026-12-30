@@ -1,0 +1,69 @@
+---
+project: moe-domain-experts
+entry_level: h3
+status_machine: v1
+language_cutoff: 2026-12-30
+---
+
+# Backlog
+
+What is broken or wanted, and the first step. The format is DPC Messenger's [backlog format](https://github.com/mikhashev/dpc-messenger/blob/main/docs/BACKLOG_FORMAT.md): one `###` entry per problem, named as a claim, with `(PRIORITY, STATUS, date — origin)` at the end of its heading. *Observed* is what was seen, with its source; *Inferred* is what that is taken to mean. An entry leaves for good only with the evidence that closed it. Why the work exists: [VISION.md](VISION.md); where it sits: [ROADMAP.md](ROADMAP.md); what was decided: [docs/decisions/](docs/decisions/).
+
+## OPEN
+
+### THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE: the scripts in map/ read only Strata's routing dump and assume one model's shape, so nobody can point them at their own model or engine and get a record the analysis accepts (HIGH, open, 2026-12-24 — team chat 170, 2026-12-24: the mapper across engines)
+
+- **Observed.** `map/run.py` has `LAYERS = 40`; `map/record.py` counts the top 8 of 256 experts per layer (`hits [4, layers, 256]`); record schema 4 and a manifest with checksums exist (`map/manifest.py`), but no command decides whether two record files may be joined. Checked 2026-12-24 and again 2026-12-30.
+- **Inferred.** The test of being ready: another person installs the package, names their model and a folder of texts, and gets a checked record file the analysis accepts with no hand edits. The pieces: the model's shape (MoE layers, experts, top-k, which physical layers are MoE) from an engine adapter, refusing architectures it does not support; collection (texts → windows → engine adapter → checked records) split from analysis; the two record levels of [ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md); a merge check over checkpoint, quantization, tokenizer, window rule, masks and weight meaning, with engines compared on the same windows first and quantizations kept apart until shown to agree. Checks each adapter needs: the model's outputs unchanged with collection on, every position counted exactly once, the same counts at different chunk sizes, the cost of collection measured. Prefix caching and speculative decoding can count a position twice or count rejected draft tokens.
+- **First step:** package the current Strata collector with the shape taken from the adapter (one architecture supported, the rest refused) and a merge-check command, with small test records in the repository.
+- **Depends on:** [ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md).
+- **filed:** CC · 2026-12-30
+
+### NO-SECOND-ENGINE-TURNS-ITS-ROUTING-INTO-MAP-RECORDS: the map has records from one engine only, so its format has never been tested anywhere else (MEDIUM, open, 2026-12-24 — team chat 170, 2026-12-24: the mapper across engines)
+
+- **Observed.** vLLM's documentation (`docs/training/rollout_artifacts/routed_experts.md`, read 2026-12-24, not re-read for this entry): `--enable-return-routed-experts` returns the routed expert IDs of every MoE layer for every token of a request; no router weights; it needs prefix caching on (the default) and refuses adaptive speculative verification, PP > 1 and PCP > 1.
+- **Inferred.** The shortest way to a second engine. Its records can only be the counts-only level. With prefix caching on, check that cached prefix positions are counted exactly once before any record is trusted.
+- **First step:** once the counts-only level exists, write the adapter for one small MoE model that both engines run, and compare its counts with Strata's on the same windows.
+- **Depends on:** `THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE`.
+- **filed:** CC · 2026-12-30
+
+### TUNDRA-CANNOT-LOAD-LORA-ON-THE-ROUTED-EXPERTS: trained experts reach Tundra only by re-encoding them, because its --lora refuses the routed experts' 3D tensors (MEDIUM, open, 2026-12-30 — README, What is next)
+
+- **Observed.** README, "What is next": Tundra's GGUF LoRA support (`--lora`, Tundra `2eec4b9`, 2026-12-30) covers dense 2D projections only (attention, the router, the shared expert) and refuses LoRA on the routed experts' 3D tensors, where the trained experts of section 5 live. Strata reads changed experts from a second file (README section 3); with unchanged experts all 509 windows come out bit for bit the same.
+- **Inferred.** Until a later phase of `--lora` covers 3D tensors, the way into Tundra is the re-encoding of README section 3, which costs about 0.008 nats on the domain before training wins it back.
+- **First step:** write down, from Tundra's `--lora` code, what a LoRA on one expert's slice of a 3D tensor would need, and ask in Tundra whether a later phase is planned, before writing any code.
+- **filed:** CC · 2026-12-30
+
+## BACKLOG
+
+### SPEED-IS-MEASURED-ON-ONE-CARD-ONLY: the speed of the cache profiles is known for one RTX 3060 with one old CPU and one pack, and for nothing else (RESEARCH, open, 2026-12-29 — README section 8)
+
+- **Observed.** README section 8 and `cache/SPEED-PREREG.md`: RTX 3060 12 GB, a 4-core CPU without AVX2, 32 GB RAM, the Balanced GSQ-RCO IQ3_XXS pack, each run a fresh process; no other card, CPU or pack is claimed. README, "What is next", lists speed on other cards and CPUs, and on decode with a partly filled cache, as open. The sha256 of each run's generated ids and each run's time were not kept ("Changes after the freeze").
+- **Inferred.** Whether a few points of covered lookups give measurable speed depends on the card, the CPU and the link between them (README section 7, "Not claimed"), so the 0.4 to 1.3 % of section 8 cannot be carried to another machine.
+- **First step:** a pre-registration for a second machine, written from `cache/SPEED-PREREG.md` with its three changes after the freeze fixed in advance (keeping the witness and the run times), frozen before any run ([ADR-002](docs/decisions/002-every-claim-under-a-protocol-frozen-before-its-numbers.md)).
+- **filed:** CC · 2026-12-30
+
+### THE-TRAINING-CHAIN-HAS-ONLY-RUN-ON-PRIVATE-TEXTS: sections 1 to 5 cannot be repeated from outside, because their texts are private (RESEARCH, open, 2026-12-21 — README, What is next)
+
+- **Observed.** README, "What is next": the training chain of sections 2 to 5 on the open corpus of section 6 is not done; the list of the 68 experts is held back ([ADR-003](docs/decisions/003-hold-back-the-68-publish-the-open-maps-sets.md)). Also listed there: training with a term that holds the model in place on other text, or fewer steps, with a measure of repetition at every evaluation, and sampled generation.
+- **Inferred.** On the open corpus the expert list can be published and the control-group comparison of section 5 repeated by anyone.
+- **First step:** a pre-registration for training on one domain of the open map, with the control arm of section 5 (equally many busy experts of the same layers) and a repetition measure fixed before the first step.
+- **filed:** CC · 2026-12-30
+
+## BLOCKED ON DECISION
+
+### STRATA-HAS-NO-COMMAND-TO-ADD-DOMAINS-TO-THE-MAP: no command in Strata lets a user map their own domains on open texts and share token-free records, so the shared pool cannot start inside the engine (HIGH, open, 2026-12-23 — README, What is next; waits for Strata's maintainers)
+
+- **Observed.** Proposal issue [Niko1221/Strata#11197](https://github.com/Niko1221/Strata/issues/11197), opened 2026-12-23: open, no comment as of 2026-12-30. A related open thread, Strata#9920 (an opt-in expert tap, `STRATA_EXPERT_TAP`); whether its records can serve the map, which uses prefill routes and weights, is to be agreed with its author.
+- **Inferred.** Collection outside the engine ([ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md)) does not wait for this; a command in the engine would make adding a domain easy for people who do not run scripts.
+- **First step:** answer in #11197 when the maintainers reply, with a concrete first change (the external collector, an example run, test records); a pull request only after the scope is agreed there.
+- **Depends on:** Strata's maintainers.
+- **filed:** CC · 2026-12-30
+
+### STRATA-ROUTING-HOOKS-STAY-SILENT-ON-A-FILE-THEY-CANNOT-USE: the official Strata's research hooks do not report a dump they could not write, until the fix offered in #10753 is merged (MEDIUM, open, 2026-12-22 — README, Set-up; waits for Strata's maintainers)
+
+- **Observed.** README, "Set-up": a port of our fix to the current Strata is offered upstream, [Niko1221/Strata#10753](https://github.com/Niko1221/Strata/pull/10753): open, last updated 2026-12-22, checked 2026-12-30. `map/PREREG.md`, "The dump contract": "the reference build does not report a dump it could not write".
+- **Inferred.** Until it is merged, every collector on the official build must check the dump itself, as `map/run.py` and `map/dump.py` do under the dump contract.
+- **First step:** answer review when it comes; rebase on Strata's current main if asked.
+- **Depends on:** Strata's maintainers.
+- **filed:** CC · 2026-12-30
