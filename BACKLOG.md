@@ -11,7 +11,7 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 
 ## OPEN
 
-### THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE: the scripts in map/ read only Strata's routing dump and assume one model's shape, so nobody can point them at their own model or engine and get a record the analysis accepts (HIGH, open, 2026-12-24 — team chat 170, 2026-12-24: the mapper across engines)
+### THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE: the scripts in map/ read only Strata's routing dump and assume one model's shape, so nobody can point them at their own model or engine and get a record the analysis accepts (HIGH, open, 2026-12-24 — team chat 170, 2026-12-24)
 
 - **Observed.** `map/run.py` has `LAYERS = 40`; `map/record.py` counts the top 8 of 256 experts per layer (`hits [4, layers, 256]`); record schema 4 and a manifest with checksums exist (`map/manifest.py`), but no command decides whether two record files may be joined. Checked 2026-12-24 and again 2026-12-30.
 - **Inferred.** The test of being ready: another person installs the package, names their model and a folder of texts, and gets a checked record file the analysis accepts with no hand edits. The pieces: the model's shape (MoE layers, experts, top-k, which physical layers are MoE) from an engine adapter, refusing architectures it does not support; collection (texts → windows → engine adapter → checked records) split from analysis; the two record levels of [ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md); a merge check over checkpoint, quantization, tokenizer, window rule, masks and weight meaning, with engines compared on the same windows first and quantizations kept apart until shown to agree. Checks each adapter needs: the model's outputs unchanged with collection on, every position counted exactly once, the same counts at different chunk sizes, the cost of collection measured. Prefix caching and speculative decoding can count a position twice or count rejected draft tokens.
@@ -19,7 +19,7 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 - **Depends on:** [ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md).
 - **filed:** CC · 2026-12-30
 
-### NO-SECOND-ENGINE-TURNS-ITS-ROUTING-INTO-MAP-RECORDS: the map has records from one engine only, so its format has never been tested anywhere else (MEDIUM, open, 2026-12-24 — team chat 170, 2026-12-24: the mapper across engines)
+### NO-SECOND-ENGINE-TURNS-ITS-ROUTING-INTO-MAP-RECORDS: the map has records from one engine only, so its format has never been tested anywhere else (MEDIUM, open, 2026-12-24 — team chat 170, 2026-12-24)
 
 - **Observed.** vLLM's documentation (`docs/training/rollout_artifacts/routed_experts.md`, read 2026-12-24, not re-read for this entry): `--enable-return-routed-experts` returns the routed expert IDs of every MoE layer for every token of a request; no router weights; it needs prefix caching on (the default) and refuses adaptive speculative verification, PP > 1 and PCP > 1.
 - **Inferred.** The shortest way to a second engine. Its records can only be the counts-only level. With prefix caching on, check that cached prefix positions are counted exactly once before any record is trusted.
