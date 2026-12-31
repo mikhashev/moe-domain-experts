@@ -199,7 +199,7 @@ From the published records, `analysis.py test` repeats section 6 from the select
 - Training only the 31 of the 68 that the same selection also finds on English text, to see whether the domain part comes without the broad change.
 - The training chain of sections 2 to 5 on the open corpus of section 6, so that others can repeat it too. The numbers of sections 1 to 5 cannot be repeated from outside, because the texts are private. **The list of the 68 experts is held back for the same reason:** by running other texts through the model, anyone could work out from it what the private texts are about. The sets of the open map are published.
 - Speed on other cards and CPUs, and on decode with a partly filled cache. One card is in section 8.
-- Loading trained experts in Tundra: its GGUF LoRA support (`--lora`, Tundra `2eec4b9`, 2026-12-30) covers dense 2D projections only (attention, the router, the shared expert) and refuses LoRA on the routed experts' 3D tensors, which is where our trained experts live. Item 3 of the list below needs a later phase of it, or the re-encoding we use now.
+- Loading trained experts in Tundra: since Tundra `bfecf603e` (2026-12-30) its `--lora` also takes LoRA on the routed experts' 3D tensors of Qwen4 on sm_86, which is where our trained experts live. Tundra's own loader accepts our adapter written in that form (a check of the file on the CPU, 2026-12-31). Whether the experts keep their gain there is not measured: they were trained on the original BF16 experts, and Tundra adds the LoRA to the 2- to 3-bit ones.
 - A command in Strata itself, so that anyone can add their own domains to the open map and share token-free records.
 
 ## Taking it to another engine

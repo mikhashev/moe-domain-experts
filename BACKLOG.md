@@ -27,12 +27,12 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 - **Depends on:** `THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE`.
 - **filed:** CC · 2026-12-30
 
-### TUNDRA-CANNOT-LOAD-LORA-ON-THE-ROUTED-EXPERTS: trained experts reach Tundra only by re-encoding them, because its --lora refuses the routed experts' 3D tensors (MEDIUM, open, 2026-12-30 — README, What is next)
+### TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA: Tundra's --lora now takes LoRA on the routed experts, but nobody has measured our trained adapter there against the re-encoded model (MEDIUM, open, 2026-12-31 — team chat 730-743)
 
-- **Observed.** README, "What is next": Tundra's GGUF LoRA support (`--lora`, Tundra `2eec4b9`, 2026-12-30) covers dense 2D projections only (attention, the router, the shared expert) and refuses LoRA on the routed experts' 3D tensors, where the trained experts of section 5 live. Strata reads changed experts from a second file (README section 3); with unchanged experts all 509 windows come out bit for bit the same.
-- **Inferred.** Until a later phase of `--lora` covers 3D tensors, the way into Tundra is the re-encoding of README section 3, which costs about 0.008 nats on the domain before training wins it back.
-- **First step:** write down, from Tundra's `--lora` code, what a LoRA on one expert's slice of a 3D tensor would need, and ask in Tundra whether a later phase is planned, before writing any code.
-- **filed:** CC · 2026-12-30
+- **Observed.** Tundra `bfecf603e` (2026-12-30) adds LoRA on the routed experts' 3D tensors (`blk.L.ffn_{gate,up,down}_exps`) for Qwen4 and Flash-Next on sm_86. The claim this entry replaced, that `--lora` (`2eec4b9`) refuses them, held for about an hour of that day. The adapter of section 5, written as such a file, loads in Tundra's own loader with alpha equal to its rank (scale 1, as in training) and the trained experts as its only non-zero slices (a check of the file on the CPU, 2026-12-31). The file itself is not published, for the reason of ADR-003.
+- **Inferred.** The adapter was trained on the original BF16 experts; Tundra adds it to the 2- to 3-bit experts of the served pack, another base, so the gain of section 5 may hold or shrink. The re-encoding of README section 3 stays the other way in.
+- **First step:** the 509 windows through Tundra with the adapter, against the re-encoded model and the untrained one, on an sm_86 card.
+- **filed:** CC · 2026-12-31 (replaces TUNDRA-CANNOT-LOAD-LORA-ON-THE-ROUTED-EXPERTS, filed 2026-12-30)
 
 ## BACKLOG
 
