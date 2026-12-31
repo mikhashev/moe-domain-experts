@@ -17,7 +17,7 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 - **Inferred.** The test of being ready: another person installs the package, names their model and a folder of texts, and gets a checked record file the analysis accepts with no hand edits. The pieces: the model's shape (MoE layers, experts, top-k, which physical layers are MoE) from an engine adapter, refusing architectures it does not support; collection (texts → windows → engine adapter → checked records) split from analysis; the two record levels of [ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md); a merge check over checkpoint, quantization, tokenizer, window rule, masks and weight meaning, with engines compared on the same windows first and quantizations kept apart until shown to agree. Checks each adapter needs: the model's outputs unchanged with collection on, every position counted exactly once, the same counts at different chunk sizes, the cost of collection measured. Prefix caching and speculative decoding can count a position twice or count rejected draft tokens.
 - **First step:** package the current Strata collector with the shape taken from the adapter (one architecture supported, the rest refused) and a merge-check command, with small test records in the repository.
 - **Depends on:** [ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md).
-- **filed:** CC · 2026-12-30
+- **filed:** team · 2026-12-30
 
 ### NO-SECOND-ENGINE-TURNS-ITS-ROUTING-INTO-MAP-RECORDS: the map has records from one engine only, so its format has never been tested anywhere else (MEDIUM, open, 2026-12-24 — team chat 170, 2026-12-24)
 
@@ -25,14 +25,14 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 - **Inferred.** The shortest way to a second engine. Its records can only be the counts-only level. With prefix caching on, check that cached prefix positions are counted exactly once before any record is trusted.
 - **First step:** once the counts-only level exists, write the adapter for one small MoE model that both engines run, and compare its counts with Strata's on the same windows.
 - **Depends on:** `THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE`.
-- **filed:** CC · 2026-12-30
+- **filed:** team · 2026-12-30
 
 ### TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA: Tundra's --lora now takes LoRA on the routed experts, but nobody has measured our trained adapter there against the re-encoded model (MEDIUM, open, 2026-12-31 — team chat 730-743)
 
 - **Observed.** Tundra `bfecf603e` (2026-12-30) adds LoRA on the routed experts' 3D tensors (`blk.L.ffn_{gate,up,down}_exps`) for Qwen4 and Flash-Next on sm_86. The claim this entry replaced, that `--lora` (`2eec4b9`) refuses them, held for about an hour of that day. The adapter of section 5, written as such a file, loads in Tundra's own loader with alpha equal to its rank (scale 1, as in training) and the trained experts as its only non-zero slices (a check of the file on the CPU, 2026-12-31). The file itself is not published, for the reason of ADR-003.
 - **Inferred.** The adapter was trained on the original BF16 experts; Tundra adds it to the 2- to 3-bit experts of the served pack, another base, so the gain of section 5 may hold or shrink. The re-encoding of README section 3 stays the other way in. Tundra applies such a LoRA only to native expert layers without Hadamard folding, asymmetric or nibble formats, so not to the `.strata` Q4S pack of sections 6 and 7 (`engine/src/prefill/prefill.cpp:7960` at Tundra `0922909`); the GSQ-RCO IQ3_XXS pack of sections 1 to 5 qualifies.
 - **First step:** the 509 windows through Tundra with the adapter, against the re-encoded model and the untrained one, on an sm_86 card.
-- **filed:** CC · 2026-12-31 (replaces TUNDRA-CANNOT-LOAD-LORA-ON-THE-ROUTED-EXPERTS, filed 2026-12-30)
+- **filed:** team · 2026-12-31 (replaces TUNDRA-CANNOT-LOAD-LORA-ON-THE-ROUTED-EXPERTS, filed 2026-12-30)
 
 ## BACKLOG
 
@@ -41,21 +41,21 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 - **Observed.** README section 8 and `cache/SPEED-PREREG.md`: RTX 3060 12 GB, a 4-core CPU without AVX2, 32 GB RAM, the Balanced GSQ-RCO IQ3_XXS pack, each run a fresh process; no other card, CPU or pack is claimed. README, "What is next", lists speed on other cards and CPUs, and on decode with a partly filled cache, as open. The sha256 of each run's generated ids and each run's time were not kept ("Changes after the freeze").
 - **Inferred.** Whether a few points of covered lookups give measurable speed depends on the card, the CPU and the link between them (README section 7, "Not claimed"), so the 0.4 to 1.3 % of section 8 cannot be carried to another machine.
 - **First step:** a pre-registration for a second machine, written from `cache/SPEED-PREREG.md` with its three changes after the freeze fixed in advance (keeping the witness and the run times), frozen before any run ([ADR-002](docs/decisions/002-every-claim-under-a-protocol-frozen-before-its-numbers.md)).
-- **filed:** CC · 2026-12-30
+- **filed:** team · 2026-12-30
 
 ### THE-TRAINING-CHAIN-HAS-ONLY-RUN-ON-PRIVATE-TEXTS: sections 1 to 5 cannot be repeated from outside, because their texts are private (RESEARCH, open, 2026-12-21 — README, What is next)
 
 - **Observed.** README, "What is next": the training chain of sections 2 to 5 on the open corpus of section 6 is not done; the list of the 68 experts is held back ([ADR-003](docs/decisions/003-hold-back-the-68-publish-the-open-maps-sets.md)). Also listed there: training with a term that holds the model in place on other text, or fewer steps, with a measure of repetition at every evaluation, and sampled generation.
 - **Inferred.** On the open corpus the expert list can be published and the control-group comparison of section 5 repeated by anyone.
 - **First step:** a pre-registration for training on one domain of the open map, with the control arm of section 5 (equally many busy experts of the same layers) and a repetition measure fixed before the first step.
-- **filed:** CC · 2026-12-30
+- **filed:** team · 2026-12-30
 
 ### SEVERAL-DOMAIN-ADAPTERS-ON-ONE-BASE-ARE-UNTESTED: whether adapters of several domains, trained on the same base experts, can be served together by weighting them per request is untested; for one linear head on a shared representation a theorem says that sum is exactly the ensemble of the outputs, and in the SwiGLU experts it holds only to first order in the adapters (RESEARCH, open, 2026-12-31 — team chat 869-882)
 
 - **Observed.** Tundra `585194c3a` (2026-12-31) takes LoRA scales per HTTP request, with a separate prefix cache per adapter setting; `bfecf603e` loads LoRA on the routed experts. aimbit-ni/math `f869d61`, `entries/platonic-representations` (Lean 4, standard axioms, exact models only): `ThetaWeightSpace.hive_single_backbone_merge` — linear heads on one backbone in one frame merge into exactly the weighted ensemble of their outputs; `relu_neuron_swap_merge_nogo` — averaging the weights of two networks that compute the same function in different neuron orders can give zero.
 - **Inferred.** Adapters trained from the same base experts share that base's frame, so weighting them per request avoids the averaging failure. Our adapters sit on gate, up and down of nonlinear SwiGLU experts in 40 layers, so the sum equals the ensemble only to first order in the adapters, with cross terms between the three matrices and between layers; that is what the scales 0.5 and 1 measure. Adapters on different bases, or experts merged by plain weight averaging, would need an alignment first. Nothing here is measured on our models.
 - **First step:** after TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA, train a second domain's adapter on the same base and score both domains with each adapter alone, both at scale 0.5, and both at scale 1, on the same windows.
-- **filed:** CC · 2026-12-31
+- **filed:** team · 2026-12-31
 
 ## BLOCKED ON DECISION
 
@@ -65,7 +65,7 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 - **Inferred.** Collection outside the engine ([ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md)) does not wait for this; a command in the engine would make adding a domain easy for people who do not run scripts.
 - **First step:** answer in #11197 when the maintainers reply, with a concrete first change (the external collector, an example run, test records); a pull request only after the scope is agreed there.
 - **Depends on:** Strata's maintainers.
-- **filed:** CC · 2026-12-30
+- **filed:** team · 2026-12-30
 
 ### STRATA-ROUTING-HOOKS-STAY-SILENT-ON-A-FILE-THEY-CANNOT-USE: the official Strata's research hooks do not report a dump they could not write, until the fix offered in #10753 is merged (MEDIUM, open, 2026-12-22 — README, Set-up; waits for Strata's maintainers)
 
@@ -73,4 +73,4 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 - **Inferred.** Until it is merged, every collector on the official build must check the dump itself, as `map/run.py` and `map/dump.py` do under the dump contract.
 - **First step:** answer review when it comes; rebase on Strata's current main if asked.
 - **Depends on:** Strata's maintainers.
-- **filed:** CC · 2026-12-30
+- **filed:** team · 2026-12-30
