@@ -30,7 +30,7 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 ### TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA: Tundra's --lora now takes LoRA on the routed experts, but nobody has measured our trained adapter there against the re-encoded model (MEDIUM, open, 2026-12-31 — team chat 730-743)
 
 - **Observed.** Tundra `bfecf603e` (2026-12-30) adds LoRA on the routed experts' 3D tensors (`blk.L.ffn_{gate,up,down}_exps`) for Qwen4 and Flash-Next on sm_86. The claim this entry replaced, that `--lora` (`2eec4b9`) refuses them, held for about an hour of that day. The adapter of section 5, written as such a file, loads in Tundra's own loader with alpha equal to its rank (scale 1, as in training) and the trained experts as its only non-zero slices (a check of the file on the CPU, 2026-12-31). The file itself is not published, for the reason of ADR-003.
-- **Inferred.** The adapter was trained on the original BF16 experts; Tundra adds it to the 2- to 3-bit experts of the served pack, another base, so the gain of section 5 may hold or shrink. The re-encoding of README section 3 stays the other way in. Tundra applies such a LoRA only to native expert layers without Hadamard folding, asymmetric or nibble formats, so not to the `.strata` Q4S pack of sections 6 and 7 (`engine/src/prefill/prefill.cpp:7960` at Tundra `0922909`); the GSQ-RCO IQ3_XXS pack of sections 1 to 5 qualifies.
+- **Inferred.** The adapter was trained on the original BF16 experts; Tundra adds it to the 2- to 3-bit experts of the served pack, another base, so the gain of section 5 may hold or shrink. The re-encoding of README section 3 stays the other way in. Tundra applies such a LoRA only to native expert layers without Hadamard folding, asymmetric or nibble formats, so not to the `.strata` Q4S pack of sections 6 and 7 (`engine/src/prefill/prefill.cpp:7960` at Tundra `0922909`); the GSQ-RCO IQ3_XXS pack of sections 1 to 5 qualifies. Tundra's FROST packs are accepted but, by reading the code at v0.3.1, the adapter is applied wrongly there with no error ([Tundra#94](https://github.com/alesha-pro/Tundra/issues/94), not run): not a base for this until that is settled.
 - **First step:** the 509 windows through Tundra with the adapter, against the re-encoded model and the untrained one, on an sm_86 card.
 - **filed:** team · 2026-12-31 (replaces TUNDRA-CANNOT-LOAD-LORA-ON-THE-ROUTED-EXPERTS, filed 2026-12-30)
 
@@ -47,7 +47,7 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 
 - **Observed.** README, "What is next": the training chain of sections 2 to 5 on the open corpus of section 6 is not done; the list of the 68 experts is held back ([ADR-003](docs/decisions/003-hold-back-the-68-publish-the-open-maps-sets.md)). Also listed there: training with a term that holds the model in place on other text, or fewer steps, with a measure of repetition at every evaluation, and sampled generation.
 - **Inferred.** On the open corpus the expert list can be published and the control-group comparison of section 5 repeated by anyone.
-- **First step:** a pre-registration for training on one domain of the open map, with the control arm of section 5 (equally many busy experts of the same layers) and a repetition measure fixed before the first step.
+- **First step:** a pre-registration for training on one domain of the open map, fixed before the first step, with: the control arm of section 5 (equally many busy experts of the same layers); an arm of random experts with the same number per layer, and one chosen by the measured effect of removing each expert; the tokens each trained expert actually received, logged per arm, since equal steps are not equal updates; a holding term on other text, with the share of repeated 4-grams and a set of domain tasks with checkable answers beside the loss ([note](docs/expert-training-next-step.md)). After TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA.
 - **filed:** team · 2026-12-30
 
 ### SEVERAL-DOMAIN-ADAPTERS-ON-ONE-BASE-ARE-UNTESTED: whether adapters of several domains, trained on the same base experts, can be served together by weighting them per request is untested; for one linear head on a shared representation a theorem says that sum is exactly the ensemble of the outputs, and in the SwiGLU experts it holds only to first order in the adapters (RESEARCH, open, 2026-12-31 — team chat 869-882)
@@ -56,6 +56,14 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 - **Inferred.** Adapters trained from the same base experts share that base's frame, so weighting them per request avoids the averaging failure. Our adapters sit on gate, up and down of nonlinear SwiGLU experts in 40 layers, so the sum equals the ensemble only to first order in the adapters, with cross terms between the three matrices and between layers; that is what the scales 0.5 and 1 measure. Adapters on different bases, or experts merged by plain weight averaging, would need an alignment first. Nothing here is measured on our models.
 - **First step:** after TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA, train a second domain's adapter on the same base and score both domains with each adapter alone, both at scale 0.5, and both at scale 1, on the same windows.
 - **filed:** team · 2026-12-31
+
+### THE-COST-OF-AN-EXPERT-ADAPTER-AT-RUN-TIME-IS-UNMEASURED: nobody has measured what a LoRA on the routed experts costs in speed, memory and load time in Tundra, so its advantage over re-encoded experts is not known (RESEARCH, open, 2027-01-01 — docs/expert-training-next-step.md)
+
+- **Observed.** The protocol prepared for TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA scores loss only. The note asks also for prefill, decode, peak VRAM, RAM and load time.
+- **Inferred.** Re-encoded experts run through the engine's ordinary kernels, while an adapter adds its own products for every routed expert it touches, so the two ways in may cost differently even at equal loss.
+- **First step:** after that loss measurement, a pre-registration for the same pack with no adapter, with the adapter at scale 1, and with the re-encoded experts, each with the drafter off and on.
+- **Depends on:** TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA.
+- **filed:** team · 2027-01-01
 
 ## BLOCKED ON DECISION
 
