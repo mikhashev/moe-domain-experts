@@ -1,6 +1,6 @@
 # Training MoE experts: why, and what to check next
 
-Note from a discussion on 2027-01-01, translated from Russian. Status: a proposed experiment. No new training, GPU run or check of an implementation was made for this note. The open work it touches is tracked in [BACKLOG.md](../BACKLOG.md), mainly `TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA` and `SEVERAL-DOMAIN-ADAPTERS-ON-ONE-BASE-ARE-UNTESTED`.
+Note from a discussion on 2027-01-01, translated from Russian. Status: a proposed experiment. No new training, GPU run or check of an implementation was made for this note. The open work it touches is tracked in [BACKLOG.md](../BACKLOG.md), mainly `TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA`, `THE-TRAINING-CHAIN-HAS-ONLY-RUN-ON-PRIVATE-TEXTS` and `SEVERAL-DOMAIN-ADAPTERS-ON-ONE-BASE-ARE-UNTESTED`.
 
 ## Goal
 
@@ -60,7 +60,7 @@ Start with one fixed profile per request, without a new router, steering or a dr
 - Checkable domain tasks: for code, running tests; for other fields, an answer criterion chosen in advance.
 - Regressions on the neighbouring and general domains.
 - Prefill, decode, peak VRAM, RAM and load time.
-- That outputs change when the adapter is applied, and that no NaN or Inf appears.
+- Changes in the outputs when the adapter is applied, and the absence of NaN and Inf.
 
 If the engine does not output the probabilities needed, set up a reproducible scoring run separately. The exact commands and the availability of a scoring API must be checked at the chosen revision; this note does not assume them.
 

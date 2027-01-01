@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Last updated:** 2026-12-30 · **Current release:** v0.4 ([10.5281/zenodo.25723490](https://doi.org/10.5281/zenodo.25723490)) · Why the project exists: [VISION.md](VISION.md)
+> **Last updated:** 2027-01-01 · **Current release:** v0.4 ([10.5281/zenodo.25723490](https://doi.org/10.5281/zenodo.25723490)) · Why the project exists: [VISION.md](VISION.md)
 
 ## Status
 
@@ -49,4 +49,4 @@ An adapter for an engine that already reports routed expert IDs, for example vLL
 
 ### 8. A shared pool of records (open)
 
-Many people adding their own domains, models and engines, with records joined only where the merge check allows. Needs phase 6 and an easy way to collect inside an engine: proposed to Strata in [Niko1221/Strata#11197](https://github.com/Niko1221/Strata/issues/11197). Records are shared only by their owner's choice.
+Many people adding their own domains, models and engines, with records joined only where the merge check allows. Needs phase 6 and an easy way to collect inside an engine: proposed to Strata in [Niko1221/Strata#11197](https://github.com/Niko1221/Strata/issues/11197), closed 2026-12-31 in a release clean-up without an answer on the proposal. Records are shared only by their owner's choice.

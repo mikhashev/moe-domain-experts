@@ -61,10 +61,10 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 
 ### STRATA-HAS-NO-COMMAND-TO-ADD-DOMAINS-TO-THE-MAP: no command in Strata lets a user map their own domains on open texts and share token-free records, so the shared pool cannot start inside the engine (HIGH, open, 2026-12-23 — README, What is next; waits for Strata's maintainers)
 
-- **Observed.** Proposal issue [Niko1221/Strata#11197](https://github.com/Niko1221/Strata/issues/11197), opened 2026-12-23: open, no comment as of 2026-12-30. A related open thread, Strata#9920 (an opt-in expert tap, `STRATA_EXPERT_TAP`); whether its records can serve the map, which uses prefill routes and weights, is to be agreed with its author.
+- **Observed.** Proposal issue [Niko1221/Strata#11197](https://github.com/Niko1221/Strata/issues/11197), opened 2026-12-23, closed 2026-12-31 in the clean-up after Strata v0.2.48, with a general note to update and no answer on the proposal itself. A related pull request, Strata#9920 (an opt-in expert tap, `STRATA_EXPERT_TAP`), was closed the same day in the same clean-up, with a request to rebase and open a fresh one if it is still needed.
 - **Inferred.** Collection outside the engine ([ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md)) does not wait for this; a command in the engine would make adding a domain easy for people who do not run scripts.
-- **First step:** answer in #11197 when the maintainers reply, with a concrete first change (the external collector, an example run, test records); a pull request only after the scope is agreed there.
-- **Depends on:** Strata's maintainers.
+- **First step:** build the external collector first (ADR-001, entry THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE); then, if a command inside Strata is still wanted, open a fresh issue with the working tool, an example run and test records. A pull request only after the scope is agreed there.
+- **Depends on:** THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE, then Strata's maintainers.
 - **filed:** team · 2026-12-30
 
 ### STRATA-ROUTING-HOOKS-STAY-SILENT-ON-A-FILE-THEY-CANNOT-USE: the official Strata's research hooks do not report a dump they could not write, until the fix offered in #10753 is merged (MEDIUM, open, 2026-12-22 — README, Set-up; waits for Strata's maintainers)
