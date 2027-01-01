@@ -206,7 +206,7 @@ Points of routed lookups; p < 10⁻⁴ for every contrast (the smallest possible
 
 **What this says.** A trained adapter no longer needs its own re-encoded copy of the experts: Tundra adds it to the served pack and gets the same result. What section 5 found still holds: the gain is not specific to the selected experts.
 
-**Not claimed:** speed, memory and load time with the LoRA (not measured, [`THE-COST-OF-AN-EXPERT-ADAPTER-AT-RUN-TIME-IS-UNMEASURED`](BACKLOG.md)); Tundra's FROST packs, where by reading the code the adapter would be applied wrongly ([Tundra#94](https://github.com/alesha-pro/Tundra/issues/94)); any other pack, card or domain. The file as written holds every expert of the 31 trained layers in F32, 1.95 GB against 9.7 GB for the re-encoded layers; the trained slices alone would be about 17 MB, a form not tried.
+**Not claimed:** speed, memory and load time with the LoRA (not measured, [`THE-COST-OF-AN-EXPERT-ADAPTER-AT-RUN-TIME-IS-UNMEASURED`](BACKLOG.md)); Tundra's FROST packs, where by reading the code the adapter would be applied wrongly ([Tundra#94](https://github.com/alesha-pro/Tundra/issues/94)); any other pack, card or domain. The file holds every expert of the 31 trained layers in F32, 1.95 GB against 9.7 GB for the re-encoded layers, because Tundra's loader takes a routed-expert LoRA only as whole tensors over all 256 experts (F16 or BF16 would halve it); the trained slices alone would be about 17 MB, a form Tundra does not read.
 
 **Data.** The adapters and the per-window numbers are held back for the reason of [ADR-003](docs/decisions/003-hold-back-the-68-publish-the-open-maps-sets.md); only the means above are published. They were computed twice, by the run's own script and by a second one written from the protocol alone, and agree to 1e-17.
 
@@ -222,7 +222,7 @@ From the published records, `analysis.py test` repeats section 6 from the select
 - Training only the 31 of the 68 that the same selection also finds on English text, to see whether the domain part comes without the broad change.
 - The training chain of sections 2 to 5 on the open corpus of section 6, so that others can repeat it too. The numbers of sections 1 to 5 cannot be repeated from outside, because the texts are private. **The list of the 68 experts is held back for the same reason:** by running other texts through the model, anyone could work out from it what the private texts are about. The sets of the open map are published.
 - Speed on other cards and CPUs, and on decode with a partly filled cache. One card is in section 8.
-- What a LoRA on the routed experts costs in Tundra in speed, memory and load time (section 9 measured the loss only), and the adapter written with the trained slices only.
+- What a LoRA on the routed experts costs in Tundra in speed, memory and load time (section 9 measured the loss only), and a smaller adapter file: F16 or BF16 today, the trained slices alone only if Tundra learns to read them.
 - A command in Strata itself, so that anyone can add their own domains to the open map and share token-free records.
 
 ## Taking it to another engine
