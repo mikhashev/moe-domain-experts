@@ -12,6 +12,8 @@ Status on 2026-12-28, domain cache profiles from the map (v0.4): **yes, for cove
 
 Status on 2026-12-29, the speed of those profiles on a real 12 GB card: **small, but measured.** On an RTX 3060 under a protocol frozen in advance, 204 runs: a domain profile decodes its own domain's text 3.8 to 7.0 % faster than the profile the engine was given (12 of 12 points), and 0.4 to 1.3 % faster than the general Wikipedia profile (11 of 12). On a mixed prompt it buys nothing. A profile without calibration decodes 2.3 to 2.7 times slower than any calibrated one. Details in [section 8](#8-speed-of-the-cache-profiles-on-a-12-gb-card-2026-12-29).
 
+Status on 2027-01-01, the trained experts in Tundra: **yes.** Added at run time as a LoRA on the served 2- to 3-bit experts, the trained 68 keep their gain (0.135 nats less loss on the domain), as good as their re-encoded copy, with no harm on other text, under a protocol frozen in advance. Speed and memory with the LoRA are not measured. Details in [section 9](#9-the-trained-experts-as-a-lora-in-tundra-2027-01-01).
+
 **Where the project is going** is kept outside this page, in four short files; read them in this order: [VISION.md](VISION.md) (why the project exists and what it will not be), [ROADMAP.md](ROADMAP.md) (what is done and what is next), [docs/decisions/](docs/decisions/) (what was decided and why), [BACKLOG.md](BACKLOG.md) (what is open and its first step). Then this page and the code.
 
 ## What is ours and what is not
@@ -187,6 +189,27 @@ Points of routed lookups; p < 10⁻⁴ for every contrast (the smallest possible
 
 **Data.** [`cache/speed/`](cache/speed/): every run in `runs.json`, the run order, the prompt manifest and the pack check, each by its sha256 in the protocol. Every number above is recomputed from `runs.json` alone.
 
+### 9. The trained experts as a LoRA in Tundra (2027-01-01)
+
+**Do the trained 68 of section 5 keep their gain when Tundra adds them at run time, as a LoRA on the served 2- to 3-bit experts, instead of being re-encoded? Yes: the same gain, as good as the re-encoded model, no harm on other text.** Under a protocol frozen before any run of a LoRA in Tundra, reviewed by two agents of the team.
+
+- **Set-up.** Tundra `f0bd1e7f3`, built for the RTX PRO 4500 (sm_120; Tundra names sm_86 for these kernels, so they were checked first, see below). The served GSQ-RCO IQ3_XXS pack of section 5, no control vector. The adapters of section 5 (three seeds per arm), written as a GGUF LoRA at scale 1, as in training. The 509 windows of section 5 plus 190 English windows beside them; families as units, exact one-sided sign flip, a one-sided 95 % interval, each model at its own best temperature, raw beside.
+- **Checks before the numbers.** The LoRA at scale 0 gives the served model's output bit for bit on all 699 windows. On 8 domain windows Tundra with the LoRA is within 0.006 nats (mean) of a PyTorch pass of the same weights. Tundra's own LoRA test passes on this card.
+
+| Three seeds, best temperature (raw) | | Rule | |
+|---|---|---|---|
+| trained 68 as a LoRA minus the served model, domain | **−0.135** (−0.151), 8 of 8 groups, p = 0.0039 | at least 0.02 less | passed |
+| LoRA minus the re-encoded model of the same seed, domain | **−0.001** (−0.001), upper end +0.0005 | upper end below +0.015 | as good |
+| LoRA minus served, contrast / adjacent | −0.084 / −0.081, upper ends −0.069 / −0.069 | upper end at most +0.01 | passed |
+
+(Negative is better, as in section 5.) Beside the rule: in Tundra the re-encoded 68 gain 0.142 over their untrained encoding, against 0.143 in Strata in section 5, so the two engines agree. The control group's LoRA gains 0.142 on the domain, 0.008 more than the 68's, as in section 5, and it again moves the model further on other text (KL per token on contrast texts, seed 0: 0.156 against 0.068 for the 68).
+
+**What this says.** A trained adapter no longer needs its own re-encoded copy of the experts: Tundra adds it to the served pack and gets the same result. What section 5 found still holds: the gain is not specific to the selected experts.
+
+**Not claimed:** speed, memory and load time with the LoRA (not measured, [`THE-COST-OF-AN-EXPERT-ADAPTER-AT-RUN-TIME-IS-UNMEASURED`](BACKLOG.md)); Tundra's FROST packs, where by reading the code the adapter would be applied wrongly ([Tundra#94](https://github.com/alesha-pro/Tundra/issues/94)); any other pack, card or domain. The file as written holds every expert of the 31 trained layers in F32, 1.95 GB against 9.7 GB for the re-encoded layers; the trained slices alone would be about 17 MB, a form not tried.
+
+**Data.** The adapters and the per-window numbers are held back for the reason of [ADR-003](docs/decisions/003-hold-back-the-68-publish-the-open-maps-sets.md); only the means above are published. They were computed twice, by the run's own script and by a second one written from the protocol alone, and agree to 1e-17.
+
 ## Running the code
 
 `pip install -r requirements.txt`. The scripts use the 0.x API of `tokenizers`; its 1.x line moved the encoding calls off `Tokenizer`. Tests: `python -m unittest discover map/tests` and `python -m unittest discover cache/tests`. With `MAP_TOKENIZER` set to the Hugging Face-format `tokenizer.json` of the prepared pack (`hf/tokenizer-compat/tokenizer.json`, sha256 `acfb8b5f…`, the file the runs recorded; the pack's own `pack/tokenizer/tokenizer.json` is not a `tokenizers` file) all 91 map tests run; with `CACHE_NATIVE_EXPERTS` and `CACHE_HF_UNIFORM` two cache tests read the real pack files. The committed results are reproduced bit for bit with NumPy 2.2.6; other NumPy versions differ in the last bits (about 1e-16), not in any verdict.
@@ -199,7 +222,7 @@ From the published records, `analysis.py test` repeats section 6 from the select
 - Training only the 31 of the 68 that the same selection also finds on English text, to see whether the domain part comes without the broad change.
 - The training chain of sections 2 to 5 on the open corpus of section 6, so that others can repeat it too. The numbers of sections 1 to 5 cannot be repeated from outside, because the texts are private. **The list of the 68 experts is held back for the same reason:** by running other texts through the model, anyone could work out from it what the private texts are about. The sets of the open map are published.
 - Speed on other cards and CPUs, and on decode with a partly filled cache. One card is in section 8.
-- Loading trained experts in Tundra: since Tundra `bfecf603e` (2026-12-30) its `--lora` also takes LoRA on the routed experts' 3D tensors of Qwen4 on sm_86, which is where our trained experts live. Tundra's own loader accepts our adapter written in that form (a check of the file on the CPU, 2026-12-31). Whether the experts keep their gain there is not measured: they were trained on the original BF16 experts, and Tundra adds the LoRA to the 2- to 3-bit ones.
+- What a LoRA on the routed experts costs in Tundra in speed, memory and load time (section 9 measured the loss only), and the adapter written with the trained slices only.
 - A command in Strata itself, so that anyone can add their own domains to the open map and share token-free records.
 
 ## Taking it to another engine
@@ -210,7 +233,7 @@ Only the measurements are tied to Strata. An engine needs three things:
 2. **A mask** that removes given experts from the choice before the top 8 are taken. Only needed to test that the model needs them.
 3. **A way to load changed experts**, from a second file or a new model file.
 
-Selection is arithmetic on those records, the trainer is PyTorch, the encoding is llama.cpp's and gives standard GGUF tensors. So the method should carry over, **but we have only tested it inside Strata**. The scripts will come here once they are cleaned of private data.
+Selection is arithmetic on those records, the trainer is PyTorch, the encoding is llama.cpp's and gives standard GGUF tensors. So the method should carry over, **but we have only tested it inside Strata**, and the loading of trained experts (point 3) also in Tundra (section 9). The scripts will come here once they are cleaned of private data.
 
 ## What this does not show
 

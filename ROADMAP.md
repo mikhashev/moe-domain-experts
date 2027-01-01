@@ -10,7 +10,7 @@
 | 2. The open expert map | done, v0.3 | [README §6](README.md#6-the-open-expert-map-on-wikipedia-2026-12-23), [`map/PREREG.md`](map/PREREG.md) | [ADR-002](docs/decisions/002-every-claim-under-a-protocol-frozen-before-its-numbers.md) |
 | 3. Cache profiles: coverage | done, v0.4 | [README §7](README.md#7-domain-cache-profiles-from-the-open-map-2026-12-28), [`cache/PREREG.md`](cache/PREREG.md) | [ADR-004](docs/decisions/004-cache-profiles-as-strp-v1-under-cc0-code-under-mit.md) |
 | 4. Cache profiles: speed on a 12 GB card | done, not yet in a release | [README §8](README.md#8-speed-of-the-cache-profiles-on-a-12-gb-card-2026-12-29), [`cache/SPEED-PREREG.md`](cache/SPEED-PREREG.md) | [`SPEED-IS-MEASURED-ON-ONE-CARD-ONLY`](BACKLOG.md) |
-| 5. Loading trained experts into an engine | open | [README, What is next](README.md#what-is-next) | [`TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA`](BACKLOG.md) |
+| 5. Loading trained experts into an engine | done for Tundra's LoRA, loss only; cost open | [README §9](README.md#9-the-trained-experts-as-a-lora-in-tundra-2027-01-01) | [`THE-COST-OF-AN-EXPERT-ADAPTER-AT-RUN-TIME-IS-UNMEASURED`](BACKLOG.md) |
 | 6. Portable collector, record format, merge check | open | [README, Taking it to another engine](README.md#taking-it-to-another-engine) | [ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md), [`THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE`](BACKLOG.md) |
 | 7. A second engine | open | — | [`NO-SECOND-ENGINE-TURNS-ITS-ROUTING-INTO-MAP-RECORDS`](BACKLOG.md) |
 | 8. A shared pool of records from many people and models | open | [README, What is next](README.md#what-is-next) | [ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md), [`STRATA-HAS-NO-COMMAND-TO-ADD-DOMAINS-TO-THE-MAP`](BACKLOG.md) |
@@ -35,9 +35,9 @@ A secondary analysis of the map's frozen data: a domain profile covers 2.2 to 5.
 
 One RTX 3060, one pack, 204 runs: a domain profile decodes its own text 0.4 to 1.3 % faster than the general one and 3.8 to 7.0 % faster than the engine's own. Other cards and CPUs are open.
 
-### 5. Loading trained experts into an engine (open)
+### 5. Loading trained experts into an engine (done for Tundra's LoRA, loss only)
 
-Strata reads changed experts from a second file (README section 3). Since `bfecf603e` (2026-12-30) Tundra's `--lora` also takes LoRA on the routed experts' 3D tensors, and its loader accepts our adapter in that form; what the adapter does there on the 509 windows is not measured. Why this comes first and what follows it: [docs/expert-training-next-step.md](docs/expert-training-next-step.md).
+Strata reads changed experts from a second file (README section 3). Tundra (`f0bd1e7f3`) adds our adapter at run time as a LoRA on the served 2- to 3-bit experts: on 2027-01-01, under a protocol frozen in advance, the trained 68 kept their gain there (0.135 nats on the domain), as good as the re-encoded model, with no harm elsewhere (README section 9). Open: speed, memory and load time with the LoRA ([`THE-COST-OF-AN-EXPERT-ADAPTER-AT-RUN-TIME-IS-UNMEASURED`](BACKLOG.md)), and FROST packs ([Tundra#94](https://github.com/alesha-pro/Tundra/issues/94)). Why this came first and what follows it: [docs/expert-training-next-step.md](docs/expert-training-next-step.md).
 
 ### 6. Portable collector, record format, merge check (open)
 

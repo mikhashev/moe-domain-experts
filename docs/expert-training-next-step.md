@@ -25,6 +25,8 @@ Source: this repository's [README](../README.md), as read during the discussion.
 - Tundra supports LoRA on the 3D tensors of Qwen4's routed experts on sm_86, and its loader accepted the adapter file in a check on the CPU.
 - Whether this adapter keeps its gain when run in Tundra is marked in the README as not measured yet. Training used the original BF16 experts, while in Tundra the adapter is added to a low-bit base.
 
+*Added 2027-01-01:* measured since. The adapter keeps its gain in Tundra, as good as the re-encoded model, with no harm elsewhere; speed and memory are not measured yet ([README section 9](../README.md#9-the-trained-experts-as-a-lora-in-tundra-2027-01-01)). Step 1 of the plan below is done for the loss.
+
 The next priority follows: reproduce the value of the adaptation in the target inference, and find out separately whether the way experts are selected gives an advantage at an equal budget.
 
 ## The smallest next experiment

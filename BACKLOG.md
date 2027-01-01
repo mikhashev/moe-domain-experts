@@ -27,13 +27,6 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 - **Depends on:** `THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE`.
 - **filed:** team · 2026-12-30
 
-### TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA: Tundra's --lora now takes LoRA on the routed experts, but nobody has measured our trained adapter there against the re-encoded model (MEDIUM, open, 2026-12-31 — team chat 730-743)
-
-- **Observed.** Tundra `bfecf603e` (2026-12-30) adds LoRA on the routed experts' 3D tensors (`blk.L.ffn_{gate,up,down}_exps`) for Qwen4 and Flash-Next on sm_86. The claim this entry replaced, that `--lora` (`2eec4b9`) refuses them, held for about an hour of that day. The adapter of section 5, written as such a file, loads in Tundra's own loader with alpha equal to its rank (scale 1, as in training) and the trained experts as its only non-zero slices (a check of the file on the CPU, 2026-12-31). The file itself is not published, for the reason of ADR-003.
-- **Inferred.** The adapter was trained on the original BF16 experts; Tundra adds it to the 2- to 3-bit experts of the served pack, another base, so the gain of section 5 may hold or shrink. The re-encoding of README section 3 stays the other way in. Tundra applies such a LoRA only to native expert layers without Hadamard folding, asymmetric or nibble formats, so not to the `.strata` Q4S pack of sections 6 and 7 (`engine/src/prefill/prefill.cpp:7960` at Tundra `0922909`); the GSQ-RCO IQ3_XXS pack of sections 1 to 5 qualifies. Tundra's FROST packs are accepted but, by reading the code at v0.3.1, the adapter is applied wrongly there with no error ([Tundra#94](https://github.com/alesha-pro/Tundra/issues/94), not run): not a base for this until that is settled.
-- **First step:** the 509 windows through Tundra with the adapter, against the re-encoded model and the untrained one, on one card, with the adapter's kernels checked against a reference pass first.
-- **filed:** team · 2026-12-31 (replaces TUNDRA-CANNOT-LOAD-LORA-ON-THE-ROUTED-EXPERTS, filed 2026-12-30)
-
 ## BACKLOG
 
 ### SPEED-IS-MEASURED-ON-ONE-CARD-ONLY: the speed of the cache profiles is known for one RTX 3060 with one old CPU and one pack, and for nothing else (RESEARCH, open, 2026-12-29 — README section 8)
