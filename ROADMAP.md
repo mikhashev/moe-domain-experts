@@ -37,7 +37,7 @@ One RTX 3060, one pack, 204 runs: a domain profile decodes its own text 0.4 to 1
 
 ### 5. Loading trained experts into an engine (open)
 
-Strata reads changed experts from a second file (README section 3). Since `bfecf603e` (2026-12-30) Tundra's `--lora` also takes LoRA on the routed experts' 3D tensors, and its loader accepts our adapter in that form; what the adapter does there on the 509 windows is not measured.
+Strata reads changed experts from a second file (README section 3). Since `bfecf603e` (2026-12-30) Tundra's `--lora` also takes LoRA on the routed experts' 3D tensors, and its loader accepts our adapter in that form; what the adapter does there on the 509 windows is not measured. Why this comes first and what follows it: [docs/expert-training-next-step.md](docs/expert-training-next-step.md).
 
 ### 6. Portable collector, record format, merge check (open)
 
