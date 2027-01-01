@@ -1,0 +1,7 @@
+{
+ "_comment": "Copy to local.json (not committed) and fill in this machine's places.",
+ "dataset_dir": "PATH/TO/a snapshot of the dataset named in settings.json",
+ "parses_dir": "PATH/TO/the saved API parses, <revision_id>.json.gz; missing ones are fetched",
+ "tokenizer": "PATH/TO/tokenizer.json, the one the dataset's manifest names",
+ "out_dir": "PATH/TO/where the texts and windows go"
+}

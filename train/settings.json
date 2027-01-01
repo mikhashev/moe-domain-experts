@@ -1,0 +1,20 @@
+{
+ "_comment": "Protocol B (train/PREREG.md): every parameter of the texts and their roles. Machine places are in local.json (not committed), keys in local.example.json.",
+ "dataset": {
+  "repo": "mikhashev/moe-expert-map-en-core-v1",
+  "revision": "8dd3ebbd"
+ },
+ "domain": "clinical_medicine",
+ "domains": ["physics", "astronomy", "molecular_biology", "clinical_medicine"],
+ "held_out": {
+  "domain_unused": 5,
+  "other_discovery": 3
+ },
+ "window": 1024,
+ "cleaner": {
+  "published_sha256_of": "extract-3",
+  "extract3_commit": "7bbea6eb474bed2bc29526b4cf7baec1716b346b",
+  "extract3_file_sha256": "cc96f8792a621ce8884cdec3fd7b7697a631e195811cae76db22c397d9abeb09",
+  "trained_on": "extract-4"
+ }
+}
