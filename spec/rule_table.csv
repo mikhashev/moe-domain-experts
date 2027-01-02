@@ -1,0 +1,251 @@
+kind,mean_bp,param,p_num_65536,verdict,training_works_on_neg_d,no_harm
+sym8x8,-300,0,65536,undecided,0,1
+sym8x8,-300,15,65536,undecided,0,1
+sym8x8,-300,40,65536,undecided,0,1
+sym8x8,-300,50,65536,undecided,0,1
+sym8x8,-300,60,65536,undecided,0,1
+sym8x8,-300,99,65536,undecided,0,1
+sym8x8,-300,100,65536,undecided,0,1
+sym8x8,-300,101,65536,undecided,0,1
+sym8x8,-300,150,65281,undecided,0,1
+sym8x8,-300,250,63725,undecided,0,1
+sym8x8,-300,400,60421,undecided,0,1
+sym8x8,-200,0,65536,undecided,0,1
+sym8x8,-199,0,65536,undecided,0,1
+sym8x8,-199,15,65536,undecided,0,1
+sym8x8,-199,40,65536,undecided,0,1
+sym8x8,-199,50,65536,undecided,0,1
+sym8x8,-199,60,65536,undecided,0,1
+sym8x8,-199,99,65281,undecided,0,1
+sym8x8,-199,100,65281,undecided,0,1
+sym8x8,-199,101,65281,undecided,0,1
+sym8x8,-199,150,64537,undecided,0,1
+sym8x8,-199,250,60421,undecided,0,1
+sym8x8,-199,400,52847,undecided,0,0
+sym8x8,-100,0,65536,as good,0,1
+sym8x8,-100,15,65536,undecided,0,1
+sym8x8,-100,40,65536,undecided,0,1
+sym8x8,-100,50,65281,undecided,0,1
+sym8x8,-100,60,65273,undecided,0,1
+sym8x8,-100,99,62493,undecided,0,1
+sym8x8,-100,100,62437,undecided,0,1
+sym8x8,-100,101,62437,undecided,0,1
+sym8x8,-100,150,56599,undecided,0,1
+sym8x8,-100,250,49319,undecided,0,0
+sym8x8,-100,400,44923,undecided,0,0
+sym8x8,-85,0,65536,as good,0,1
+sym8x8,-85,15,65536,as good,0,1
+sym8x8,-85,40,65281,undecided,0,1
+sym8x8,-85,50,65273,undecided,0,1
+sym8x8,-85,60,64537,undecided,0,1
+sym8x8,-85,99,60421,undecided,0,1
+sym8x8,-85,100,60421,undecided,0,1
+sym8x8,-85,101,60421,undecided,0,1
+sym8x8,-85,150,56039,undecided,0,1
+sym8x8,-85,250,48871,undecided,0,0
+sym8x8,-85,400,41003,undecided,0,0
+sym8x8,-60,0,65536,as good,0,1
+sym8x8,-60,15,65536,as good,0,1
+sym8x8,-60,40,64985,as good,0,1
+sym8x8,-60,50,63725,undecided,0,1
+sym8x8,-60,60,62437,undecided,0,1
+sym8x8,-60,99,56599,undecided,0,1
+sym8x8,-60,100,56039,undecided,0,1
+sym8x8,-60,101,56039,undecided,0,1
+sym8x8,-60,150,49319,undecided,0,1
+sym8x8,-60,250,41003,undecided,0,0
+sym8x8,-60,400,39211,undecided,0,0
+sym8x8,-50,0,65536,as good,0,1
+sym8x8,-50,15,65536,as good,0,1
+sym8x8,-50,40,63949,as good,0,1
+sym8x8,-50,50,62437,as good,0,1
+sym8x8,-50,60,60421,undecided,0,1
+sym8x8,-50,99,52847,undecided,0,1
+sym8x8,-50,100,52847,undecided,0,1
+sym8x8,-50,101,52847,undecided,0,1
+sym8x8,-50,150,48871,undecided,0,1
+sym8x8,-50,250,39435,undecided,0,0
+sym8x8,-50,400,39203,undecided,0,0
+sym8x8,0,0,65536,as good,0,1
+sym8x8,0,15,39203,as good,0,1
+sym8x8,0,40,39203,as good,0,1
+sym8x8,0,50,39203,as good,0,1
+sym8x8,0,60,39203,as good,0,1
+sym8x8,0,99,39203,as good,0,1
+sym8x8,0,100,39203,as good,0,1
+sym8x8,0,101,39203,undecided,0,0
+sym8x8,0,150,39203,undecided,0,0
+sym8x8,0,250,39203,undecided,0,0
+sym8x8,0,400,39203,undecided,0,0
+sym8x8,40,0,1,as good,0,1
+sym8x8,40,15,1,as good,0,1
+sym8x8,40,40,3100,as good,0,1
+sym8x8,40,50,5116,as good,0,1
+sym8x8,40,60,8938,as good,0,1
+sym8x8,40,99,16218,undecided,0,0
+sym8x8,40,100,16218,undecided,0,0
+sym8x8,40,101,16218,undecided,0,0
+sym8x8,40,150,20614,undecided,0,0
+sym8x8,40,250,26326,undecided,0,0
+sym8x8,40,400,26334,undecided,0,0
+sym8x8,60,0,1,as good,0,1
+sym8x8,60,15,1,as good,0,1
+sym8x8,60,40,552,as good,0,1
+sym8x8,60,50,1812,undecided,0,0
+sym8x8,60,60,3100,undecided,0,0
+sym8x8,60,99,8938,undecided,0,0
+sym8x8,60,100,9498,undecided,0,0
+sym8x8,60,101,9498,undecided,0,0
+sym8x8,60,150,16218,undecided,0,0
+sym8x8,60,250,24534,undecided,0,0
+sym8x8,60,400,26326,undecided,0,0
+sym8x8,80,0,1,as good,0,1
+sym8x8,80,15,1,as good,0,1
+sym8x8,80,40,256,undecided,0,0
+sym8x8,80,50,328,undecided,0,0
+sym8x8,80,60,1000,undecided,0,0
+sym8x8,80,99,5116,undecided,0,0
+sym8x8,80,100,5116,undecided,0,0
+sym8x8,80,101,5116,undecided,0,0
+sym8x8,80,150,12634,undecided,0,0
+sym8x8,80,250,16666,undecided,0,0
+sym8x8,80,400,26102,undecided,0,0
+sym8x8,85,0,1,as good,0,1
+sym8x8,85,15,1,as good,0,1
+sym8x8,85,40,256,undecided,0,0
+sym8x8,85,50,264,undecided,0,0
+sym8x8,85,60,1000,undecided,0,0
+sym8x8,85,99,5116,undecided,0,0
+sym8x8,85,100,5116,undecided,0,0
+sym8x8,85,101,5116,undecided,0,0
+sym8x8,85,150,9498,undecided,0,0
+sym8x8,85,250,16666,undecided,0,0
+sym8x8,85,400,24534,undecided,0,0
+sym8x8,99,0,1,as good,0,1
+sym8x8,99,15,1,undecided,0,0
+sym8x8,99,40,1,undecided,0,0
+sym8x8,99,50,256,undecided,0,0
+sym8x8,99,60,328,undecided,0,0
+sym8x8,99,99,3100,undecided,0,0
+sym8x8,99,100,3100,undecided,0,0
+sym8x8,99,101,3100,undecided,0,0
+sym8x8,99,150,8938,undecided,0,0
+sym8x8,99,250,16218,undecided,0,0
+sym8x8,99,400,20614,undecided,0,0
+sym8x8,100,0,1,better,0,1
+sym8x8,101,0,1,better,0,0
+sym8x8,101,15,1,better,0,0
+sym8x8,101,40,1,better,0,0
+sym8x8,101,50,256,better,0,0
+sym8x8,101,60,264,better,0,0
+sym8x8,101,99,3044,undecided,0,0
+sym8x8,101,100,3044,undecided,0,0
+sym8x8,101,101,3100,undecided,0,0
+sym8x8,101,150,8938,undecided,0,0
+sym8x8,101,250,16218,undecided,0,0
+sym8x8,101,400,20614,undecided,0,0
+sym8x8,150,0,1,better,0,0
+sym8x8,150,15,1,better,0,0
+sym8x8,150,40,1,better,0,0
+sym8x8,150,50,1,better,0,0
+sym8x8,150,60,1,better,0,0
+sym8x8,150,99,552,better,0,0
+sym8x8,150,100,552,better,0,0
+sym8x8,150,101,552,better,0,0
+sym8x8,150,150,3100,undecided,0,0
+sym8x8,150,250,9498,undecided,0,0
+sym8x8,150,400,16218,undecided,0,0
+sym8x8,199,0,1,better,0,0
+sym8x8,199,15,1,better,0,0
+sym8x8,199,40,1,better,0,0
+sym8x8,199,50,1,better,0,0
+sym8x8,199,60,1,better,0,0
+sym8x8,199,99,256,better,0,0
+sym8x8,199,100,256,better,0,0
+sym8x8,199,101,256,better,0,0
+sym8x8,199,150,1000,better,0,0
+sym8x8,199,250,5116,undecided,0,0
+sym8x8,199,400,12690,undecided,0,0
+sym8x8,200,0,1,better,1,0
+sym8x8,201,0,1,better,1,0
+sym8x8,201,15,1,better,1,0
+sym8x8,201,40,1,better,1,0
+sym8x8,201,50,1,better,1,0
+sym8x8,201,60,1,better,1,0
+sym8x8,201,99,256,better,1,0
+sym8x8,201,100,256,better,1,0
+sym8x8,201,101,256,better,1,0
+sym8x8,201,150,1000,better,1,0
+sym8x8,201,250,5116,undecided,0,0
+sym8x8,201,400,12690,undecided,0,0
+sym8x8,300,0,1,better,1,0
+sym8x8,300,15,1,better,1,0
+sym8x8,300,40,1,better,1,0
+sym8x8,300,50,1,better,1,0
+sym8x8,300,60,1,better,1,0
+sym8x8,300,99,1,better,1,0
+sym8x8,300,100,1,better,1,0
+sym8x8,300,101,1,better,1,0
+sym8x8,300,150,256,better,1,0
+sym8x8,300,250,1812,undecided,1,0
+sym8x8,300,400,5116,undecided,0,0
+radix16,99,1,1,undecided,0,0
+radix16,99,1091,1091,undecided,0,0
+radix16,99,1092,1092,undecided,0,0
+radix16,99,1093,1093,undecided,0,0
+radix16,99,1094,1094,undecided,0,0
+radix16,99,3275,3275,undecided,0,0
+radix16,99,3276,3276,undecided,0,0
+radix16,99,3277,3277,undecided,0,0
+radix16,99,3278,3278,undecided,0,0
+radix16,99,16384,16384,undecided,0,0
+radix16,101,1,1,better,0,0
+radix16,101,1091,1091,better,0,0
+radix16,101,1092,1092,better,0,0
+radix16,101,1093,1093,undecided,0,0
+radix16,101,1094,1094,undecided,0,0
+radix16,101,3275,3275,undecided,0,0
+radix16,101,3276,3276,undecided,0,0
+radix16,101,3277,3277,undecided,0,0
+radix16,101,3278,3278,undecided,0,0
+radix16,101,16384,16384,undecided,0,0
+radix16,150,1,1,better,0,0
+radix16,150,1091,1091,better,0,0
+radix16,150,1092,1092,better,0,0
+radix16,150,1093,1093,undecided,0,0
+radix16,150,1094,1094,undecided,0,0
+radix16,150,3275,3275,undecided,0,0
+radix16,150,3276,3276,undecided,0,0
+radix16,150,3277,3277,undecided,0,0
+radix16,150,3278,3278,undecided,0,0
+radix16,150,16384,16384,undecided,0,0
+radix16,199,1,1,better,0,0
+radix16,199,1091,1091,better,0,0
+radix16,199,1092,1092,better,0,0
+radix16,199,1093,1093,undecided,0,0
+radix16,199,1094,1094,undecided,0,0
+radix16,199,3275,3275,undecided,0,0
+radix16,199,3276,3276,undecided,0,0
+radix16,199,3277,3277,undecided,0,0
+radix16,199,3278,3278,undecided,0,0
+radix16,199,16384,16384,undecided,0,0
+radix16,201,1,1,better,1,0
+radix16,201,1091,1091,better,1,0
+radix16,201,1092,1092,better,1,0
+radix16,201,1093,1093,undecided,1,0
+radix16,201,1094,1094,undecided,1,0
+radix16,201,3275,3275,undecided,1,0
+radix16,201,3276,3276,undecided,1,0
+radix16,201,3277,3277,undecided,0,0
+radix16,201,3278,3278,undecided,0,0
+radix16,201,16384,16384,undecided,0,0
+radix16,250,1,1,better,1,0
+radix16,250,1091,1091,better,1,0
+radix16,250,1092,1092,better,1,0
+radix16,250,1093,1093,undecided,1,0
+radix16,250,1094,1094,undecided,1,0
+radix16,250,3275,3275,undecided,1,0
+radix16,250,3276,3276,undecided,1,0
+radix16,250,3277,3277,undecided,0,0
+radix16,250,3278,3278,undecided,0,0
+radix16,250,16384,16384,undecided,0,0

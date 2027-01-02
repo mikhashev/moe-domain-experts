@@ -1,20 +1,118 @@
 {
- "_comment": "Protocol B (train/PREREG.md): every parameter of the texts and their roles. Machine places are in local.json (not committed), keys in local.example.json.",
+ "_comment": "Protocol B (train/PREREG.md): every fixed parameter of the protocol. Machine paths live in local.json (not committed), keys in local.example.json.",
  "dataset": {
   "repo": "mikhashev/moe-expert-map-en-core-v1",
   "revision": "8dd3ebbd"
  },
  "domain": "clinical_medicine",
  "domains": ["physics", "astronomy", "molecular_biology", "clinical_medicine"],
+ "contrast_domains": ["physics", "astronomy"],
+ "adjacent_domain": "molecular_biology",
  "held_out": {
   "domain_unused": 5,
   "other_discovery": 3
  },
  "window": 1024,
+ "counted_from": 256,
  "cleaner": {
   "published_sha256_of": "extract-3",
   "extract3_commit": "7bbea6eb474bed2bc29526b4cf7baec1716b346b",
   "extract3_file_sha256": "cc96f8792a621ce8884cdec3fd7b7697a631e195811cae76db22c397d9abeb09",
   "trained_on": "extract-4"
+ },
+ "model": {
+  "architecture": "qwen4moe",
+  "layers": 40,
+  "experts": 256,
+  "experts_per_token": 8,
+  "hidden": 2048,
+  "expert_hidden": 512,
+  "streams": 4
+ },
+ "original": {
+  "repository": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "max_gap": 0.6
+ },
+ "rank": 8,
+ "seeds": [0, 1, 2],
+ "c0": {
+  "max_memory_gb": 30.0,
+  "shares": [1.0, 0.75, 0.5],
+  "parity_windows": 3,
+  "parity_mean_limit": 0.01,
+  "parity_window_limit": 0.033
+ },
+ "c1": {
+  "permutations": 10000,
+  "alpha": 0.0125
+ },
+ "arms": {
+  "busy_max_ratio": 2.0,
+  "busy_distance": "log",
+  "busy_weight_floor": 1e-12,
+  "random_seed_base": 20270102
+ },
+ "ablation": {
+  "candidates_per_layer": 24,
+  "stage1_domain_groups": 8,
+  "stage1_contrast_groups_each": 4,
+  "stage2_keep_per_layer": 12,
+  "stage2_domain_groups": 12,
+  "stage2_contrast_groups_each": 6
+ },
+ "train": {
+  "windows_domain": 1,
+  "windows_kl": 1,
+  "warmup": 20,
+  "clip": 1.0,
+  "weight_decay": 0.0,
+  "log_every": 10,
+  "eval_every": 50,
+  "eval_batch": 4,
+  "save_every": 50
+ },
+ "search": {
+  "rates": [0.001, 0.0003, 0.0001],
+  "steps": 300,
+  "kl_weights": [0.0, 0.1, 0.3, 1.0, 3.0],
+  "harm_limit": 0.01
+ },
+ "temperatures": [1.0, 1.02, 1.04, 1.06, 1.08, 1.1, 1.12, 1.16, 1.2],
+ "repetition": {
+  "ngram": 4,
+  "prompt_tokens": 256,
+  "new_tokens": 128,
+  "sample_temperature": 0.7,
+  "sample_top_k": 20,
+  "sample_seed": 0,
+  "domain_test_groups": 16,
+  "other_test_groups_each": 4,
+  "eval_prompts": 4,
+  "excess_limit": 0.05
+ },
+ "mmlu": {
+  "repository": "cais/mmlu",
+  "revision": "c30699e8",
+  "primary_test": "majority_vote",
+  "subsets": {
+   "clinical_knowledge": 265,
+   "college_medicine": 173
+  },
+  "letters": {
+   "A": 357,
+   "B": 417,
+   "C": 351,
+   "D": 414
+  }
+ },
+ "rule": {
+  "work_gain": 0.02,
+  "work_p": 0.05,
+  "margin": 0.01,
+  "better_p": 0.016666666666666666,
+  "ci_two_sided": 0.9,
+  "harm_limit": 0.01,
+  "harm_one_sided": 0.95
  }
 }

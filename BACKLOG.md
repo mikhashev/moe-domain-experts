@@ -58,6 +58,13 @@ What is broken or wanted, and the first step. The format is DPC Messenger's [bac
 - **Depends on:** TRAINED-EXPERTS-ARE-NOT-MEASURED-THROUGH-TUNDRA-LORA.
 - **filed:** team · 2027-01-01
 
+### FORMAL-SPECS-COVER-ONLY-PROTOCOL-B-DECISION-RULE: Lean 4 specifications, answer tables, CI checks and Orbit call-graph links cover Protocol B's reading rule in spec/, but not yet map/, cache/ or a GitHub Actions workflow (MEDIUM, open, 2027-01-02 — research group chat 121, 126, 133-134)
+
+- **Observed.** `spec/RuleSpec.lean`, `spec/Graph.lean`, `spec/rules.json` and `train/tests/test_rule_spec.py` check Protocol B's decision logic, Lean kernel dependency graph (`spec/lean_graph.jsonl`) and Orbit Python definitions locally before freezing `train/PREREG.md` (Mike, research group chat 126 and 134). `map/` (quota, screening and record schema 4), `cache/` (STRP v1 header/budget arithmetic) and `.github/workflows/` have no Lean specification or automated CI gate yet.
+- **Inferred.** Extending the same no-Mathlib `lean --run` table + `Graph.lean` + `rules.json` + Orbit DuckDB check across `map/` and `cache/` and running `lean` + `unittest` in GitHub Actions will keep every protocol's discrete invariants machine-checked on push without slowing down Protocol B's freeze.
+- **First step:** after `train/PREREG.md` is frozen, add `.github/workflows/ci.yml` running `lean --run spec/RuleSpec.lean`, `lean spec/Graph.lean` and `python -m unittest`, then add `spec/MapSpec.lean` and `spec/CacheSpec.lean` linked through `spec/rules.json`.
+- **filed:** team · 2027-01-02
+
 ## BLOCKED ON DECISION
 
 ### STRATA-HAS-NO-COMMAND-TO-ADD-DOMAINS-TO-THE-MAP: no command in Strata lets a user map their own domains on open texts and share token-free records, so the shared pool cannot start inside the engine (HIGH, open, 2026-12-23 — README, What is next; waits for Strata's maintainers)

@@ -3,5 +3,16 @@
  "dataset_dir": "PATH/TO/a snapshot of the dataset named in settings.json",
  "parses_dir": "PATH/TO/the saved API parses, <revision_id>.json.gz; missing ones are fetched",
  "tokenizer": "PATH/TO/tokenizer.json, the one the dataset's manifest names",
- "out_dir": "PATH/TO/where the texts and windows go"
+ "out_dir": "PATH/TO/where texts.py writes roles.json, windows_<role>.jsonl and unused_texts/",
+ "runs_dir": "PATH/TO/where c0, c1, ablation, training runs, LoRA GGUFs and scores are written",
+ "tundra_exe": "PATH/TO/the Tundra engine binary (f0bd1e7f3)",
+ "tundra_cwd": "PATH/TO/the working folder for the engine binary",
+ "pack_dir": "PATH/TO/the served GSQ-RCO IQ3_XXS pack folder",
+ "trunk_gguf": "PATH/TO/the served 40-layer trunk GGUF",
+ "ple_gguf": "PATH/TO/the served n-gram table GGUF",
+ "expert_profile": "PATH/TO/expert-profile-40x256.bin",
+ "original_experts_dir": "PATH/TO/cache folder for single BF16 experts from Qwen/Qwen4-35B-A3B",
+ "tundra_lora_check": "PATH/TO/tundra_lora_check binary",
+ "python_train": "PATH/TO/python executable with torch, transformers, gguf, numpy and tokenizers",
+ "mmlu_dir": "PATH/TO/local snapshot or cache of cais/mmlu at c30699e8"
 }

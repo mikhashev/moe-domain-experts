@@ -1,0 +1,33 @@
+{"name": "Verdict", "full_name": "RuleSpec.Verdict", "kind": "inductive", "uses": ["Verdict.asGood", "Verdict.better", "Verdict.undecided"], "axioms": []}
+{"name": "Verdict.label", "full_name": "RuleSpec.Verdict.label", "kind": "def", "uses": ["Verdict", "instReprVerdict.repr.match_1"], "axioms": []}
+{"name": "agreeVerdict", "full_name": "RuleSpec.agreeVerdict", "kind": "def", "uses": ["Verdict", "Verdict.undecided", "instDecidableEqVerdict"], "axioms": []}
+{"name": "agree_as_good_iff_both_as_good", "full_name": "RuleSpec.agree_as_good_iff_both_as_good", "kind": "theorem", "uses": ["Verdict", "Verdict.asGood", "Verdict.better", "Verdict.casesOn", "Verdict.undecided", "agreeVerdict", "instDecidableEqVerdict"], "axioms": []}
+{"name": "agree_better_iff_both_better", "full_name": "RuleSpec.agree_better_iff_both_better", "kind": "theorem", "uses": ["Verdict", "Verdict.asGood", "Verdict.better", "Verdict.casesOn", "Verdict.undecided", "agreeVerdict", "instDecidableEqVerdict"], "axioms": []}
+{"name": "agree_symm", "full_name": "RuleSpec.agree_symm", "kind": "theorem", "uses": ["Verdict", "Verdict.asGood", "Verdict.better", "Verdict.casesOn", "Verdict.undecided", "agreeVerdict", "instDecidableEqVerdict"], "axioms": []}
+{"name": "as_good_iff_within_margin_and_not_better", "full_name": "RuleSpec.as_good_iff_within_margin_and_not_better", "kind": "theorem", "uses": ["Verdict", "Verdict.asGood", "Verdict.better", "Verdict.ctorIdx", "Verdict.undecided", "compareVerdict", "instDecidableIsAsGood", "instDecidableIsBetter", "isAsGood", "isBetter"], "axioms": ["propext"]}
+{"name": "better_iff_margin_and_p", "full_name": "RuleSpec.better_iff_margin_and_p", "kind": "theorem", "uses": ["Verdict", "Verdict.asGood", "Verdict.better", "Verdict.ctorIdx", "Verdict.undecided", "compareVerdict", "instDecidableIsAsGood", "instDecidableIsBetter", "isAsGood", "isBetter"], "axioms": ["propext"]}
+{"name": "c0Keep", "full_name": "RuleSpec.c0Keep", "kind": "def", "uses": ["ceilDiv"], "axioms": []}
+{"name": "c0_share_half_bounded", "full_name": "RuleSpec.c0_share_half_bounded", "kind": "theorem", "uses": ["c0Keep"], "axioms": ["Classical.choice", "Quot.sound", "propext"]}
+{"name": "c0_share_three_quarters_bounded", "full_name": "RuleSpec.c0_share_three_quarters_bounded", "kind": "theorem", "uses": ["c0Keep"], "axioms": ["Classical.choice", "Quot.sound", "propext"]}
+{"name": "ceilDiv", "full_name": "RuleSpec.ceilDiv", "kind": "def", "uses": [], "axioms": []}
+{"name": "choose", "full_name": "RuleSpec.choose", "kind": "def", "uses": [], "axioms": []}
+{"name": "compareVerdict", "full_name": "RuleSpec.compareVerdict", "kind": "def", "uses": ["Verdict", "Verdict.asGood", "Verdict.better", "Verdict.undecided", "instDecidableIsAsGood", "instDecidableIsBetter", "isAsGood", "isBetter"], "axioms": []}
+{"name": "draft4_verdicts_overlap", "full_name": "RuleSpec.draft4_verdicts_overlap", "kind": "theorem", "uses": ["instDecidableIsAsGood", "instDecidableIsBetter", "isAsGood", "isBetter"], "axioms": []}
+{"name": "draft5_as_good_is_never_better", "full_name": "RuleSpec.draft5_as_good_is_never_better", "kind": "theorem", "uses": ["Verdict", "Verdict.asGood", "Verdict.better", "Verdict.ctorIdx", "Verdict.undecided", "compareVerdict", "instDecidableIsAsGood", "instDecidableIsBetter", "isAsGood", "isBetter"], "axioms": ["propext"]}
+{"name": "harmLimitBp", "full_name": "RuleSpec.harmLimitBp", "kind": "def", "uses": [], "axioms": []}
+{"name": "iabs", "full_name": "RuleSpec.iabs", "kind": "def", "uses": [], "axioms": []}
+{"name": "instDecidableEqVerdict", "full_name": "RuleSpec.instDecidableEqVerdict", "kind": "def", "uses": ["Verdict", "Verdict.ctorIdx"], "axioms": []}
+{"name": "instDecidableIsAsGood", "full_name": "RuleSpec.instDecidableIsAsGood", "kind": "def", "uses": ["isAsGood", "marginBp"], "axioms": []}
+{"name": "instDecidableIsBetter", "full_name": "RuleSpec.instDecidableIsBetter", "kind": "def", "uses": ["isBetter", "marginBp", "twoPow16"], "axioms": []}
+{"name": "instReprVerdict", "full_name": "RuleSpec.instReprVerdict", "kind": "def", "uses": ["Verdict", "instReprVerdict.repr"], "axioms": []}
+{"name": "isAsGood", "full_name": "RuleSpec.isAsGood", "kind": "def", "uses": ["marginBp"], "axioms": []}
+{"name": "isBetter", "full_name": "RuleSpec.isBetter", "kind": "def", "uses": ["marginBp", "twoPow16"], "axioms": []}
+{"name": "marginBp", "full_name": "RuleSpec.marginBp", "kind": "def", "uses": [], "axioms": []}
+{"name": "noHarmDomain", "full_name": "RuleSpec.noHarmDomain", "kind": "def", "uses": ["harmLimitBp"], "axioms": []}
+{"name": "no_harm_iff", "full_name": "RuleSpec.no_harm_iff", "kind": "theorem", "uses": ["harmLimitBp", "noHarmDomain"], "axioms": ["propext"]}
+{"name": "signFlipCount8x8", "full_name": "RuleSpec.signFlipCount8x8", "kind": "def", "uses": ["choose", "iabs"], "axioms": ["propext"]}
+{"name": "tie_at_margin_zero_spread_is_better", "full_name": "RuleSpec.tie_at_margin_zero_spread_is_better", "kind": "theorem", "uses": ["Verdict", "Verdict.asGood", "Verdict.better", "Verdict.undecided", "compareVerdict", "instDecidableEqVerdict", "instDecidableIsAsGood", "instDecidableIsBetter", "isAsGood", "isBetter", "marginBp", "twoPow16"], "axioms": ["Classical.choice", "Quot.sound", "propext"]}
+{"name": "trainingWorks", "full_name": "RuleSpec.trainingWorks", "kind": "def", "uses": ["twoPow16", "workGainBp"], "axioms": []}
+{"name": "training_works_iff", "full_name": "RuleSpec.training_works_iff", "kind": "theorem", "uses": ["trainingWorks", "twoPow16", "workGainBp"], "axioms": ["propext"]}
+{"name": "twoPow16", "full_name": "RuleSpec.twoPow16", "kind": "def", "uses": [], "axioms": []}
+{"name": "workGainBp", "full_name": "RuleSpec.workGainBp", "kind": "def", "uses": [], "axioms": []}

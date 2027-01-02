@@ -1,0 +1,77 @@
+[
+  {
+    "rule": "Where both 'better' and 'as good' hold at zero spread and mean d = 0.01 (Draft 4 overlap), Draft 5 gives 'better' priority so 'as good' never overlaps 'better'",
+    "engine": "train.rule:compare_against_opponent",
+    "column": "verdict",
+    "theorems": [
+      "draft4_verdicts_overlap",
+      "tie_at_margin_zero_spread_is_better",
+      "draft5_as_good_is_never_better",
+      "better_iff_margin_and_p"
+    ],
+    "test": "test_rule_spec:RuleTableTest.test_rule_matches_the_proved_table"
+  },
+  {
+    "rule": "An opponent comparison is 'as good' iff the two-sided 90% interval lies within [-0.01, +0.01] and 'better' does not hold",
+    "engine": "train.rule:compare_against_opponent",
+    "column": "verdict",
+    "theorems": ["as_good_iff_within_margin_and_not_better"],
+    "test": "test_rule_spec:RuleTableTest.test_rule_matches_the_proved_table"
+  },
+  {
+    "rule": "A comparison statement holds across splits only where validation and test agree",
+    "engine": "train.rule:agree_verdict",
+    "column": null,
+    "theorems": ["agree_better_iff_both_better", "agree_as_good_iff_both_as_good", "agree_symm"],
+    "test": "test_rule_spec:RuleTableTest.test_agreement_and_c0_bounds"
+  },
+  {
+    "rule": "Training works on open text iff L(MAP) - L(served) <= -0.02 on the domain with exact sign-flip p <= 0.05",
+    "engine": "train.rule:evaluate_training_works",
+    "column": "training_works_on_neg_d",
+    "theorems": ["training_works_iff"],
+    "test": "test_rule_spec:RuleTableTest.test_rule_matches_the_proved_table"
+  },
+  {
+    "rule": "No harm elsewhere passes on a non-target domain iff the one-sided 95% upper bound of L(A) - L(served) is at most 0.01",
+    "engine": "train.rule:evaluate_harm_domain",
+    "column": "no_harm",
+    "theorems": ["no_harm_iff"],
+    "test": "test_rule_spec:RuleTableTest.test_rule_matches_the_proved_table"
+  },
+  {
+    "rule": "C0 per-layer share reduction in {3/4, 1/2} rounds up so every active layer keeps between 1 and its MAP expert count",
+    "engine": "train.arms:apply_c0_share",
+    "column": null,
+    "theorems": ["c0_share_three_quarters_bounded", "c0_share_half_bounded"],
+    "test": "test_rule_spec:RuleTableTest.test_agreement_and_c0_bounds"
+  },
+  {
+    "rule": "No validation or test group is read or influences any pre-measurement role, arm, or ablation window selection (and a leaky reader fails the same two-worlds test)",
+    "engine": "train.texts:roles",
+    "column": null,
+    "theorems": [],
+    "test": "test_protocol_b:TwoWorldsSplitBlindnessTest.test_pre_measurement_choices_are_blind_to_validation_and_test"
+  },
+  {
+    "rule": "The test split cannot be scored without --open-test and completed validation scores for served and all main arms",
+    "engine": "train.evaluate:require_test_gate",
+    "column": null,
+    "theorems": [],
+    "test": "test_protocol_b:EvaluateAndRuleTest.test_single_read_test_gate_blocks_unopened_or_incomplete_validation"
+  },
+  {
+    "rule": "Every MMLU question verifies that appending ' A'..' D' does not alter the BPE tokenization of the prompt ending in 'Answer:'",
+    "engine": "train.evaluate:verify_mmlu_bpe_boundary",
+    "column": null,
+    "theorems": [],
+    "test": "test_protocol_b:EvaluateAndRuleTest.test_mmlu_bpe_boundary_check_and_logit_scoring"
+  },
+  {
+    "rule": "Per-step routed token logging counts each forward pass once even when gradient checkpointing recomputes layers during backward",
+    "engine": "train.model:record_step_routing",
+    "column": null,
+    "theorems": [],
+    "test": "test_protocol_b:LoraGGUFAndTrainerTest.test_toymodel_checkpoint_routing_log_and_resume"
+  }
+]
