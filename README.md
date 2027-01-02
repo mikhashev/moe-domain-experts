@@ -206,9 +206,31 @@ Points of routed lookups; p < 10⁻⁴ for every contrast (the smallest possible
 
 **What this says.** A trained adapter no longer needs its own re-encoded copy of the experts: Tundra adds it to the served pack and gets the same result. What section 5 found still holds: the gain is not specific to the selected experts.
 
-**Not claimed:** speed, memory and load time with the LoRA (not measured, [`THE-COST-OF-AN-EXPERT-ADAPTER-AT-RUN-TIME-IS-UNMEASURED`](BACKLOG.md)); Tundra's FROST packs, where by reading the code the adapter would be applied wrongly ([Tundra#94](https://github.com/alesha-pro/Tundra/issues/94)); any other pack, card or domain. The file holds every expert of the 31 trained layers in F32, 1.95 GB against 9.7 GB for the re-encoded layers, because Tundra's loader takes a routed-expert LoRA only as whole tensors over all 256 experts (F16 or BF16 would halve it); the trained slices alone would be about 17 MB, a form Tundra does not read.
+**Not claimed:** speed, memory and load time with the LoRA (measured since, section 10); Tundra's FROST packs, where by reading the code the adapter would have been applied wrongly ([Tundra#94](https://github.com/alesha-pro/Tundra/issues/94); Tundra refuses it there since `ff5faeda8`); any other pack, card or domain. The file holds every expert of the 31 trained layers in F32, 1.95 GB against 9.7 GB for the re-encoded layers, because Tundra's loader takes a routed-expert LoRA only as whole tensors over all 256 experts (F16 or BF16 would halve it); the trained slices alone would be about 17 MB, a form Tundra does not read.
 
 **Data.** The adapters and the per-window numbers are held back for the reason of [ADR-003](docs/decisions/003-hold-back-the-68-publish-the-open-maps-sets.md); only the means above are published. They were computed twice, by the run's own script and by a second one written from the protocol alone, and agree to 1e-17.
+
+### 10. What the LoRA costs at run time in Tundra (2027-01-02)
+
+**What does serving the trained adapter of section 9 as a LoRA cost in Tundra, against the served model and against the re-encoded copy? Little memory and a few seconds of load, but prompt reading at 0.41-0.49 of the speed on a card that holds every expert, and 0.14-0.24 on one that holds a third of them. The re-encoded copy costs nothing in speed.** Under a protocol frozen before any run, reviewed by two agents of the team; read by code written and tested on made-up runs before the numbers were seen.
+
+- **Set-up.** Tundra `f0bd1e7f3` on the RTX PRO 4500 of section 9, the same pack, `--serve`, one fresh process per run, 256 decoded tokens, greedy. Arms: the served model; the served model on the LoRA's expert path with no adapter; the LoRA in F32 and in BF16; the re-encoded copy. Two expert caches: every expert in VRAM (10,240 slots), and `--expert-cache 2560`, for which the engine took 3,373 slots, about a third of the experts. A domain prompt and an open one, 2,048 and 32,768 tokens, the drafter off and on with the full cache. 5 runs per cell, 250 runs, 1 left out (another program took VRAM during it). Arms differ only where the ranges of their runs do not overlap, in every cell of a group.
+
+| LoRA (F32) against the served model | Every expert in VRAM | A third of them |
+|---|---|---|
+| Prompt reading | **0.41-0.49 ×** (2,380-2,527 against 4,885-6,193 tok/s) | **0.24 ×** (2,048 tokens), **0.14 ×** (32,768) |
+| Decode | no statement | no statement |
+| Load | +1.9 to +5.1 s (BF16: +1.1 to +2.7 s) | slower |
+| Peak VRAM | +146 to +156 MiB (BF16: +138 to +148) | no statement |
+| Peak RAM | +14.5 to 17.1 MiB by the medians (0.06 %) | larger |
+
+- **The path alone costs nothing:** with every expert in VRAM, the served model on the LoRA's path equals the served model in time and in the generated tokens. The re-encoded copy reads prompts at 0.99-1.09 × the served model.
+- **Decode cannot be read here.** The LoRA changes the generated text, and decode speed follows how many drafted tokens are accepted, which follows the text: the re-encoded copy against the served model, the same kernels with other weights, already moves decode by 0.80-1.72 ×.
+- **Why prompt reading is slower, by Tundra's source** (found by a reviewer, checked against the data, not measured apart). One adapted expert in a layer switches that layer's fast prefill paths off for all 256 of its experts, so the ratio is the same on the domain prompt and the open one (0.448 and 0.451). With experts outside VRAM, any routed LoRA also switches off the layer-major prefill, which otherwise streams those experts once per prompt. So the cost is today's engine, not the adapter's arithmetic: reported as [Tundra#121](https://github.com/alesha-pro/Tundra/issues/121), with the two places in the code.
+
+**What this says.** On Tundra today the choice is prompt speed against files: the run-time adapter saves a re-encoded copy per adapter (9.7 GB of layers here) and costs about half the prompt reading; the re-encoded copy keeps full speed.
+
+**Not claimed:** other cards (the smaller cache stands for a smaller card by slot count, not by its link or host), other packs, several adapters at once, batch serving, decode cost apart from the text.
 
 ## Running the code
 
@@ -222,7 +244,7 @@ From the published records, `analysis.py test` repeats section 6 from the select
 - Training only the 31 of the 68 that the same selection also finds on English text, to see whether the domain part comes without the broad change.
 - The training chain of sections 2 to 5 on the open corpus of section 6, so that others can repeat it too. The numbers of sections 1 to 5 cannot be repeated from outside, because the texts are private. **The list of the 68 experts is held back for the same reason:** by running other texts through the model, anyone could work out from it what the private texts are about. The sets of the open map are published.
 - Speed on other cards and CPUs, and on decode with a partly filled cache. One card is in section 8.
-- What a LoRA on the routed experts costs in Tundra in speed, memory and load time (section 9 measured the loss only), and a smaller adapter file: F16 or BF16 today, the trained slices alone only if Tundra learns to read them.
+- A smaller adapter file: BF16 works today (section 10), the trained slices alone only if Tundra learns to read them; and prompt reading with a LoRA at the served speed, if Tundra changes the two places of [Tundra#121](https://github.com/alesha-pro/Tundra/issues/121).
 - A command in Strata itself, so that anyone can add their own domains to the open map and share token-free records.
 
 ## Taking it to another engine

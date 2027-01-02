@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Last updated:** 2027-01-01 · **Current release:** v0.4 ([10.5281/zenodo.25723490](https://doi.org/10.5281/zenodo.25723490)) · Why the project exists: [VISION.md](VISION.md)
+> **Last updated:** 2027-01-02 · **Current release:** v0.4 ([10.5281/zenodo.25723490](https://doi.org/10.5281/zenodo.25723490)) · Why the project exists: [VISION.md](VISION.md)
 
 ## Status
 
@@ -10,7 +10,7 @@
 | 2. The open expert map | done, v0.3 | [README §6](README.md#6-the-open-expert-map-on-wikipedia-2026-12-23), [`map/PREREG.md`](map/PREREG.md) | [ADR-002](docs/decisions/002-every-claim-under-a-protocol-frozen-before-its-numbers.md) |
 | 3. Cache profiles: coverage | done, v0.4 | [README §7](README.md#7-domain-cache-profiles-from-the-open-map-2026-12-28), [`cache/PREREG.md`](cache/PREREG.md) | [ADR-004](docs/decisions/004-cache-profiles-as-strp-v1-under-cc0-code-under-mit.md) |
 | 4. Cache profiles: speed on a 12 GB card | done, not yet in a release | [README §8](README.md#8-speed-of-the-cache-profiles-on-a-12-gb-card-2026-12-29), [`cache/SPEED-PREREG.md`](cache/SPEED-PREREG.md) | [`SPEED-IS-MEASURED-ON-ONE-CARD-ONLY`](BACKLOG.md) |
-| 5. Loading trained experts into an engine | done for Tundra's LoRA, loss only; cost open | [README §9](README.md#9-the-trained-experts-as-a-lora-in-tundra-2027-01-01) | [`THE-COST-OF-AN-EXPERT-ADAPTER-AT-RUN-TIME-IS-UNMEASURED`](BACKLOG.md) |
+| 5. Loading trained experts into an engine | done for Tundra's LoRA: loss and run-time cost | [README §9](README.md#9-the-trained-experts-as-a-lora-in-tundra-2027-01-01), [§10](README.md#10-what-the-lora-costs-at-run-time-in-tundra-2027-01-02) | [Tundra#121](https://github.com/alesha-pro/Tundra/issues/121) (prompt reading with a LoRA) |
 | 6. Portable collector, record format, merge check | open | [README, Taking it to another engine](README.md#taking-it-to-another-engine) | [ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md), [`THE-COLLECTOR-IS-TIED-TO-ONE-MODEL-AND-ONE-ENGINE`](BACKLOG.md) |
 | 7. A second engine | open | — | [`NO-SECOND-ENGINE-TURNS-ITS-ROUTING-INTO-MAP-RECORDS`](BACKLOG.md) |
 | 8. A shared pool of records from many people and models | open | [README, What is next](README.md#what-is-next) | [ADR-001](docs/decisions/001-the-record-format-collector-and-merge-check-live-here.md), [`STRATA-HAS-NO-COMMAND-TO-ADD-DOMAINS-TO-THE-MAP`](BACKLOG.md) |
@@ -37,7 +37,7 @@ One RTX 3060, one pack, 204 runs: a domain profile decodes its own text 0.4 to 1
 
 ### 5. Loading trained experts into an engine (done for Tundra's LoRA, loss only)
 
-Strata reads changed experts from a second file (README section 3). Tundra (`f0bd1e7f3`) adds our adapter at run time as a LoRA on the served 2- to 3-bit experts: on 2027-01-01, under a protocol frozen in advance, the trained 68 kept their gain there (0.135 nats on the domain), as good as the re-encoded model, with no harm elsewhere (README section 9). Open: speed, memory and load time with the LoRA ([`THE-COST-OF-AN-EXPERT-ADAPTER-AT-RUN-TIME-IS-UNMEASURED`](BACKLOG.md)), and FROST packs ([Tundra#94](https://github.com/alesha-pro/Tundra/issues/94)). Why this came first and what follows it: [docs/expert-training-next-step.md](docs/expert-training-next-step.md).
+Strata reads changed experts from a second file (README section 3). Tundra (`f0bd1e7f3`) adds our adapter at run time as a LoRA on the served 2- to 3-bit experts: on 2027-01-01, under a protocol frozen in advance, the trained 68 kept their gain there (0.135 nats on the domain), as good as the re-encoded model, with no harm elsewhere (README section 9). On 2027-01-02 its run-time cost was measured (README section 10): about 150 MiB of VRAM and a few seconds of load, but prompt reading at 0.41-0.49 of the served speed with every expert in VRAM and 0.14-0.24 with a third of them, because the engine switches its fast prefill paths off around a routed LoRA ([Tundra#121](https://github.com/alesha-pro/Tundra/issues/121)); the re-encoded copy keeps full speed. FROST packs refuse a routed-expert LoRA since Tundra `ff5faeda8` ([Tundra#94](https://github.com/alesha-pro/Tundra/issues/94)). Why this came first and what follows it: [docs/expert-training-next-step.md](docs/expert-training-next-step.md).
 
 ### 6. Portable collector, record format, merge check (open)
 
